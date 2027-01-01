@@ -9,7 +9,7 @@ license = "MIT"
 
 [package]
 name = "ttycode"
-version = "0.1.0"
+version = "0.0.1"
 description = "VS Code's workbench inside your terminal, as one native process: no Chromium, no Electron, no Node"
 edition.workspace = true
 rust-version.workspace = true

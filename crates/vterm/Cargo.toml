@@ -1,6 +1,6 @@
 [package]
 name = "vterm"
-version = "0.1.0"
+version = "0.0.1"
 description = "A terminal that exists only in memory: runs a program on a pty, answers its queries, and draws its kitty graphics into an image"
 edition.workspace = true
 rust-version.workspace = true

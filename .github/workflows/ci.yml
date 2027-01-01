@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: test-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --workspace --locked --no-run
+      - run: cargo test --workspace --locked --lib
+      # These drive the whole program in a pretend terminal and wait for it to come to rest.
+      - run: cargo test --locked --test window -- --test-threads=2
+
+  # The version of Rust the README promises.
+  oldest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install 1.89.0 --profile minimal && cargo +1.89.0 check --locked
+
+  # A tag such as v0.0.1 gets a program to download, built on an old enough system to run on most.
+  download:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, oldest]
+    runs-on: ubuntu-latest
+    container: rust:1-bookworm
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo build --release --locked
+      - name: Pack it with the licenses it has to come with
+        run: |
+          name=ttycode-${GITHUB_REF_NAME#v}-x86_64-linux
+          mkdir $name
+          cp target/release/ttycode README.md LICENSE NOTICE THIRD-PARTY-LICENSES $name/
+          tar -czf $name.tar.gz $name
+          sha256sum $name.tar.gz > $name.tar.gz.sha256
+      - uses: actions/upload-artifact@v7
+        with:
+          name: download
+          path: ttycode-*.tar.gz*
+
+  release:
+    needs: download
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: download
+      - run: |
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --title "ttycode ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" ttycode-*.tar.gz* --clobber
