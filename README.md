@@ -5,9 +5,10 @@
 # ttycode
 
 **The VS Code workbench, inside your terminal.**<br>
-One native Rust program. No Chromium, no Electron, no Node. About 34 MB of memory.
+One native Rust program, drawn on the CPU with <a href="https://github.com/DEEIX-AI/cpui">CPUI</a>.<br>
+No Chromium, no Electron, no Node. About 35 MB of memory.
 
-[Install](#install) · [Use](#use) · [Terminals](#terminals) · [Language servers](#language-servers) · [What is left out](#what-is-left-out)
+[Install](#install) · [Use](#use) · [How it draws](#how-it-draws) · [Terminals](#terminals) · [Language servers](#language-servers) · [What is left out](#what-is-left-out)
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/light.png">
@@ -19,8 +20,9 @@ One native Rust program. No Chromium, no Electron, no Node. About 34 MB of memor
 ## Why
 
 - **Familiar.** The explorer, tabs, splits, command palette, shortcuts and `settings.json` of VS Code.
-- **Light.** About 34 MB with a file and a terminal open, and no processor time when idle.
-- **Real pixels.** Drawn through the kitty graphics protocol, in the colors of your terminal.
+- **Light.** About 35 MB with a file and a terminal open, and no processor time when idle.
+- **Real pixels.** Drawn by [CPUI](#how-it-draws) and shown through the kitty graphics protocol, in the colors of
+  your terminal.
 - **Complete enough to work in.** Language servers, search, source control, diffs, tasks and terminals.
 - **Your extensions' looks.** Themes, grammars, snippets and shortcuts from [Open VSX](https://open-vsx.org).
 - **Remote.** Edit a folder on another machine over SSH, with nothing installed there.
@@ -32,13 +34,16 @@ One native Rust program. No Chromium, no Electron, no Node. About 34 MB of memor
 
 ## Memory
 
-| | Resident memory |
-|---|---|
-| **ttycode**, a file and a terminal open | **about 34 MB** |
-| `tode`, a TypeScript file open | about 1.2 GB, its language service included |
+| | ttycode | `tode`, the original |
+|---|---|---|
+| A file and a terminal open, no language servers | **35 MB** | 1,280 MB |
+| The same, with a TypeScript file and its language service | **140 MB** | 1,500 MB |
 
-Measured on one Linux machine, with a release build of ttycode at 1440 x 912 pixels. Language servers are
-programs of their own here and come on top: about 100 MB for TypeScript, several hundred for rust-analyzer.
+The same steps in the same small project, 1600 x 900 pixels, on one Linux machine in January 2027, against
+terminal-code 0.1.0. All processes count, the shell in the terminal too, and memory they share counts once.
+
+Language servers are programs of their own and come on top: about 100 MB for TypeScript, and for rust-analyzer
+from several hundred MB to more than 2 GB, depending on the project.
 
 ## Install
 
@@ -69,6 +74,20 @@ ttycode --help             # everything else
 Shortcuts, the command palette and `settings.json` work as in VS Code. Settings are in
 `~/.local/share/ttycode/vscode/user-data/User/`. They are separate from those of `tode`;
 `ttycode --import tode` brings them over.
+
+## How it draws
+
+ttycode paints its whole window on the CPU with [`cpui-render`](https://crates.io/crates/cpui-render), the
+rendering layer of [CPUI](https://github.com/DEEIX-AI/cpui) by Chenyme and DEEIX AI. CPUI shapes the text and draws
+every glyph, shape and picture into an image in memory. There is no GPU context, no window and no browser.
+
+1. For each frame, ttycode describes the whole window as a list of shapes and compares it with the last one.
+2. CPUI draws only the parts that look different.
+3. Only those parts go to the terminal, as images in the kitty graphics protocol: through shared memory where the
+   terminal can read it, otherwise as a temporary file or compressed in the escape codes, which also works over SSH.
+
+When nothing changes, nothing is drawn. The code is in [`src/gfx`](src/gfx/mod.rs) and
+[`src/term/kitty.rs`](src/term/kitty.rs).
 
 ## Terminals
 
@@ -125,6 +144,6 @@ cargo test
 
 ## License
 
-MIT, see [LICENSE](LICENSE). It carries work of others: [NOTICE](NOTICE) names it,
+MIT, see [LICENSE](LICENSE). It carries work of others, CPUI (Apache-2.0) among them: [NOTICE](NOTICE) names it,
 [THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES) has the license texts. Pass all three on with any copy of
 the program, including binaries.
