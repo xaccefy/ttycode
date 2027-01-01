@@ -10,9 +10,9 @@ No Chromium, no Electron, no Node. About 35 MB of memory.
 
 [Install](#install) · [Use](#use) · [How it draws](#how-it-draws) · [Terminals](#terminals) · [Language servers](#language-servers) · [What is left out](#what-is-left-out)
 
-<a href="docs/ttycode.mp4"><img src="docs/ttycode.webp" alt="ttycode starting in a terminal, completing code, showing a diff, changing themes, and its memory next to that of the original" width="900"></a>
+<a href="https://cdn.jsdelivr.net/gh/xaccefy/ttycode@v0.0.1/docs/ttycode.mp4"><img src="docs/ttycode.webp" alt="ttycode starting in a terminal, completing code, showing a diff, changing themes, and its memory next to that of the original" width="900"></a>
 
-<sub>25 seconds. Every frame was drawn by ttycode itself. <a href="docs/ttycode.mp4">Watch it with sound</a></sub>
+<sub>25 seconds. Every frame was drawn by ttycode itself. <a href="https://cdn.jsdelivr.net/gh/xaccefy/ttycode@v0.0.1/docs/ttycode.mp4">Watch it with sound</a></sub>
 
 </div>
 
