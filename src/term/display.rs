@@ -11,19 +11,20 @@ use wayland_client::protocol::{wl_output, wl_registry};
 use wayland_client::{Connection, Dispatch, Proxy, QueueHandle, WEnum, delegate_noop};
 use wayland_protocols::xdg::xdg_output::zv1::client::{zxdg_output_manager_v1, zxdg_output_v1};
 
-/// The different scales there are; empty when nothing tells. A slow answer counts as none.
-pub fn scales() -> Vec<f32> {
+/// The different scales there are, empty when nothing tells, and how many pictures a second the
+/// fastest display shows. A slow answer counts as none.
+pub fn displays() -> (Vec<f32>, Option<f32>) {
     let (tell, told) = mpsc::sync_channel(1);
     let asked = std::thread::Builder::new().name("displays".into()).stack_size(256 << 10).spawn(move || {
         let _ = tell.send(wayland().unwrap_or_default());
     });
-    let mut scales = asked.ok().and_then(|_| told.recv_timeout(Duration::from_millis(200)).ok()).unwrap_or_default();
+    let (mut scales, rate) = asked.ok().and_then(|_| told.recv_timeout(Duration::from_millis(200)).ok()).unwrap_or_default();
     if scales.is_empty() {
         scales.extend(x11());
     }
     scales.sort_by(f32::total_cmp);
     scales.dedup_by(|a, b| (*a - *b).abs() < 0.01);
-    scales
+    (scales, rate)
 }
 
 /// X11 has one scale for all displays, kept with the resources of the server.
@@ -41,6 +42,8 @@ struct Output {
     width: i32,
     height: i32,
     sideways: bool,
+    /// Pictures in a thousand seconds.
+    refresh: i32,
     logical: Option<i32>,
 }
 
@@ -65,7 +68,7 @@ struct Outputs {
     manager: Option<zxdg_output_manager_v1::ZxdgOutputManagerV1>,
 }
 
-fn wayland() -> Option<Vec<f32>> {
+fn wayland() -> Option<(Vec<f32>, Option<f32>)> {
     let name = std::env::var("WAYLAND_DISPLAY").ok().filter(|n| !n.is_empty())?;
     let path = if name.starts_with('/') { PathBuf::from(name) } else { PathBuf::from(std::env::var_os("XDG_RUNTIME_DIR")?).join(name) };
     let connection = Connection::from_socket(UnixStream::connect(path).ok()?).ok()?;
@@ -80,7 +83,8 @@ fn wayland() -> Option<Vec<f32>> {
         }
     }
     queue.roundtrip(&mut outputs).ok()?;
-    Some(outputs.found.values().filter_map(Output::scale).collect())
+    let rate = outputs.found.values().map(|o| o.refresh).max().filter(|r| *r > 0).map(|r| r as f32 / 1000.0);
+    Some((outputs.found.values().filter_map(Output::scale).collect(), rate))
 }
 
 impl Dispatch<wl_registry::WlRegistry, ()> for Outputs {
@@ -101,8 +105,8 @@ impl Dispatch<wl_output::WlOutput, u32> for Outputs {
         let output = state.found.entry(*id).or_default();
         match event {
             wl_output::Event::Scale { factor } => output.scale = factor,
-            wl_output::Event::Mode { flags: WEnum::Value(flags), width, height, .. } if flags.contains(wl_output::Mode::Current) => {
-                (output.width, output.height) = (width, height);
+            wl_output::Event::Mode { flags: WEnum::Value(flags), width, height, refresh } if flags.contains(wl_output::Mode::Current) => {
+                (output.width, output.height, output.refresh) = (width, height, refresh);
             }
             wl_output::Event::Geometry { transform: WEnum::Value(transform), .. } => {
                 output.sideways = matches!(transform, Transform::_90 | Transform::_270 | Transform::Flipped90 | Transform::Flipped270);

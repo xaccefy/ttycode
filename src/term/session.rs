@@ -9,6 +9,7 @@ use super::tmux;
 use super::tty::{Size, Tty};
 use crate::theme::color::Rgb;
 use crate::theme::generate::Palette;
+use crate::workbench::glide::Wheel;
 
 /// What a terminal answered at startup.
 #[derive(Debug, Clone)]
@@ -23,6 +24,32 @@ pub struct Capabilities {
     pub palette: PartialPalette,
     /// Whether it answered anything at all.
     pub answered: bool,
+}
+
+impl Capabilities {
+    /// Whether it shows any part of a picture at any pixel, as the protocol has it. Those that take
+    /// pictures without that are left alone.
+    pub fn exact(&self) -> bool {
+        let known = ["kitty(", "ghostty"].iter().any(|name| self.identity.starts_with(name));
+        known && std::env::var("TTYCODE_SCROLL").as_deref() != Ok("send")
+    }
+
+    /// What one step of the wheel stands for, for a terminal with cells of `cell` of our pixels.
+    pub fn wheel(&self, cell: (f32, f32), env: &dyn Fn(&str) -> Option<String>) -> Wheel {
+        let program = env("TERM_PROGRAM").unwrap_or_default();
+        // Tern calls itself kitty, and keeps what goes sideways to itself.
+        let tern = program == "tern" || env("TERN_PANE").is_some();
+        // These send a step for each row of text that two fingers go, and several for a notch.
+        let rows = tern || self.identity.starts_with("ghostty");
+        let notch = Wheel::default().step;
+        let step = match () {
+            () if rows => cell,
+            // A notch is one step for kitty, and sideways a step is a column that two fingers went.
+            () if self.identity.starts_with("kitty(") => (cell.0, notch.1),
+            () => notch,
+        };
+        Wheel { step, rows, sideways: !tern, glides: true }
+    }
 }
 
 /// The colors a terminal told, some of which may be missing.
@@ -284,6 +311,26 @@ mod tests {
         }
         partial.take(10, "rgb:00/00/00");
         assert_eq!(partial.resolve(Some(cached)).1, PaletteSource::Terminal);
+    }
+
+    #[test]
+    fn a_step_of_the_wheel_is_what_the_terminal_means_by_it() {
+        let named = |identity: &str| Capabilities {
+            size: Size { cols: 80, rows: 24, cell: (9, 19) },
+            identity: identity.into(),
+            medium: None,
+            keyboard: true,
+            pixel_mouse: true,
+            palette: PartialPalette::default(),
+            answered: true,
+        };
+        let (cell, plain, tern) = ((9.0, 19.0), |_: &str| None, |name: &str| (name == "TERM_PROGRAM").then(|| "tern".to_string()));
+        assert_eq!(named("kitty(0.48.0)").wheel(cell, &plain).step, (9.0, 50.0));
+        assert_eq!(named("ghostty 1.3.0").wheel(cell, &plain).step, cell);
+        assert_eq!(named("WezTerm 2026").wheel(cell, &plain).step, (50.0, 50.0));
+        let wheel = named("kitty(0.48.2)").wheel(cell, &tern);
+        assert!(wheel.step == cell && wheel.rows && !wheel.sideways, "tern calls itself kitty");
+        assert!(named("kitty(0.48.0)").exact() && !named("WezTerm 2026").exact());
     }
 
     #[test]

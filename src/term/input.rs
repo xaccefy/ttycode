@@ -336,7 +336,8 @@ fn csi(buf: &[u8]) -> Found {
         Some(_) => 0,
     };
     let start = at;
-    while buf.get(at).is_some_and(|b| (0x30..=0x3f).contains(b)) {
+    // The mouse may be left of the window or above it.
+    while buf.get(at).is_some_and(|b| (0x30..=0x3f).contains(b) || prefix == b'<' && *b == b'-') {
         at += 1;
     }
     let params = std::str::from_utf8(&buf[start..at]).unwrap_or("");
@@ -346,6 +347,13 @@ fn csi(buf: &[u8]) -> Found {
     }
     let dollar = buf[middle..at] == *b"$";
     let Some(&last) = buf.get(at) else { return Found::More };
+    if (0x30..=0x3f).contains(&last) {
+        // Nothing that is known. It is passed over to its end: none of it is text someone typed.
+        return match buf[at..].iter().position(|b| !(0x20..=0x3f).contains(b)) {
+            Some(rest) => Found::Skip(at + rest + usize::from(buf[at + rest] >= 0x40)),
+            None => Found::More,
+        };
+    }
     let used = at + 1;
     let number = |index: usize| -> Option<u32> {
         params.split(';').nth(index)?.split(':').next()?.parse().ok()
@@ -614,6 +622,19 @@ mod tests {
         assert_eq!(mouse(b"\x1b[<32;1;1M").kind, MouseKind::Drag(Button::Left));
         assert_eq!(mouse(b"\x1b[<65;1;1M").kind, MouseKind::Wheel(0, 1));
         assert!(mouse(b"\x1b[<16;1;1M").mods.ctrl);
+        let outside = mouse(b"\x1b[<65;-2;-14M");
+        assert_eq!((outside.kind, outside.x, outside.y), (MouseKind::Wheel(0, 1), -3, -15));
+    }
+
+    #[test]
+    fn what_is_not_understood_is_not_typed() {
+        for broken in ["\x1b[>1-2;3M", "\x1b[12 34;5~", "\x1b[?1;-2;7h", "\x1b[1-\x1b"] {
+            let (mut decoder, mut events) = (Decoder::default(), Vec::new());
+            decoder.feed(format!("{broken}x").as_bytes(), &mut events);
+            decoder.flush(&mut events);
+            let typed: String = events.iter().filter_map(|e| if let Event::Key(k) = e { k.text.clone() } else { None }).collect();
+            assert!(typed.len() <= 1, "{broken:?} was typed as {typed:?}");
+        }
     }
 
     #[test]

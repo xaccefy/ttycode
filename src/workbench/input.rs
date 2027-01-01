@@ -56,8 +56,6 @@ impl Clicks {
     }
 }
 
-const WHEEL: f32 = 50.0;
-
 /// The view code is shown through: that of a group, or of the output.
 pub fn view_in<'a>(groups: &'a mut [Group], output: &'a mut Output, id: GroupId) -> Option<&'a mut View> {
     if id == OUTPUT {
@@ -70,6 +68,10 @@ impl App {
     pub fn event(&mut self, event: Event) {
         if self.onboard.is_some() {
             return self.onboard_event(event);
+        }
+        // Whatever else is done is done where things are.
+        if matches!(event, Event::Key(_) | Event::Paste(_)) || matches!(event, Event::Mouse(m) if matches!(m.kind, MouseKind::Press(_))) {
+            self.glide = None;
         }
         match event {
             Event::Key(key) => self.key(key),
@@ -515,15 +517,18 @@ impl App {
                 if zoom {
                     return self.run(if dy < 0 { "editor.action.fontZoomIn" } else { "editor.action.fontZoomOut" });
                 }
-                let (dx, dy) = if event.mods.shift && dx == 0 { (dy, 0) } else { (dx, dy) };
-                let fast = if event.mods.alt { 5.0 } else { 1.0 };
+                let fast = if event.mods.alt && self.wheel.sideways { 5.0 } else { 1.0 };
+                let turned = event.mods.shift || event.mods.alt && !self.wheel.sideways;
+                let (width, height) = self.wheel.step;
                 if let Some(Area::Tabs(group)) = hit.area()
                     && self.wheel_tabs(group, if dx != 0 { dx } else { dy })
                 {
                     return;
                 }
                 if let Some(area) = hit.area() {
-                    self.scroll(area, dx as f32 * WHEEL * fast, dy as f32 * WHEEL * fast);
+                    let (dx, dy) = (dx as f32 * width * fast, dy as f32 * height * fast);
+                    let (dx, dy) = if turned && dx == 0.0 { (dy, 0.0) } else { (dx, dy) };
+                    self.wheel(area, dx, dy);
                 }
             }
         }

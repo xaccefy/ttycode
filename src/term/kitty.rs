@@ -1,9 +1,14 @@
 //! Shows frames with the [kitty graphics protocol].
 //!
-//! The window is one picture as large as the terminal, the *base*, with *tiles* over it for the
+//! The window is one picture as large as the terminal, the *base*, with *patches* over it for the
 //! parts that changed since: typing a letter sends a strip a few hundred pixels wide, not the
-//! window. When much changes at once a new base replaces the old one and the tiles go away, so the
-//! terminal never holds more than the window twice over.
+//! window. When much changes at once a new base replaces the old one and the patches go away, so
+//! the terminal never holds more than the window twice over.
+//!
+//! Something large that scrolls is shown as a *belt*: pieces of pictures the terminal has already,
+//! which move with the content. Only what comes into sight is sent. What of it looks different
+//! from what the pieces show, such as the lines that stick to the top, is found by comparing and
+//! gets patches like everything else, so the belt never has to be told what moved and what did not.
 //!
 //! A picture that replaces another is put in place before the old one is removed, each time on the
 //! other of two levels, so no terminal shows a gap between the two.
@@ -40,13 +45,52 @@ pub struct Area {
 }
 
 impl Area {
-    fn pixels(&self) -> u64 {
+    pub fn pixels(&self) -> u64 {
         u64::from(self.w) * u64::from(self.h)
     }
 
     fn touches(&self, other: &Area) -> bool {
         self.x < other.x + other.w && other.x < self.x + self.w && self.y < other.y + other.h && other.y < self.y + self.h
     }
+
+    fn right(&self) -> u32 {
+        self.x + self.w
+    }
+
+    fn bottom(&self) -> u32 {
+        self.y + self.h
+    }
+
+    /// From the left, the top, the right and the bottom; `None` when nothing is between them.
+    fn between(x: u32, y: u32, right: u32, bottom: u32) -> Option<Area> {
+        (right > x && bottom > y).then(|| Area { x, y, w: right - x, h: bottom - y })
+    }
+
+    fn meet(&self, other: &Area) -> Option<Area> {
+        Area::between(self.x.max(other.x), self.y.max(other.y), self.right().min(other.right()), self.bottom().min(other.bottom()))
+    }
+
+    /// The smallest area around both.
+    pub fn with(&self, other: &Area) -> Area {
+        let (x, y) = (self.x.min(other.x), self.y.min(other.y));
+        Area { x, y, w: self.right().max(other.right()) - x, h: self.bottom().max(other.bottom()) - y }
+    }
+}
+
+/// What scrolled since the last frame: where, and by how many pixels its content went up.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Moved {
+    pub area: Area,
+    pub up: i32,
+}
+
+/// What is known about scrolling in a frame.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Scrolling {
+    /// The largest part that did since the last frame.
+    pub moved: Option<Moved>,
+    /// The largest part that could.
+    pub could: Option<Area>,
 }
 
 /// The pixels of the window: `0xAARRGGBB`, not premultiplied.
@@ -57,11 +101,91 @@ pub struct Pixels<'a> {
 }
 
 const BASE_LEVEL: i32 = -20;
-const TILE_LEVEL: i32 = -10;
+const BELT_LEVEL: i32 = -15;
+const PATCH_LEVEL: i32 = -10;
+/// The numbers of the pieces of a belt begin here, after those of the patches: 47 rows of 64.
+const FIRST_PIECE: u32 = 6144;
+const PIECES: u32 = 2048;
+/// Small pieces that came into sight one after the other are put together up to this height.
+const TALL: u32 = 256;
 /// Payload bytes in one escape sequence; the protocol allows no more.
 const CHUNK: usize = 4096;
 /// A handed-over object the terminal has not read by then is not going to be.
 const STALE_AFTER: Duration = Duration::from_secs(4);
+
+/// A changed part of a tile, shown over what is under it.
+struct Patch {
+    area: Area,
+    /// Which of the two images of its tile it is.
+    second: bool,
+    digest: u64,
+}
+
+/// Something that scrolls, as pieces of pictures from its top to its bottom, without a gap.
+struct Belt {
+    area: Area,
+    pieces: VecDeque<Piece>,
+    /// Whether a part of the base is shown a second time, as one of the pieces.
+    based: bool,
+}
+
+struct Piece {
+    /// The base, or a picture of its own.
+    id: u32,
+    /// Where it begins in that picture.
+    from: (u32, u32),
+    /// Where it begins in the belt, above it when negative.
+    top: i32,
+    height: u32,
+    /// What its rows look like: a digest for every row of every column of tiles.
+    rows: Vec<u64>,
+}
+
+impl Piece {
+    fn bottom(&self) -> i32 {
+        self.top + self.height as i32
+    }
+}
+
+/// Where tiles begin and end, from edge to edge of the window.
+#[derive(Default)]
+struct Grid {
+    columns: Vec<u32>,
+    rows: Vec<u32>,
+}
+
+impl Grid {
+    /// A belt has tiles of its own, so that what is beside it never has to move along.
+    fn new((width, height): (u32, u32), tile: (u32, u32), belt: Option<Area>) -> Grid {
+        let cuts = |length: u32, step: u32, more: Option<[u32; 2]>| {
+            let mut cuts: Vec<u32> = (0..length).step_by(step as usize).chain([length]).chain(more.into_iter().flatten()).collect();
+            cuts.sort_unstable();
+            cuts.dedup();
+            cuts
+        };
+        Grid { columns: cuts(width, tile.0, belt.map(|b| [b.x, b.right()])), rows: cuts(height, tile.1, belt.map(|b| [b.y, b.bottom()])) }
+    }
+
+    /// The tiles any of the `areas` touches, by column and row.
+    fn touched(&self, areas: &[Area]) -> Vec<((u32, u32), Area)> {
+        let mut found = Vec::new();
+        for (row, y) in self.rows.windows(2).enumerate() {
+            for (column, x) in self.columns.windows(2).enumerate() {
+                let tile = Area { x: x[0], y: y[0], w: x[1] - x[0], h: y[1] - y[0] };
+                if areas.iter().any(|changed| changed.touches(&tile)) {
+                    found.push(((column as u32, row as u32), tile));
+                }
+            }
+        }
+        found
+    }
+
+    /// The columns of tiles a belt lies in: where each begins, and how wide it is.
+    fn across(&self, belt: &Area) -> impl Iterator<Item = (usize, usize)> + Clone {
+        let (left, right) = (belt.x, belt.right());
+        self.columns.windows(2).filter(move |x| x[0] >= left && x[1] <= right).map(|x| (x[0] as usize, (x[1] - x[0]) as usize))
+    }
+}
 
 pub struct Presenter {
     medium: Medium,
@@ -70,10 +194,19 @@ pub struct Presenter {
     first_id: u32,
     /// Which of the two base images is shown.
     base: Option<bool>,
-    /// The tiles shown, with which of its two images each one uses.
-    tiles: BTreeMap<(u32, u32), bool>,
-    /// Pixels the tiles cover, to know when a new base is cheaper.
+    /// The patches shown, by column and row of their tile.
+    patches: BTreeMap<(u32, u32), Patch>,
+    belt: Option<Belt>,
+    /// How many pieces belts have had so far.
+    pieces: u32,
+    /// Pieces no longer shown, which are still to be removed.
+    gone: Vec<u32>,
+    /// The size of most tiles.
     tile: (u32, u32),
+    grid: Grid,
+    /// Whether the terminal shows parts of a picture at any pixel. Otherwise patches are whole
+    /// tiles, which begin with a cell, and there is no belt.
+    exact: bool,
     handed: VecDeque<(Instant, String)>,
     /// Whether pixels carry transparency.
     pub transparent: bool,
@@ -94,14 +227,26 @@ impl Presenter {
             size,
             first_id,
             base: None,
-            tiles: BTreeMap::new(),
-            tile: tile_size(size),
+            patches: BTreeMap::new(),
+            belt: None,
+            pieces: 0,
+            gone: Vec::new(),
+            tile: tile_size(size, medium, false),
+            grid: Grid::default(),
+            exact: false,
             handed: VecDeque::new(),
             transparent: false,
             tmux: false,
             placed: false,
             written: 0,
         }
+    }
+
+    /// For terminals that show any part of a picture at any pixel.
+    pub fn exact(mut self) -> Presenter {
+        self.exact = true;
+        self.tile = tile_size(self.size, self.medium, true);
+        self
     }
 
     pub fn medium(&self) -> Medium {
@@ -112,7 +257,7 @@ impl Presenter {
     pub fn resize(&mut self, size: Size, out: &mut Vec<u8>) {
         self.clear(out);
         self.size = size;
-        self.tile = tile_size(size);
+        self.tile = tile_size(size, self.medium, self.exact);
     }
 
     /// Removes everything this window shows.
@@ -125,12 +270,31 @@ impl Presenter {
                 tmux::wrap(&one, out);
             }
         }
+        self.drop_patches(out);
         if let Some(second) = self.base.take() {
             delete(out, self.base_id(second));
         }
-        for ((column, row), second) in std::mem::take(&mut self.tiles) {
-            delete(out, self.tile_id(column, row, second));
+    }
+
+    /// Removes what is shown over the base.
+    fn drop_patches(&mut self, out: &mut Vec<u8>) {
+        for ((column, row), patch) in std::mem::take(&mut self.patches) {
+            delete(out, self.patch_id(column, row, patch.second));
         }
+        for piece in self.belt.take().into_iter().flat_map(|b| b.pieces) {
+            self.forget(piece);
+        }
+        self.sweep(out);
+    }
+
+    fn forget(&mut self, piece: Piece) {
+        if !self.is_base(piece.id) {
+            self.gone.push(piece.id);
+        }
+    }
+
+    fn sweep(&mut self, out: &mut Vec<u8>) {
+        self.gone.drain(..).for_each(|id| delete(out, id));
     }
 
     fn across(&self, width: u32) -> u32 {
@@ -142,7 +306,7 @@ impl Presenter {
         let whole = [Area { x: 0, y: 0, w: pixels.width, h: pixels.height }];
         let (cw, ch) = self.size.cell;
         let across = self.across(pixels.width);
-        for ((column, row), area) in self.changed_tiles(pixels, if self.placed { areas } else { &whole }) {
+        for ((column, row), area) in Grid::new((pixels.width, pixels.height), self.tile, None).touched(if self.placed { areas } else { &whole }) {
             let id = tmux::picture_id(self.first_id >> 13, row * across + column);
             let (columns, rows) = (area.w.div_ceil(cw), area.h.div_ceil(ch));
             self.transmit(pixels, area, &format!("a=T,U=1,s={},v={},i={id},c={columns},r={rows},q=2", area.w, area.h), out)?;
@@ -158,12 +322,17 @@ impl Presenter {
         self.first_id + u32::from(second)
     }
 
-    fn tile_id(&self, column: u32, row: u32, second: bool) -> u32 {
+    fn is_base(&self, id: u32) -> bool {
+        id < self.first_id + 2
+    }
+
+    fn patch_id(&self, column: u32, row: u32, second: bool) -> u32 {
         self.first_id + 2 + (row * 64 + column) * 2 + u32::from(second)
     }
 
-    /// Appends what shows the changed `areas` of `pixels` to `out`.
-    pub fn present(&mut self, pixels: &Pixels<'_>, areas: &[Area], out: &mut Vec<u8>) -> io::Result<()> {
+    /// Appends what shows the changed `areas` of `pixels` to `out`. What is said about scrolling
+    /// is a hint: with it less has to be sent.
+    pub fn present(&mut self, pixels: &Pixels<'_>, areas: &[Area], scrolling: Scrolling, out: &mut Vec<u8>) -> io::Result<()> {
         self.forget_stale();
         let before = out.len();
         if self.tmux {
@@ -172,74 +341,217 @@ impl Presenter {
             return Ok(());
         }
         out.extend_from_slice(b"\x1b[?2026h");
-        let window = u64::from(pixels.width) * u64::from(pixels.height);
-        let cells = self.changed_tiles(pixels, areas);
-        let covered: u64 = cells.iter().map(|(_, area)| area.pixels()).sum();
-        let limit = match self.medium {
-            // Copying the window once is cheaper than many small pictures.
-            Medium::Shared | Medium::File => window * 2 / 5,
-            // Every byte counts across a network.
-            Medium::Inline => window * 9 / 10,
-        };
-        if self.base.is_none() || covered > limit {
-            self.replace_base(pixels, out)?;
-        } else {
-            for (at, area) in cells {
-                self.replace_tile(pixels, at, area, out)?;
-            }
+        if !self.update(pixels, areas, scrolling.moved, out)? {
+            self.replace_base(pixels, scrolling.moved.map(|m| m.area).or(scrolling.could), out)?;
         }
         out.extend_from_slice(b"\x1b[?2026l");
         self.written += (out.len() - before) as u64;
         Ok(())
     }
 
-    fn changed_tiles(&self, pixels: &Pixels<'_>, areas: &[Area]) -> Vec<((u32, u32), Area)> {
-        let (tw, th) = self.tile;
-        let mut found = Vec::new();
-        for row in 0..pixels.height.div_ceil(th) {
-            for column in 0..pixels.width.div_ceil(tw) {
-                let (x, y) = (column * tw, row * th);
-                let area = Area { x, y, w: tw.min(pixels.width - x), h: th.min(pixels.height - y) };
-                if areas.iter().any(|changed| changed.touches(&area)) {
-                    found.push(((column, row), area));
-                }
+    /// Shows what changed over what is there. Writes nothing and is false when a new base is the
+    /// cheaper way.
+    fn update(&mut self, pixels: &Pixels<'_>, areas: &[Area], moved: Option<Moved>, out: &mut Vec<u8>) -> io::Result<bool> {
+        if self.base.is_none() {
+            return Ok(false);
+        }
+        let window = u64::from(pixels.width) * u64::from(pixels.height);
+        let limit = match self.medium {
+            // Copying the window once is cheaper than many small pictures.
+            Medium::Shared | Medium::File => window * 2 / 5,
+            // Every byte counts across a network.
+            Medium::Inline => window * 9 / 10,
+        };
+        let mut covered = 0;
+        let mut belt = self.belt.take();
+        let elsewhere = self.exact && moved.is_some_and(|m| belt.as_ref().is_none_or(|b| b.area != m.area));
+        let moved = moved.filter(|m| m.up != 0 && !elsewhere);
+        let mut fresh = None;
+        if let (Some(belt), Some(moved)) = (&mut belt, moved) {
+            fresh = self.shift(belt, moved.up, pixels);
+            covered += fresh.map_or(0, |area| area.pixels());
+        }
+        // What every tile has to show now: nothing of its own, or a patch that is there, or a new one.
+        let mut plan = Vec::new();
+        let scrolled = moved.map(|m| m.area);
+        for (at, tile) in self.grid.touched(&areas.iter().copied().chain(scrolled).collect::<Vec<_>>()) {
+            let old = self.patches.get(&at);
+            let wanted = match &belt {
+                Some(belt) if belt.area.touches(&tile) => self.stale(belt, &tile, pixels),
+                // All that changed since there is a base.
+                _ => areas.iter().filter_map(|a| a.meet(&tile)).chain(old.map(|p| p.area)).reduce(|a, b| a.with(&b)),
+            };
+            let Some(area) = wanted.map(|area| if self.exact { area } else { tile }) else {
+                plan.push((at, None));
+                continue;
+            };
+            let digest = digest_of(pixels, area);
+            if old.is_some_and(|p| p.area == area && p.digest == digest) {
+                continue;
+            }
+            covered += area.pixels();
+            let second = old.is_some_and(|p| !p.second);
+            plan.push((at, Some(Patch { area, second, digest })));
+        }
+        // Something large that scrolls gets the belt, which comes with a new base.
+        if belt.as_ref().is_some_and(|b| b.pieces.is_empty()) || covered > limit || elsewhere && !self.transparent && covered > window / 8 {
+            self.belt = belt;
+            return Ok(false);
+        }
+        if let (Some(belt), Some(_)) = (&mut belt, moved) {
+            self.place(belt, fresh, pixels, out)?;
+        }
+        self.belt = belt;
+        for (at, patch) in plan {
+            let old = self.patches.get(&at).map(|p| p.second);
+            if let Some(patch) = patch {
+                self.show(pixels, patch.area, self.patch_id(at.0, at.1, patch.second), PATCH_LEVEL + i32::from(patch.second), out)?;
+                self.patches.insert(at, patch);
+            } else {
+                self.patches.remove(&at);
+            }
+            if let Some(second) = old {
+                delete(out, self.patch_id(at.0, at.1, second));
             }
         }
-        found
+        self.sweep(out);
+        Ok(true)
     }
 
-    fn replace_base(&mut self, pixels: &Pixels<'_>, out: &mut Vec<u8>) -> io::Result<()> {
+    /// What `count` rows of a belt look like, from row `top` of it on.
+    fn rows(&self, area: &Area, pixels: &Pixels<'_>, top: u32, count: u32) -> Vec<u64> {
+        let columns: Vec<_> = self.grid.across(area).collect();
+        let mut rows = Vec::with_capacity(columns.len() * count as usize);
+        for y in area.y + top..area.y + top + count {
+            let line = (y * pixels.width) as usize;
+            rows.extend(columns.iter().map(|(x, w)| digest(&pixels.data[line + x..line + x + w])));
+        }
+        rows
+    }
+
+    /// Moves the pieces of a belt up. What came into sight becomes a piece of its own, or one with
+    /// small pieces beside it: it is returned as the area to send.
+    fn shift(&mut self, belt: &mut Belt, up: i32, pixels: &Pixels<'_>) -> Option<Area> {
+        let Belt { area, pieces, .. } = belt;
+        let height = area.h as i32;
+        pieces.iter_mut().for_each(|p| p.top -= up);
+        for piece in std::mem::take(pieces) {
+            if piece.bottom() > 0 && piece.top < height { pieces.push_back(piece) } else { self.forget(piece) }
+        }
+        let (first, last) = (pieces.front()?.top, pieces.back()?.bottom());
+        let (mut from, mut to) = if last < height {
+            (last, height)
+        } else if first > 0 {
+            (0, first)
+        } else {
+            return None;
+        };
+        let below = last < height;
+        // Like counting: two of a size become one of twice the size, so there are never many.
+        while let Some(beside) = if below { pieces.back() } else { pieces.front() } {
+            let whole = beside.top >= 0 && beside.bottom() <= height && !self.is_base(beside.id);
+            let tall = beside.height as i32;
+            if !whole || tall > to - from || tall + to - from > TALL as i32 {
+                break;
+            }
+            (from, to) = (from.min(beside.top), to.max(beside.bottom()));
+            if let Some(piece) = if below { pieces.pop_back() } else { pieces.pop_front() } {
+                self.forget(piece);
+            }
+        }
+        let (top, count) = (from as u32, (to - from) as u32);
+        let id = self.first_id + FIRST_PIECE + self.pieces % PIECES;
+        self.pieces = self.pieces.wrapping_add(1);
+        let piece = Piece { id, from: (0, 0), top: from, height: count, rows: self.rows(area, pixels, top, count) };
+        if below { pieces.push_back(piece) } else { pieces.push_front(piece) }
+        Some(Area { x: area.x, y: area.y + top, w: area.w, h: count })
+    }
+
+    /// The part of a tile of the belt where it shows something else than it should.
+    fn stale(&self, belt: &Belt, tile: &Area, pixels: &Pixels<'_>) -> Option<Area> {
+        let columns = self.grid.across(&belt.area);
+        let (across, column) = (columns.clone().count(), columns.clone().position(|(x, _)| x == tile.x as usize)?);
+        let (mut first, mut last) = (None, 0);
+        let mut pieces = belt.pieces.iter().peekable();
+        for y in tile.y..tile.bottom() {
+            let row = (y - belt.area.y) as i32;
+            while pieces.next_if(|p| p.bottom() <= row).is_some() {}
+            let shown = pieces.peek().filter(|p| p.top <= row).map(|p| p.rows[(row - p.top) as usize * across + column]);
+            let from = (y * pixels.width + tile.x) as usize;
+            if shown != Some(digest(&pixels.data[from..from + tile.w as usize])) {
+                first.get_or_insert(y);
+                last = y + 1;
+            }
+        }
+        first.map(|y| Area { y, h: last - y, ..*tile })
+    }
+
+    /// Puts the pieces of a belt where they are now; `fresh` is the one that has to be sent.
+    fn place(&mut self, belt: &mut Belt, fresh: Option<Area>, pixels: &Pixels<'_>, out: &mut Vec<u8>) -> io::Result<()> {
+        let area = belt.area;
+        let based = belt.pieces.iter().any(|p| self.is_base(p.id));
+        for piece in &belt.pieces {
+            let (from, to) = (piece.top.max(0), piece.bottom().min(area.h as i32));
+            let place = Area { y: area.y + from as u32, h: (to - from) as u32, ..area };
+            if fresh == Some(place) && !self.is_base(piece.id) {
+                self.show(pixels, place, piece.id, BELT_LEVEL, out)?;
+                continue;
+            }
+            let (x, y) = (piece.from.0, piece.from.1 + (from - piece.top) as u32);
+            // The base is shown as a whole as well: this is the second time.
+            let number = if self.is_base(piece.id) { 2 } else { 1 };
+            self.go_to(&place, out)?;
+            let offset = self.offset(&place);
+            self.command(format_args!("a=p,i={},p={number},x={x},y={y},w={},h={}{offset},C=1,z={BELT_LEVEL},q=2", piece.id, place.w, place.h), out)?;
+        }
+        if let Some(second) = self.base.filter(|_| belt.based && !based) {
+            self.command(format_args!("a=d,d=i,i={},p=2,q=2", self.base_id(second)), out)?;
+        }
+        belt.based = based;
+        Ok(())
+    }
+
+    fn replace_base(&mut self, pixels: &Pixels<'_>, scrolls: Option<Area>, out: &mut Vec<u8>) -> io::Result<()> {
         let old = self.base;
         let second = old.is_some_and(|second| !second);
         let area = Area { x: 0, y: 0, w: pixels.width, h: pixels.height };
         let id = self.base_id(second);
         self.show(pixels, area, id, BASE_LEVEL + i32::from(second), out)?;
-        for ((column, row), tile) in std::mem::take(&mut self.tiles) {
-            delete(out, self.tile_id(column, row, tile));
-        }
+        self.drop_patches(out);
         if let Some(old) = old {
             delete(out, self.base_id(old));
         }
         self.base = Some(second);
+        // Its first step is then as cheap as the others.
+        let scrolls = scrolls.filter(|_| self.exact && !self.transparent);
+        self.grid = Grid::new((pixels.width, pixels.height), self.tile, scrolls);
+        if let Some(area) = scrolls {
+            let rows = self.rows(&area, pixels, 0, area.h);
+            let piece = Piece { id, from: (area.x, area.y), top: 0, height: area.h, rows };
+            self.belt = Some(Belt { area, pieces: VecDeque::from([piece]), based: false });
+        }
         Ok(())
     }
 
-    fn replace_tile(&mut self, pixels: &Pixels<'_>, at: (u32, u32), area: Area, out: &mut Vec<u8>) -> io::Result<()> {
-        let old = self.tiles.get(&at).copied();
-        let second = old.is_some_and(|second| !second);
-        self.show(pixels, area, self.tile_id(at.0, at.1, second), TILE_LEVEL + i32::from(second), out)?;
-        if let Some(old) = old {
-            delete(out, self.tile_id(at.0, at.1, old));
+    /// Brings the cursor to the cell an area begins in.
+    fn go_to(&self, area: &Area, out: &mut Vec<u8>) -> io::Result<()> {
+        let (cw, ch) = self.size.cell;
+        write!(out, "\x1b[{};{}H", area.y / ch + 1, area.x / cw + 1)
+    }
+
+    /// Where in that cell it begins.
+    fn offset(&self, area: &Area) -> String {
+        let (cw, ch) = self.size.cell;
+        match (area.x % cw, area.y % ch) {
+            (0, 0) => String::new(),
+            (x, y) => format!(",X={x},Y={y}"),
         }
-        self.tiles.insert(at, second);
-        Ok(())
     }
 
     fn show(&mut self, pixels: &Pixels<'_>, area: Area, id: u32, z: i32, out: &mut Vec<u8>) -> io::Result<()> {
-        let (cw, ch) = self.size.cell;
-        // Areas start on a cell, so no offset inside the cell is needed.
-        write!(out, "\x1b[{};{}H", area.y / ch + 1, area.x / cw + 1)?;
-        self.transmit(pixels, area, &format!("a=T,s={},v={},i={id},p=1,C=1,z={z},q=2", area.w, area.h), out)
+        self.go_to(&area, out)?;
+        let offset = self.offset(&area);
+        self.transmit(pixels, area, &format!("a=T,s={},v={},i={id},p=1{offset},C=1,z={z},q=2", area.w, area.h), out)
     }
 
     /// Appends one graphics command, wrapped if it has to pass through tmux.
@@ -328,12 +640,40 @@ fn next_serial() -> u64 {
     SERIAL.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
 }
 
-/// Tiles are whole cells, about 280 by 60 pixels, and at most 64 across.
-fn tile_size(size: Size) -> (u32, u32) {
+/// Tiles are whole cells, at most 62 across and 45 down; the edges of a belt may cut two more. Where only the changed part of one is
+/// sent they can be large, except across a network: handing over another picture takes longer
+/// than a few more pixels.
+fn tile_size(size: Size, medium: Medium, exact: bool) -> (u32, u32) {
     let (cw, ch) = (size.cell.0.max(1), size.cell.1.max(1));
-    let columns = (280 / cw).max(1).max(size.cols.div_ceil(64));
-    let rows = (60 / ch).max(1);
+    let (width, height) = if exact && medium != Medium::Inline { (480, 240) } else { (280, 60) };
+    let columns = (width / cw).max(1).max(size.cols.div_ceil(62));
+    let rows = (height / ch).max(1).max(size.rows.div_ceil(45));
     (columns * cw, rows * ch)
+}
+
+/// A number for a stretch of pixels. That two which look different have the same is as unlikely as
+/// guessing 64 bits.
+fn digest(pixels: &[u32]) -> u64 {
+    const ODD: [u64; 4] = [0x9e37_79b9_7f4a_7c15, 0xc2b2_ae3d_27d4_eb4f, 0x1656_67b1_9e37_79f9, 0xd6e8_feb8_6659_fd93];
+    let mut lanes = ODD;
+    let (chunks, rest) = pixels.as_chunks::<8>();
+    for chunk in chunks {
+        for (n, lane) in lanes.iter_mut().enumerate() {
+            let two = u64::from(chunk[2 * n]) | u64::from(chunk[2 * n + 1]) << 32;
+            *lane = (*lane ^ two).wrapping_mul(ODD[n]).rotate_left(29);
+        }
+    }
+    let mix = |a: u64, b: u64| (a.rotate_left(23) ^ b).wrapping_mul(ODD[0]);
+    let all = lanes.into_iter().fold(pixels.len() as u64, mix);
+    let all = rest.iter().fold(all, |all, pixel| mix(all, u64::from(*pixel)));
+    all ^ all >> 32
+}
+
+fn digest_of(pixels: &Pixels<'_>, area: Area) -> u64 {
+    (area.y..area.bottom()).fold(0, |all: u64, y| {
+        let from = (y * pixels.width + area.x) as usize;
+        (all.rotate_left(11) ^ digest(&pixels.data[from..from + area.w as usize])).wrapping_mul(0x9e37_79b9_7f4a_7c15)
+    })
 }
 
 fn delete(out: &mut Vec<u8>, id: u32) {
@@ -421,14 +761,17 @@ mod tests {
 
     #[test]
     fn the_terminal_shows_exactly_the_frame_however_it_changes() {
-        for medium in [Medium::Shared, Medium::File, Medium::Inline] {
+        for (medium, exact) in [Medium::Shared, Medium::File, Medium::Inline].into_iter().flat_map(|m| [(m, false), (m, true)]) {
             let mut term = terminal(medium != Medium::Inline);
             let (w, h) = size().pixels();
             let mut data = vec![0xff10_2030u32; (w * h) as usize];
             let mut presenter = Presenter::new(medium, size());
+            if exact {
+                presenter = presenter.exact();
+            }
             let mut show = |data: &[u32], areas: &[Area], term: &mut Term| {
                 let mut out = Vec::new();
-                presenter.present(&Pixels { data, width: w, height: h }, areas, &mut out).unwrap();
+                presenter.present(&Pixels { data, width: w, height: h }, areas, Scrolling::default(), &mut out).unwrap();
                 term.feed(&out);
                 assert!(term.graphics.errors.is_empty(), "{:?}", term.graphics.errors);
                 assert!(same(term, data), "{medium:?} shows something else");
@@ -455,6 +798,136 @@ mod tests {
         }
     }
 
+    /// A window with something in it that scrolls, and with what does not scroll along: lines that
+    /// stick to its top, a cursor that blinks, a bar at its side and text beside it.
+    struct Stage {
+        data: Vec<u32>,
+        at: i32,
+        belt: Area,
+        header: u32,
+        cursor: Option<i32>,
+        side: u32,
+        /// Whether what is at the right of it changes as it scrolls.
+        map: bool,
+        box_at: Option<(u32, u32)>,
+    }
+
+    impl Stage {
+        fn paint(&mut self) {
+            let (w, h) = size().pixels();
+            let noise = |a: u32, b: u32| (a.wrapping_mul(2_654_435_761) ^ b.wrapping_mul(40_503)).wrapping_mul(2_246_822_519) >> 8 | 0xff00_0000;
+            self.data.clear();
+            for y in 0..h {
+                for x in 0..w {
+                    let Area { x: left, y: top, .. } = self.belt;
+                    let inside = self.belt.touches(&Area { x, y, w: 1, h: 1 });
+                    let row = y as i32 - top as i32 + self.at;
+                    let floats = self.box_at.is_some_and(|(bx, by)| (bx..bx + 90).contains(&x) && (by..by + 50).contains(&y));
+                    self.data.push(match () {
+                        () if floats => 0xff33_4455,
+                        () if inside && y < top + self.header => noise(x / 7, y + 90_000),
+                        () if inside && self.cursor.is_some_and(|line| row / 18 == line) && (left + 40..left + 42).contains(&x) => 0xffff_ffff,
+                        // Lines of eighteen pixels, each with letters of its own.
+                        () if inside => noise((x - left) / 8, (row.div_euclid(18) as u32).wrapping_mul(18) + (row.rem_euclid(18) as u32) / 5),
+                        () if x >= self.belt.right() => noise(1, (y / 3).wrapping_add(if self.map { self.at as u32 / 9 } else { 0 })),
+                        () => noise(x / 9, y / 20 + self.side),
+                    });
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn what_scrolls_is_moved_and_still_shown_exactly() {
+        let all = whole(size());
+        let belt = Area { x: 133, y: 45, w: 540, h: 381 };
+        for (medium, seed) in [(Medium::Shared, 3u32), (Medium::Inline, 8), (Medium::File, 21)] {
+            let mut stage = Stage { data: Vec::new(), at: 5000, belt, header: 0, cursor: Some(281), side: 0, map: true, box_at: None };
+            let mut term = terminal(medium != Medium::Inline);
+            let mut presenter = Presenter::new(medium, size()).exact();
+            let mut seed = seed;
+            let mut next = |limit: i32| {
+                seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12345);
+                (seed >> 8) as i32 % limit
+            };
+            let (mut moving, mut sent, mut most) = (0u64, 0, 0);
+            for round in 0..200 {
+                // Runs in one direction, as fingers make them, with turns and jumps between.
+                let up = match round / 20 % 5 {
+                    _ if round == 0 => 0,
+                    0 => 1 + next(4),
+                    1 => 15 + next(20),
+                    2 => -next(30),
+                    3 if round % 20 == 7 => 300 + next(200),
+                    3 => 0,
+                    _ => next(61) - 30,
+                };
+                stage.at += up;
+                let (mut areas, scrolls) = (vec![all], Scrolling { moved: (up != 0).then_some(Moved { area: belt, up }), could: Some(belt) });
+                match next(12) {
+                    0 => stage.header = next(4) as u32 * 18,
+                    1 => stage.cursor = if stage.cursor.is_some() { None } else { Some((stage.at + next(380)) / 18) },
+                    2 => stage.side += 1,
+                    3 => stage.box_at = if stage.box_at.is_some() { None } else { Some((next(700) as u32, next(420) as u32)) },
+                    _ => {
+                        areas = vec![belt, Area { x: belt.right(), y: 0, w: all.w - belt.right(), h: all.h }];
+                        if up == 0 {
+                            areas.clear();
+                        }
+                    }
+                }
+                stage.paint();
+                let mut out = Vec::new();
+                let before = term.graphics.transmitted_bytes;
+                presenter.present(&Pixels { data: &stage.data, width: all.w, height: all.h }, &areas, scrolls, &mut out).unwrap();
+                term.feed(&out);
+                assert!(term.graphics.errors.is_empty(), "round {round}: {:?}", term.graphics.errors);
+                assert!(same(&term, &stage.data), "{medium:?}, round {round}, up {up}: something else is shown");
+                most = most.max(term.graphics.image_count());
+                if up != 0 && up.abs() < 35 && round % 20 > 1 {
+                    moving += 1;
+                    sent += term.graphics.transmitted_bytes - before;
+                }
+            }
+            // A base, the patches of every tile and about a dozen pieces.
+            assert!(most < 2 + 16 * 3, "images pile up: {most}");
+            // The side, a header, a box and a cursor change all the time here, and it is still less than half.
+            assert!(medium == Medium::Inline || sent / moving < u64::from(all.w * all.h) * 2, "{} bytes for a frame that scrolls", sent / moving);
+            let mut out = Vec::new();
+            presenter.clear(&mut out);
+            term.feed(&out);
+            assert_eq!(term.graphics.image_count(), 0, "nothing is left behind");
+        }
+    }
+
+    #[test]
+    fn scrolling_sends_what_comes_into_sight_and_little_else() {
+        let all = whole(size());
+        let belt = Area { x: 133, y: 45, w: 540, h: 381 };
+        let mut stage = Stage { data: Vec::new(), at: 900, belt, header: 0, cursor: None, side: 0, map: false, box_at: None };
+        let mut term = terminal(true);
+        let mut presenter = Presenter::new(Medium::Shared, size()).exact();
+        let mut sizes = Vec::new();
+        for frame in 0..80 {
+            let up = if frame < 2 { 0 } else { 6 };
+            stage.at += up;
+            stage.paint();
+            let mut out = Vec::new();
+            let before = term.graphics.transmitted_bytes;
+            let moved = Scrolling { moved: (up != 0).then_some(Moved { area: belt, up }), could: Some(belt) };
+            presenter.present(&Pixels { data: &stage.data, width: all.w, height: all.h }, &[belt], moved, &mut out).unwrap();
+            term.feed(&out);
+            assert!(same(&term, &stage.data), "frame {frame}");
+            sizes.push(term.graphics.transmitted_bytes - before);
+        }
+        let strip = u64::from(belt.w) * 6 * 4;
+        assert!(sizes[2] <= strip, "the first step sends no more than the others: {sizes:?}");
+        let steady = &sizes[4..];
+        // Pieces put together are sent again, each time twice as many of them: seven times at most.
+        assert!(steady.iter().sum::<u64>() / steady.len() as u64 <= strip * 7, "{steady:?}");
+        assert!(steady.iter().filter(|s| **s == strip).count() >= steady.len() / 2 - 1, "every second frame sends six rows: {steady:?}");
+    }
+
     #[test]
     fn a_small_change_sends_little() {
         let mut term = terminal(true);
@@ -463,11 +936,11 @@ mod tests {
         let mut presenter = Presenter::new(Medium::Shared, size());
         let pixels = Pixels { data: &data, width: w, height: h };
         let mut out = Vec::new();
-        presenter.present(&pixels, &[whole(size())], &mut out).unwrap();
+        presenter.present(&pixels, &[whole(size())], Scrolling::default(), &mut out).unwrap();
         term.feed(&out);
         let before = term.graphics.transmitted_bytes;
         out.clear();
-        presenter.present(&pixels, &[Area { x: 100, y: 40, w: 8, h: 18 }], &mut out).unwrap();
+        presenter.present(&pixels, &[Area { x: 100, y: 40, w: 8, h: 18 }], Scrolling::default(), &mut out).unwrap();
         term.feed(&out);
         assert!(term.graphics.transmitted_bytes - before <= 280 * 60 * 4);
     }
@@ -480,8 +953,8 @@ mod tests {
         let mut presenter = Presenter::new(Medium::Shared, size());
         let pixels = Pixels { data: &data, width: w, height: h };
         let mut out = Vec::new();
-        presenter.present(&pixels, &[whole(size())], &mut out).unwrap();
-        presenter.present(&pixels, &[Area { x: 0, y: 0, w: 1, h: 1 }], &mut out).unwrap();
+        presenter.present(&pixels, &[whole(size())], Scrolling::default(), &mut out).unwrap();
+        presenter.present(&pixels, &[Area { x: 0, y: 0, w: 1, h: 1 }], Scrolling::default(), &mut out).unwrap();
         presenter.clear(&mut out);
         term.feed(&out);
         assert_eq!(term.graphics.image_count(), 0);
@@ -495,7 +968,7 @@ mod tests {
         let mut presenter = Presenter::new(Medium::Inline, size());
         presenter.transparent = true;
         let mut out = Vec::new();
-        presenter.present(&Pixels { data: &data, width: w, height: h }, &[whole(size())], &mut out).unwrap();
+        presenter.present(&Pixels { data: &data, width: w, height: h }, &[whole(size())], Scrolling::default(), &mut out).unwrap();
         term.feed(&out);
         assert_eq!(term.screenshot().pixel(5, 5), [13, 15, 19, 255], "the terminal's background shows through");
     }
@@ -509,7 +982,7 @@ mod tests {
         let pixels = Pixels { data: &data, width: w, height: h };
         let frame = |presenter: &mut Presenter, area| {
             let mut out = Vec::new();
-            presenter.present(&pixels, &[area], &mut out).unwrap();
+            presenter.present(&pixels, &[area], Scrolling::default(), &mut out).unwrap();
             String::from_utf8(out).unwrap()
         };
         let first = frame(&mut presenter, Area { x: 0, y: 0, w: 1, h: 1 });

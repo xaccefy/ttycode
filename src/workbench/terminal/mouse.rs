@@ -20,9 +20,6 @@ use crate::term::input::{Button, Key, KeyEvent, MouseEvent, MouseKind};
 use crate::workbench::quick::Action;
 use crate::workbench::{App, Focus};
 
-/// How far a notch of the wheel goes.
-const NOTCH: f32 = 50.0;
-
 /// What the mouse does while its button is held.
 #[derive(Debug, Clone, Copy)]
 pub struct Dragging {
@@ -285,7 +282,7 @@ impl App {
                     };
                     terminal.write(arrow.repeat(dy.unsigned_abs() as usize));
                 } else {
-                    terminal.scroll_pixels(dy as f32 * NOTCH * sensitivity * fast);
+                    terminal.scroll_pixels(dy as f32 * self.wheel.step.1 * sensitivity * fast);
                 }
             }
             _ => {}

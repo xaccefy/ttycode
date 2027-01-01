@@ -8,7 +8,7 @@ use std::time::{Duration, Instant};
 use crate::files::Files;
 use crate::gfx::Screen;
 use crate::ipc::Request;
-use crate::term::input::{Decoder, Event};
+use crate::term::input::{Decoder, Event, MouseKind};
 use crate::term::kitty::Presenter;
 use crate::term::session::{self, Capabilities, PartialPalette};
 use crate::term::tmux;
@@ -45,24 +45,37 @@ struct Colors {
     told: Option<PartialPalette>,
 }
 
-/// A frame that was sent and not yet answered for.
+/// When the next frame may be drawn.
 struct Pace {
+    /// A frame that was sent and not yet answered for.
     sent: Option<Instant>,
+    /// When the last one was begun, and how long the display shows each.
+    begun: Instant,
+    beat: Duration,
 }
 
 impl Pace {
     /// A terminal that does not answer is not waited for longer than this.
     const PATIENCE: Duration = Duration::from_millis(250);
 
-    fn ready(&self) -> bool {
-        self.sent.is_none_or(|at| at.elapsed() > Self::PATIENCE)
+    /// How long to wait, if at all. What moves by itself is drawn as often as the display shows it.
+    fn wait(&self, gliding: bool) -> Option<Duration> {
+        let answer = self.sent.map(|at| (at + Self::PATIENCE).saturating_duration_since(Instant::now()));
+        let beat = gliding.then(|| (self.begun + self.beat).saturating_duration_since(Instant::now()));
+        answer.max(beat).filter(|wait| !wait.is_zero())
+    }
+
+    /// A frame is begun. While things move, frames keep the time of the display.
+    fn begin(&mut self, gliding: bool) {
+        let (now, next) = (Instant::now(), self.begun + self.beat);
+        self.begun = if gliding && now < next + self.beat { next.min(now) } else { now };
     }
 }
 
 pub fn run(tty: &mut Tty, found: &Capabilities, options: Options) -> Result<i32, String> {
     let medium = found.medium.ok_or("this terminal cannot display graphics")?;
     let remote = session::is_remote();
-    let displays = if remote { Vec::new() } else { crate::term::display::scales() };
+    let (displays, rate) = if remote { Default::default() } else { crate::term::display::displays() };
     let mut size = found.size;
     let mut cell_known = size.cell;
     let (jobs, messages) = channel::<Message>();
@@ -73,6 +86,9 @@ pub fn run(tty: &mut Tty, found: &Capabilities, options: Options) -> Result<i32,
     let mut screen = Screen::new(size.pixels(), now_scale, &app.fonts(), app.color("editor.background").alpha(1.0)).map_err(|e| format!("could not set up drawing: {e}"))?;
     let mut fonts = app.fonts();
     let mut presenter = Presenter::new(medium, size);
+    if found.exact() {
+        presenter = presenter.exact();
+    }
     presenter.tmux = tmux::inside();
 
     // Signals and other threads wake the loop through the same channel.
@@ -101,18 +117,18 @@ pub fn run(tty: &mut Tty, found: &Capabilities, options: Options) -> Result<i32,
     app.start(options.start);
     let mut decoder = Decoder::default();
     let mut events = Vec::new();
-    let mut pace = Pace { sent: None };
+    let mut pace = Pace { sent: None, begun: Instant::now(), beat: Duration::from_secs_f32(1.0 / rate.unwrap_or(60.0).clamp(30.0, 240.0)) };
     let mut colors = Colors::default();
     let mut dirty = true;
     let mut pointer = "default";
     let mut title = String::new();
     let mut first = true;
     let mut out = Vec::new();
-    // For finding out what takes long: a line for every frame.
+    // For finding out what takes long: a line for every frame, and one when the wheel is told of.
     let mut times = std::env::var_os("TTYCODE_FRAMES").and_then(|path| std::fs::File::create(path).ok());
     let mut window = || loop {
-        if dirty && pace.ready() {
-            dirty = false;
+        if dirty && pace.wait(app.gliding()).is_none() {
+            pace.begin(app.gliding());
             let begun = Instant::now();
             let wanted = scale(&app);
             if wanted != now_scale {
@@ -129,14 +145,17 @@ pub fn run(tty: &mut Tty, found: &Capabilities, options: Options) -> Result<i32,
             screen.set_background(app.color("editor.background").alpha(if transparent { 0.0 } else { 1.0 }), transparent);
             let mut painter = screen.painter::<Hit>();
             app.measure = Some(screen.painter());
+            let cell = (size.cell.0 as f32 / now_scale, size.cell.1 as f32 / now_scale);
+            app.wheel = found.wheel(cell, &|name| std::env::var(name).ok());
             app.paint(&mut painter);
+            dirty = app.gliding();
             let painted = begun.elapsed();
             let drawn = screen.finish(painter);
             let finished = begun.elapsed();
             app.regions = drawn.regions;
             out.clear();
             if !drawn.changed.is_empty() {
-                presenter.present(&screen.pixels(), &drawn.changed, &mut out).map_err(|e| e.to_string())?;
+                presenter.present(&screen.pixels(), &drawn.changed, drawn.scrolling, &mut out).map_err(|e| e.to_string())?;
                 // The answer to this tells that the terminal has shown the frame.
                 out.extend_from_slice(b"\x1b[5n");
                 pace.sent = Some(Instant::now());
@@ -169,7 +188,7 @@ pub fn run(tty: &mut Tty, found: &Capabilities, options: Options) -> Result<i32,
             }
             if let Some(times) = &mut times {
                 let area: f32 = drawn.changed.iter().map(|r| (r.w * r.h) as f32).sum();
-                let _ = std::io::Write::write_fmt(times, format_args!("{:.3} paint {:.1} draw {:.1} send {:.1} ms, {:.0} kpx\n", app.started.elapsed().as_secs_f64(), painted.as_secs_f64() * 1e3, (finished - painted).as_secs_f64() * 1e3, (begun.elapsed() - finished).as_secs_f64() * 1e3, area / 1e3));
+                let _ = std::io::Write::write_fmt(times, format_args!("{:.4} paint {:.1} draw {:.1} send {:.1} ms, {:.0} kpx\n", app.started.elapsed().as_secs_f64(), painted.as_secs_f64() * 1e3, (finished - painted).as_secs_f64() * 1e3, (begun.elapsed() - finished).as_secs_f64() * 1e3, area / 1e3));
             }
             if std::mem::take(&mut first) {
                 app.first_frame(options.began.elapsed(), &options.stages);
@@ -184,6 +203,10 @@ pub fn run(tty: &mut Tty, found: &Capabilities, options: Options) -> Result<i32,
                     match one {
                         Message::Input(bytes) => {
                             decoder.feed(&bytes, &mut events);
+                            let steps = events.iter().filter(|e| matches!(e, Event::Mouse(m) if matches!(m.kind, MouseKind::Wheel(..)))).count();
+                            if let Some(times) = times.as_mut().filter(|_| steps > 0) {
+                                let _ = std::io::Write::write_fmt(times, format_args!("{:.4} wheel {steps}\n", app.started.elapsed().as_secs_f64()));
+                            }
                             handle(&mut app, &mut events, &mut pace, &mut dirty, now_scale, size, found, &mut cell_known, &mut colors);
                             if std::mem::take(&mut colors.wanted) {
                                 // The answer to the last question tells that there are no more.
@@ -196,13 +219,15 @@ pub fn run(tty: &mut Tty, found: &Capabilities, options: Options) -> Result<i32,
                                 if new.cell.0 == 0 || new.cell.1 == 0 {
                                     new.cell = cell_known;
                                 }
+                                out.clear();
+                                presenter.resize(new, &mut out);
+                                guard.tty.write_all(&out).map_err(|e| e.to_string())?;
                                 if new != size {
                                     size = new;
-                                    out.clear();
-                                    presenter.resize(size, &mut out);
-                                    guard.tty.write_all(&out).map_err(|e| e.to_string())?;
                                     screen.resize(size.pixels(), now_scale);
                                 }
+                                // Of the same size it may be another window, which has no pictures yet.
+                                screen.redraw();
                                 dirty = true;
                             }
                             if tty::quit_signal().is_some() {
@@ -288,7 +313,7 @@ fn next(messages: &Receiver<Message>, app: &App, pace: &Pace, dirty: bool, escap
     let mut wait = app.wake.map(|at| at.saturating_duration_since(Instant::now()));
     let mut sooner = |other: Duration| wait = Some(wait.map_or(other, |w| w.min(other)));
     if dirty {
-        sooner(pace.sent.map_or(Duration::ZERO, |at| Pace::PATIENCE.saturating_sub(at.elapsed())));
+        sooner(pace.wait(app.gliding()).unwrap_or_default());
     }
     if escape {
         // An escape that nothing follows is the key.
@@ -336,6 +361,10 @@ fn handle(app: &mut App, events: &mut Vec<Event>, pace: &mut Pace, dirty: &mut b
                 }
                 mouse.x = (mouse.x as f32 / scale) as i32;
                 mouse.y = (mouse.y as f32 / scale) as i32;
+                // Some terminals tell of the pointer with every step of the wheel: that is no news.
+                if mouse.kind == MouseKind::Move && app.mouse == (mouse.x as f32, mouse.y as f32) && app.mods == mouse.mods {
+                    continue;
+                }
                 app.event(Event::Mouse(mouse));
             }
             other => app.event(other),

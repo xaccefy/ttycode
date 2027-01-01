@@ -355,6 +355,7 @@ impl Bar {
 /// Draws a vertical scrollbar along the right edge of `rect`.
 pub fn scrollbar<H>(p: &mut Painter<H>, rect: Rect, theme: &Theme, bar: Bar, state: BarState, hit: H) {
     let Some((top, size)) = bar.slider(rect.h) else { return };
+    p.scrolls(Rect::new(rect.x, rect.y, rect.w - bar.width, rect.h), bar.scroll);
     let track = Rect::new(rect.right() - bar.width, rect.y, bar.width, rect.h);
     p.region(track, hit, Pointer::Default);
     let color = match state {

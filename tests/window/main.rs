@@ -8,6 +8,7 @@ mod files;
 mod git;
 mod lists;
 mod pages;
+mod scrolling;
 mod server;
 mod terminal;
 

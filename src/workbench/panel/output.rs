@@ -130,7 +130,9 @@ impl Output {
             all.push_str(&if level.is_some() { format!("{stamp} {line}\n") } else { format!("{stamp} [info] {line}\n") });
         }
         if all.len() > MOST {
-            let cut = all[all.ceil_char_boundary(all.len() - MOST / 2)..].find('\n').map_or(0, |at| all.ceil_char_boundary(all.len() - MOST / 2) + at + 1);
+            // Not in the middle of a character.
+            let half = (all.len() - MOST / 2..all.len()).find(|at| all.is_char_boundary(*at)).unwrap_or(all.len());
+            let cut = all[half..].find('\n').map_or(0, |at| half + at + 1);
             all.drain(..cut);
         }
         self.stale |= self.channel == channel;

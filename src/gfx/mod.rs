@@ -20,7 +20,7 @@ pub use cpui_render::{Color, Font, FontKind, FontWeight, Rect};
 use unicode_segmentation::UnicodeSegmentation;
 use unicode_width::UnicodeWidthChar;
 
-use crate::term::kitty::{Area, Pixels};
+use crate::term::kitty::{Area, Moved, Pixels, Scrolling};
 
 /// The fonts of the window: which files, in which order.
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -310,6 +310,14 @@ pub struct Region<H> {
     pub tooltip: Option<String>,
 }
 
+/// Something that shows a part of what is taller than it: where, and how far it is scrolled, in
+/// whole pixels of the terminal.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct Scrolled {
+    area: Area,
+    at: i32,
+}
+
 /// Describes a frame. `H` is what mouse regions stand for.
 pub struct Painter<H> {
     fonts: FontSystem,
@@ -317,6 +325,7 @@ pub struct Painter<H> {
     text: String,
     clips: Vec<Rect>,
     regions: Vec<Region<H>>,
+    scrolled: Vec<Scrolled>,
     pub scale: f32,
     pub size: (f32, f32),
     /// Whether the fonts of code and of terminals come in one weight only.
@@ -343,6 +352,22 @@ impl<H> Painter<H> {
         let out = paint(self);
         self.clips.pop();
         out
+    }
+
+    /// Tells that `rect` shows something taller from `at` on, in pixels from its top. When that
+    /// changes the terminal can move what it has. It is a hint: whatever else is different there is
+    /// found by comparing.
+    pub fn scrolls(&mut self, rect: Rect, at: f32) {
+        let (s, rect) = (self.scale, self.clip().intersect(rect));
+        let (x, y) = ((rect.x * s).ceil().max(0.0) as u32, (rect.y * s).ceil().max(0.0) as u32);
+        let (right, bottom) = ((rect.right() * s).floor().max(0.0) as u32, (rect.bottom() * s).floor().max(0.0) as u32);
+        if right > x && bottom > y {
+            let new = Scrolled { area: Area { x, y, w: right - x, h: bottom - y }, at: (at * s).round() as i32 };
+            // Who told of a part of it before knew better what moves.
+            if !self.scrolled.iter().any(|s| s.at == new.at && s.area.with(&new.area) == new.area) {
+                self.scrolled.push(new);
+            }
+        }
     }
 
     /// The nearest place that lies on whole physical pixels.
@@ -755,6 +780,7 @@ impl<H> Painter<H> {
 pub struct Drawn<H> {
     /// The parts of the window that look different now.
     pub changed: Vec<Area>,
+    pub scrolling: Scrolling,
     pub regions: Vec<Region<H>>,
     pub caret: Option<Rect>,
 }
@@ -772,6 +798,8 @@ pub struct Screen {
     before: Vec<(u64, Rect)>,
     /// What the next frame draws again.
     damaged: Vec<Area>,
+    /// What could scroll in the last frame.
+    scrolled: Vec<Scrolled>,
     scale: f32,
     size: (u32, u32),
 }
@@ -781,7 +809,7 @@ impl Screen {
         let (w, h) = (size.0 as f32 / scale, size.1 as f32 / scale);
         let renderer = Renderer::offscreen_with(w, h, scale, background, &font_set(setup)).map_err(|e| e.to_string())?;
         let renderer = renderer.with_threads(THREADS);
-        Ok(Screen { renderer, background, setup: setup.clone(), regular: single_weight(setup), before: Vec::new(), damaged: Vec::new(), scale, size })
+        Ok(Screen { renderer, background, setup: setup.clone(), regular: single_weight(setup), before: Vec::new(), damaged: Vec::new(), scrolled: Vec::new(), scale, size })
     }
 
     pub fn resize(&mut self, size: (u32, u32), scale: f32) {
@@ -845,6 +873,7 @@ impl Screen {
             text: String::new(),
             clips: Vec::new(),
             regions: Vec::new(),
+            scrolled: Vec::new(),
             scale: self.scale,
             size: self.logical_size(),
             regular: self.regular,
@@ -854,7 +883,10 @@ impl Screen {
     }
 
     pub fn finish<H>(&mut self, painter: Painter<H>) -> Drawn<H> {
-        let Painter { commands, text, regions, caret, .. } = painter;
+        let Painter { commands, text, regions, caret, scrolled, .. } = painter;
+        let could = scrolled.iter().map(|s| s.area).max_by_key(Area::pixels);
+        let scrolling = Scrolling { moved: moved(&self.scrolled, &scrolled), could };
+        self.scrolled = scrolled;
         self.damaged.clear();
         if self.renderer.is_invalidated() {
             self.damaged.push(Area { x: 0, y: 0, w: self.size.0, h: self.size.1 });
@@ -882,7 +914,7 @@ impl Screen {
             }
             if !self.damaged_any(&commands) {
                 self.before = commands.iter().map(|c| (c.hash, c.bounds)).collect();
-                return Drawn { changed: Vec::new(), regions, caret };
+                return Drawn { changed: Vec::new(), scrolling, regions, caret };
             }
         }
         self.renderer.draw(|frame| {
@@ -893,7 +925,7 @@ impl Screen {
             }
         });
         self.before = commands.iter().map(|c| (c.hash, c.bounds)).collect();
-        Drawn { changed: std::mem::take(&mut self.damaged), regions, caret }
+        Drawn { changed: std::mem::take(&mut self.damaged), scrolling, regions, caret }
     }
 
     fn damage(&mut self, bounds: Rect) {
@@ -916,6 +948,21 @@ impl Screen {
         let snapshot = self.renderer.snapshot().expect("an offscreen renderer keeps its image");
         Pixels { data: &snapshot.pixels, width: snapshot.width, height: snapshot.height }
     }
+}
+
+/// The largest part that scrolled between two frames. Parts beside each other that scroll together,
+/// as the sides of a comparison do, are one.
+fn moved(before: &[Scrolled], now: &[Scrolled]) -> Option<Moved> {
+    let mut found: Vec<Moved> = Vec::new();
+    for one in now {
+        let Some(last) = before.iter().find(|b| b.area == one.area && b.at != one.at) else { continue };
+        let new = Moved { area: one.area, up: one.at - last.at };
+        match found.iter_mut().find(|m| (m.up, m.area.y, m.area.h) == (new.up, new.area.y, new.area.h)) {
+            Some(beside) => beside.area = beside.area.with(&new.area),
+            None => found.push(new),
+        }
+    }
+    found.into_iter().max_by_key(|m| m.area.pixels())
 }
 
 fn draw(frame: &mut Frame<'_>, command: &Command, texts: &str) {

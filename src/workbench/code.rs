@@ -245,11 +245,18 @@ pub fn paint<H: Clone>(p: &mut Painter<H>, rect: Rect, view: &mut View, document
     view.metrics = Metrics { line_height, cell, width: text_width, height: rect.h };
     view.layout(document, cx.config);
     view.follow_cursor(document, cx.config);
-    view.scroll_y = view.scroll_y.clamp(0.0, view.max_scroll(cx.config));
+    // On whole pixels of the terminal, so that a line looks the same wherever it is scrolled to.
+    view.scroll_y = p.snap(view.scroll_y.clamp(0.0, view.max_scroll(cx.config)));
     let rows = view.map.row_count();
     let first = view.first_row();
     let last = (view.map.row_at(view.scroll_y + rect.h, line_height).ceil().max(0.0) as usize + 1).min(rows);
     // The lines in sight have to be colored now; the rest can wait.
+    let (from, to) = match geometry.minimap {
+        map if map == 0.0 => (rect.x, rect.right() - 14.0),
+        map if geometry.minimap_x == rect.x => (rect.x + map, rect.right() - 14.0),
+        _ => (rect.x, geometry.minimap_x),
+    };
+    p.scrolls(Rect::new(from, rect.y, to - from, rect.h), view.scroll_y);
     let bottom = view.map.row(&document.buffer, last.saturating_sub(1)).line + 1;
     document.highlight(bottom, Duration::from_millis(12));
 
@@ -978,7 +985,7 @@ fn paint_row<H>(p: &mut Painter<H>, view: &mut View, document: &Document, cx: &C
     }
     while show_hints && !shown.continues && hints.peek().is_some_and(|h| h.at >= start + column) {
         if let Some(hint) = hints.next() {
-            hint_boxes.push((cell, hint_text(hint), hint.color));
+            hint_boxes.push((cell + usize::from(hint.pad_left), hint.text.clone(), hint.color));
             cell += hint_width(hint);
         }
     }
@@ -1033,10 +1040,11 @@ fn paint_row<H>(p: &mut Painter<H>, view: &mut View, document: &Document, cx: &C
         }
         let size = (g.font_size * 0.9).floor();
         let color = theme.color("editorInlayHint.foreground");
+        // The smaller letters have some room on both sides; what keeps a hint apart is outside.
         let width = text.chars().map(|c| c.width().unwrap_or(0)).sum::<usize>() as f32 * g.cell;
-        let place = Rect::new(x_of(cell), y + 1.0, width - g.cell * 0.2, g.line_height - 2.0);
+        let place = Rect::new(x_of(cell) + g.cell * 0.1, y + 1.0, width - g.cell * 0.2, g.line_height - 2.0);
         p.rounded(place, 3.0, theme.color("editorInlayHint.background"));
-        p.text(Rect::new(place.x + 2.0, y, width, g.line_height), text.trim(), Ink { font: editor_font(size), color });
+        p.text_center(Rect::new(place.x, y, place.w, g.line_height), text.trim(), Ink { font: editor_font(size), color });
     }
     if let Some(note) = part.and_then(super::conflicts::note).filter(|_| !shown.continues) {
         p.cells((x_of(cell + 1), baseline), g.cell, note, Ink { font: base, color: theme.color("descriptionForeground") }, false);

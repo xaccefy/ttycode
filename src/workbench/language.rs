@@ -863,7 +863,8 @@ impl App {
         if self.config.str("editor.semanticHighlighting.enabled") != "false" {
             self.ask_tokens(id, version);
         }
-        if self.config.str("editor.inlayHints.enabled") != "off" {
+        // Nothing tells when Ctrl and Alt are held alone, so what waits for them stays as it is.
+        if matches!(self.config.str("editor.inlayHints.enabled"), "on" | "onUnlessPressed") {
             self.ask_hints(id, version);
         }
         if self.config.bool("editor.folding") {

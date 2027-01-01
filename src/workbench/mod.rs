@@ -33,6 +33,7 @@ pub mod fixes;
 pub mod folders;
 pub mod formatters;
 pub mod frame;
+pub mod glide;
 pub mod hierarchy;
 pub mod fuzzy;
 pub mod gitcommands;
@@ -566,6 +567,9 @@ pub struct App {
     pub dwell: Option<((GroupId, usize), Instant)>,
     /// When the wheel last went to another tab.
     pub wheeled: Option<Instant>,
+    /// What the terminal makes of the wheel, and what of it is still on its way.
+    pub wheel: glide::Wheel,
+    pub glide: Option<glide::Glide>,
     pub clicks: input::Clicks,
     pub chord: Vec<Stroke>,
     /// Said in the status bar for a while.
@@ -733,6 +737,8 @@ impl App {
             pressed: None,
             dwell: None,
             wheeled: None,
+            wheel: glide::Wheel::default(),
+            glide: None,
             clicks: input::Clicks::default(),
             chord: Vec::new(),
             status_message: None,

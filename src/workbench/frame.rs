@@ -25,6 +25,7 @@ impl App {
     pub fn paint(&mut self, p: &mut Painter<Hit>) {
         self.size = p.size;
         self.wake = None;
+        self.glide_on(Instant::now(), p.scale);
         if self.onboard.is_some() {
             return self.paint_onboard(p);
         }
