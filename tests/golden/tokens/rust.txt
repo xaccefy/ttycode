@@ -1,0 +1,272 @@
+>use std::io;
+3 source.rust meta.use.rust keyword.other.rust
+4 source.rust meta.use.rust
+7 source.rust meta.use.rust entity.name.namespace.rust
+9 source.rust meta.use.rust keyword.operator.namespace.rust
+11 source.rust meta.use.rust
+12 source.rust meta.use.rust punctuation.semi.rust
+>
+0 source.rust
+>fn main() {
+2 source.rust meta.function.definition.rust keyword.other.fn.rust
+3 source.rust meta.function.definition.rust
+7 source.rust meta.function.definition.rust entity.name.function.rust
+9 source.rust meta.function.definition.rust punctuation.brackets.round.rust
+10 source.rust meta.function.definition.rust
+11 source.rust meta.function.definition.rust punctuation.brackets.curly.rust
+>    println!("Guess the number!");
+4 source.rust
+12 source.rust meta.macro.rust entity.name.function.macro.rust
+13 source.rust punctuation.brackets.round.rust
+14 source.rust string.quoted.double.rust punctuation.definition.string.rust
+31 source.rust string.quoted.double.rust
+32 source.rust string.quoted.double.rust punctuation.definition.string.rust
+33 source.rust punctuation.brackets.round.rust
+34 source.rust punctuation.semi.rust
+>
+0 source.rust
+>    println!("Please input your guess.");
+4 source.rust
+12 source.rust meta.macro.rust entity.name.function.macro.rust
+13 source.rust punctuation.brackets.round.rust
+14 source.rust string.quoted.double.rust punctuation.definition.string.rust
+38 source.rust string.quoted.double.rust
+39 source.rust string.quoted.double.rust punctuation.definition.string.rust
+40 source.rust punctuation.brackets.round.rust
+41 source.rust punctuation.semi.rust
+>
+0 source.rust
+>    let mut guess = String::new();
+4 source.rust
+7 source.rust keyword.other.rust storage.type.rust
+8 source.rust
+11 source.rust storage.modifier.mut.rust
+12 source.rust
+17 source.rust variable.other.rust
+18 source.rust
+19 source.rust keyword.operator.assignment.equal.rust
+20 source.rust
+26 source.rust entity.name.type.rust
+28 source.rust keyword.operator.namespace.rust
+31 source.rust meta.function.call.rust entity.name.function.rust
+33 source.rust meta.function.call.rust punctuation.brackets.round.rust
+34 source.rust punctuation.semi.rust
+>
+0 source.rust
+>    io::stdin().read_line(&mut guess)
+4 source.rust
+6 source.rust entity.name.namespace.rust
+8 source.rust keyword.operator.namespace.rust
+13 source.rust meta.function.call.rust entity.name.function.rust
+15 source.rust meta.function.call.rust punctuation.brackets.round.rust
+16 source.rust keyword.operator.access.dot.rust
+25 source.rust meta.function.call.rust entity.name.function.rust
+26 source.rust meta.function.call.rust punctuation.brackets.round.rust
+27 source.rust meta.function.call.rust keyword.operator.borrow.and.rust
+30 source.rust meta.function.call.rust storage.modifier.mut.rust
+31 source.rust meta.function.call.rust
+36 source.rust meta.function.call.rust variable.other.rust
+37 source.rust meta.function.call.rust punctuation.brackets.round.rust
+>        .ok()
+8 source.rust
+9 source.rust keyword.operator.access.dot.rust
+11 source.rust meta.function.call.rust entity.name.function.rust
+13 source.rust meta.function.call.rust punctuation.brackets.round.rust
+>        .expect("Failed to read line");
+8 source.rust
+9 source.rust keyword.operator.access.dot.rust
+15 source.rust meta.function.call.rust entity.name.function.rust
+16 source.rust meta.function.call.rust punctuation.brackets.round.rust
+17 source.rust meta.function.call.rust string.quoted.double.rust punctuation.definition.string.rust
+36 source.rust meta.function.call.rust string.quoted.double.rust
+37 source.rust meta.function.call.rust string.quoted.double.rust punctuation.definition.string.rust
+38 source.rust meta.function.call.rust punctuation.brackets.round.rust
+39 source.rust punctuation.semi.rust
+>
+0 source.rust
+>    println!("You guessed: {}", guess);
+4 source.rust
+12 source.rust meta.macro.rust entity.name.function.macro.rust
+13 source.rust punctuation.brackets.round.rust
+14 source.rust string.quoted.double.rust punctuation.definition.string.rust
+27 source.rust string.quoted.double.rust
+29 source.rust string.quoted.double.rust meta.interpolation.rust punctuation.definition.interpolation.rust
+30 source.rust string.quoted.double.rust punctuation.definition.string.rust
+31 source.rust punctuation.comma.rust
+32 source.rust
+37 source.rust variable.other.rust
+38 source.rust punctuation.brackets.round.rust
+39 source.rust punctuation.semi.rust
+>}
+1 source.rust punctuation.brackets.curly.rust
+>impl Foo<A,B>
+4 source.rust keyword.other.rust
+5 source.rust
+8 source.rust entity.name.type.rust
+9 source.rust punctuation.brackets.angle.rust
+10 source.rust entity.name.type.rust
+11 source.rust punctuation.comma.rust
+12 source.rust entity.name.type.rust
+13 source.rust punctuation.brackets.angle.rust
+>    where A: B
+4 source.rust
+9 source.rust keyword.other.rust
+10 source.rust
+11 source.rust entity.name.type.rust
+12 source.rust keyword.operator.key-value.rust
+13 source.rust
+14 source.rust entity.name.type.rust
+>{ }
+1 source.rust punctuation.brackets.curly.rust
+2 source.rust
+3 source.rust punctuation.brackets.curly.rust
+>
+0 source.rust
+>impl Foo<A,B> for C
+4 source.rust keyword.other.rust
+5 source.rust
+8 source.rust entity.name.type.rust
+9 source.rust punctuation.brackets.angle.rust
+10 source.rust entity.name.type.rust
+11 source.rust punctuation.comma.rust
+12 source.rust entity.name.type.rust
+13 source.rust punctuation.brackets.angle.rust
+14 source.rust
+17 source.rust keyword.control.rust
+18 source.rust
+19 source.rust entity.name.type.rust
+>    where A: B
+4 source.rust
+9 source.rust keyword.other.rust
+10 source.rust
+11 source.rust entity.name.type.rust
+12 source.rust keyword.operator.key-value.rust
+13 source.rust
+14 source.rust entity.name.type.rust
+>{ }
+1 source.rust punctuation.brackets.curly.rust
+2 source.rust
+3 source.rust punctuation.brackets.curly.rust
+>
+0 source.rust
+>impl Foo<A,B> for C
+4 source.rust keyword.other.rust
+5 source.rust
+8 source.rust entity.name.type.rust
+9 source.rust punctuation.brackets.angle.rust
+10 source.rust entity.name.type.rust
+11 source.rust punctuation.comma.rust
+12 source.rust entity.name.type.rust
+13 source.rust punctuation.brackets.angle.rust
+14 source.rust
+17 source.rust keyword.control.rust
+18 source.rust
+19 source.rust entity.name.type.rust
+>{
+1 source.rust punctuation.brackets.curly.rust
+>    fn foo<A,B> -> C
+4 source.rust
+6 source.rust meta.function.definition.rust keyword.other.fn.rust
+7 source.rust meta.function.definition.rust
+10 source.rust meta.function.definition.rust entity.name.function.rust
+11 source.rust meta.function.definition.rust punctuation.brackets.angle.rust
+12 source.rust meta.function.definition.rust entity.name.type.rust
+13 source.rust meta.function.definition.rust punctuation.comma.rust
+14 source.rust meta.function.definition.rust entity.name.type.rust
+15 source.rust meta.function.definition.rust punctuation.brackets.angle.rust
+16 source.rust meta.function.definition.rust
+18 source.rust meta.function.definition.rust keyword.operator.arrow.skinny.rust
+19 source.rust meta.function.definition.rust
+20 source.rust meta.function.definition.rust entity.name.type.rust
+>        where A: B
+8 source.rust meta.function.definition.rust
+13 source.rust meta.function.definition.rust keyword.other.rust
+14 source.rust meta.function.definition.rust
+15 source.rust meta.function.definition.rust entity.name.type.rust
+16 source.rust meta.function.definition.rust keyword.operator.key-value.rust
+17 source.rust meta.function.definition.rust
+18 source.rust meta.function.definition.rust entity.name.type.rust
+>    { }
+4 source.rust meta.function.definition.rust
+5 source.rust meta.function.definition.rust punctuation.brackets.curly.rust
+6 source.rust
+7 source.rust punctuation.brackets.curly.rust
+>}
+1 source.rust punctuation.brackets.curly.rust
+>
+0 source.rust
+>fn foo<A,B> -> C
+2 source.rust meta.function.definition.rust keyword.other.fn.rust
+3 source.rust meta.function.definition.rust
+6 source.rust meta.function.definition.rust entity.name.function.rust
+7 source.rust meta.function.definition.rust punctuation.brackets.angle.rust
+8 source.rust meta.function.definition.rust entity.name.type.rust
+9 source.rust meta.function.definition.rust punctuation.comma.rust
+10 source.rust meta.function.definition.rust entity.name.type.rust
+11 source.rust meta.function.definition.rust punctuation.brackets.angle.rust
+12 source.rust meta.function.definition.rust
+14 source.rust meta.function.definition.rust keyword.operator.arrow.skinny.rust
+15 source.rust meta.function.definition.rust
+16 source.rust meta.function.definition.rust entity.name.type.rust
+>    where A: B
+4 source.rust meta.function.definition.rust
+9 source.rust meta.function.definition.rust keyword.other.rust
+10 source.rust meta.function.definition.rust
+11 source.rust meta.function.definition.rust entity.name.type.rust
+12 source.rust meta.function.definition.rust keyword.operator.key-value.rust
+13 source.rust meta.function.definition.rust
+14 source.rust meta.function.definition.rust entity.name.type.rust
+>{ }
+1 source.rust meta.function.definition.rust punctuation.brackets.curly.rust
+2 source.rust
+3 source.rust punctuation.brackets.curly.rust
+>
+0 source.rust
+>struct Foo<A,B>
+6 source.rust keyword.declaration.struct.rust storage.type.rust
+7 source.rust
+10 source.rust entity.name.type.struct.rust
+11 source.rust punctuation.brackets.angle.rust
+12 source.rust entity.name.type.rust
+13 source.rust punctuation.comma.rust
+14 source.rust entity.name.type.rust
+15 source.rust punctuation.brackets.angle.rust
+>    where A: B
+4 source.rust
+9 source.rust keyword.other.rust
+10 source.rust
+11 source.rust entity.name.type.rust
+12 source.rust keyword.operator.key-value.rust
+13 source.rust
+14 source.rust entity.name.type.rust
+>{ }
+1 source.rust punctuation.brackets.curly.rust
+2 source.rust
+3 source.rust punctuation.brackets.curly.rust
+>
+0 source.rust
+>trait Foo<A,B> : C
+5 source.rust keyword.declaration.trait.rust storage.type.rust
+6 source.rust
+9 source.rust entity.name.type.trait.rust
+10 source.rust punctuation.brackets.angle.rust
+11 source.rust entity.name.type.rust
+12 source.rust punctuation.comma.rust
+13 source.rust entity.name.type.rust
+14 source.rust punctuation.brackets.angle.rust
+15 source.rust
+16 source.rust keyword.operator.key-value.rust
+17 source.rust
+18 source.rust entity.name.type.rust
+>    where A: B
+4 source.rust
+9 source.rust keyword.other.rust
+10 source.rust
+11 source.rust entity.name.type.rust
+12 source.rust keyword.operator.key-value.rust
+13 source.rust
+14 source.rust entity.name.type.rust
+>{ }
+1 source.rust punctuation.brackets.curly.rust
+2 source.rust
+3 source.rust punctuation.brackets.curly.rust

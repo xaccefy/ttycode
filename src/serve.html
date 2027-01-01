@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ttycode</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #111; }
+  canvas { position: absolute; inset: 0; outline: none; }
+  textarea { position: absolute; left: -100px; width: 1px; height: 1px; opacity: 0; }
+  p { color: #aaa; font: 14px sans-serif; text-align: center; margin-top: 40vh; }
+</style>
+<canvas></canvas><textarea autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+<script>
+const canvas = document.querySelector("canvas"), input = document.querySelector("textarea"), draw = canvas.getContext("2d", { alpha: false });
+const socket = new WebSocket(`ws://${location.host}/socket${location.search}`);
+socket.binaryType = "arraybuffer";
+const send = (message) => socket.readyState === 1 && socket.send(JSON.stringify(message));
+const mods = (e) => (e.shiftKey ? 1 : 0) | (e.altKey ? 2 : 0) | (e.ctrlKey ? 4 : 0) | (e.metaKey ? 8 : 0);
+const size = () => {
+  const scale = devicePixelRatio || 1, w = Math.max(200, Math.floor(innerWidth * scale)), h = Math.max(120, Math.floor(innerHeight * scale));
+  canvas.width = w; canvas.height = h;
+  canvas.style.width = `${w / scale}px`; canvas.style.height = `${h / scale}px`;
+  send({ t: "size", w, h, scale });
+};
+socket.onopen = () => { size(); input.focus(); };
+socket.onclose = () => { document.body.innerHTML = "<p>The window was closed. Reload the page to open it again.</p>"; };
+let last = Promise.resolve();
+const show = async (data) => {
+  // x, y, width, height, then the pixels, deflated.
+  const [x, y, w, h] = new Uint16Array(data, 0, 4);
+  const stream = new Blob([new Uint8Array(data, 8)]).stream().pipeThrough(new DecompressionStream("deflate"));
+  const pixels = new Uint8ClampedArray(await new Response(stream).arrayBuffer());
+  draw.putImageData(new ImageData(pixels, w, h), x, y);
+};
+socket.onmessage = ({ data }) => {
+  if (typeof data !== "string") { last = last.then(() => show(data)); return; }
+  const message = JSON.parse(data);
+  if (message.t === "shown") last = last.then(() => send({ t: "shown" }));
+  if (message.t === "cursor") canvas.style.cursor = message.name;
+  if (message.t === "title") document.title = message.text;
+  if (message.t === "copy") navigator.clipboard?.writeText(message.text).catch(() => {});
+  if (message.t === "open") open(message.url, "_blank", "noopener");
+};
+addEventListener("resize", size);
+const mouse = (kind) => (e) => {
+  e.preventDefault(); input.focus();
+  send({ t: "mouse", kind, x: e.clientX, y: e.clientY, button: e.button, buttons: e.buttons, mods: mods(e) });
+};
+canvas.addEventListener("mousedown", mouse("down"));
+addEventListener("mouseup", mouse("up"));
+canvas.addEventListener("mousemove", mouse("move"));
+canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+let turned = [0, 0];
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  turned = [turned[0] + e.deltaX, turned[1] + e.deltaY];
+  const steps = turned.map((d) => Math.trunc(d / 50));
+  turned = turned.map((d, i) => d - steps[i] * 50);
+  if (steps[0] || steps[1]) send({ t: "wheel", x: e.clientX, y: e.clientY, dx: steps[0], dy: steps[1], mods: mods(e) });
+}, { passive: false });
+addEventListener("keydown", (e) => {
+  if (e.isComposing || ["Control", "Shift", "Alt", "Meta"].includes(e.key)) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "v") return;
+  e.preventDefault();
+  send({ t: "key", key: e.key, code: e.code, mods: mods(e) });
+});
+input.addEventListener("compositionend", (e) => { send({ t: "text", text: e.data }); input.value = ""; });
+addEventListener("paste", (e) => { e.preventDefault(); send({ t: "paste", text: e.clipboardData.getData("text") }); });
+addEventListener("blur", () => send({ t: "focus", on: false }));
+addEventListener("focus", () => send({ t: "focus", on: true }));
+</script>

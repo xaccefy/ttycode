@@ -1,0 +1,360 @@
+>;; from http://clojure-doc.org/articles/tutorials/introduction.html
+1 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+67 source.clojure comment.line.semicolon.clojure
+>
+0 source.clojure
+>(require '[clojure.string :as str])
+1 source.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+8 source.clojure meta.expression.clojure keyword.control.clojure
+10 source.clojure meta.expression.clojure
+11 source.clojure meta.expression.clojure meta.vector.clojure punctuation.section.vector.begin.clojure
+25 source.clojure meta.expression.clojure meta.vector.clojure meta.symbol.clojure
+26 source.clojure meta.expression.clojure meta.vector.clojure
+29 source.clojure meta.expression.clojure meta.vector.clojure constant.keyword.clojure
+30 source.clojure meta.expression.clojure meta.vector.clojure
+33 source.clojure meta.expression.clojure meta.vector.clojure meta.symbol.clojure
+34 source.clojure meta.expression.clojure meta.vector.clojure punctuation.section.vector.end.trailing.clojure
+35 source.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+>(def the-answer 42)
+1 source.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+4 source.clojure meta.expression.clojure meta.definition.global.clojure keyword.control.clojure
+5 source.clojure meta.expression.clojure meta.definition.global.clojure
+15 source.clojure meta.expression.clojure meta.definition.global.clojure entity.global.clojure
+16 source.clojure meta.expression.clojure meta.definition.global.clojure
+18 source.clojure meta.expression.clojure meta.definition.global.clojure constant.numeric.long.clojure
+19 source.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+>[1 2 3]            ; A vector
+1 source.clojure meta.vector.clojure punctuation.section.vector.begin.clojure
+2 source.clojure meta.vector.clojure constant.numeric.long.clojure
+3 source.clojure meta.vector.clojure
+4 source.clojure meta.vector.clojure constant.numeric.long.clojure
+5 source.clojure meta.vector.clojure
+6 source.clojure meta.vector.clojure constant.numeric.long.clojure
+7 source.clojure meta.vector.clojure punctuation.section.vector.end.trailing.clojure
+19 source.clojure
+20 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+29 source.clojure comment.line.semicolon.clojure
+>[1 :two "three"]
+1 source.clojure meta.vector.clojure punctuation.section.vector.begin.clojure
+2 source.clojure meta.vector.clojure constant.numeric.long.clojure
+3 source.clojure meta.vector.clojure
+7 source.clojure meta.vector.clojure constant.keyword.clojure
+8 source.clojure meta.vector.clojure
+9 source.clojure meta.vector.clojure string.quoted.double.clojure punctuation.definition.string.begin.clojure
+14 source.clojure meta.vector.clojure string.quoted.double.clojure
+15 source.clojure meta.vector.clojure string.quoted.double.clojure punctuation.definition.string.end.clojure
+16 source.clojure meta.vector.clojure punctuation.section.vector.end.trailing.clojure
+>{:a 1 :b 2}
+1 source.clojure meta.map.clojure punctuation.section.map.begin.clojure
+3 source.clojure meta.map.clojure constant.keyword.clojure
+4 source.clojure meta.map.clojure
+5 source.clojure meta.map.clojure constant.numeric.long.clojure
+6 source.clojure meta.map.clojure
+8 source.clojure meta.map.clojure constant.keyword.clojure
+9 source.clojure meta.map.clojure
+10 source.clojure meta.map.clojure constant.numeric.long.clojure
+11 source.clojure meta.map.clojure punctuation.section.map.end.trailing.clojure
+>#{:a :b :c}
+2 source.clojure meta.set.clojure punctuation.section.set.begin.clojure
+4 source.clojure meta.set.clojure constant.keyword.clojure
+5 source.clojure meta.set.clojure
+7 source.clojure meta.set.clojure constant.keyword.clojure
+8 source.clojure meta.set.clojure
+10 source.clojure meta.set.clojure constant.keyword.clojure
+11 source.clojure meta.set.clojure punctuation.section.set.end.trailing.clojure
+>'(1 2 3)
+2 source.clojure meta.quoted-expression.clojure punctuation.section.expression.begin.clojure
+3 source.clojure meta.quoted-expression.clojure constant.numeric.long.clojure
+4 source.clojure meta.quoted-expression.clojure
+5 source.clojure meta.quoted-expression.clojure constant.numeric.long.clojure
+6 source.clojure meta.quoted-expression.clojure
+7 source.clojure meta.quoted-expression.clojure constant.numeric.long.clojure
+8 source.clojure meta.quoted-expression.clojure punctuation.section.expression.end.trailing.clojure
+>(def my-stuff ["shirt" "coat" "hat"])   ; this is more typical usage.
+1 source.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+4 source.clojure meta.expression.clojure meta.definition.global.clojure keyword.control.clojure
+5 source.clojure meta.expression.clojure meta.definition.global.clojure
+13 source.clojure meta.expression.clojure meta.definition.global.clojure entity.global.clojure
+14 source.clojure meta.expression.clojure meta.definition.global.clojure
+15 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure punctuation.section.vector.begin.clojure
+16 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure string.quoted.double.clojure punctuation.definition.string.begin.clojure
+21 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure string.quoted.double.clojure
+22 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure string.quoted.double.clojure punctuation.definition.string.end.clojure
+23 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure
+24 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure string.quoted.double.clojure punctuation.definition.string.begin.clojure
+28 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure string.quoted.double.clojure
+29 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure string.quoted.double.clojure punctuation.definition.string.end.clojure
+30 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure
+31 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure string.quoted.double.clojure punctuation.definition.string.begin.clojure
+34 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure string.quoted.double.clojure
+35 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure string.quoted.double.clojure punctuation.definition.string.end.clojure
+36 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure punctuation.section.vector.end.trailing.clojure
+37 source.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+40 source.clojure
+41 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+69 source.clojure comment.line.semicolon.clojure
+>
+0 source.clojure
+>(my-func (my-func2 arg1
+1 source.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+8 source.clojure meta.expression.clojure entity.name.function.clojure
+9 source.clojure meta.expression.clojure
+10 source.clojure meta.expression.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+18 source.clojure meta.expression.clojure meta.expression.clojure entity.name.function.clojure
+19 source.clojure meta.expression.clojure meta.expression.clojure
+23 source.clojure meta.expression.clojure meta.expression.clojure meta.symbol.clojure
+>                   arg2)
+19 source.clojure meta.expression.clojure meta.expression.clojure
+23 source.clojure meta.expression.clojure meta.expression.clojure meta.symbol.clojure
+24 source.clojure meta.expression.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+>         (other-func arg-a
+9 source.clojure meta.expression.clojure
+10 source.clojure meta.expression.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+20 source.clojure meta.expression.clojure meta.expression.clojure entity.name.function.clojure
+21 source.clojure meta.expression.clojure meta.expression.clojure
+26 source.clojure meta.expression.clojure meta.expression.clojure meta.symbol.clojure
+>                     (foo-bar arg-x
+21 source.clojure meta.expression.clojure meta.expression.clojure
+22 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+29 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure entity.name.function.clojure
+30 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure
+35 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure meta.symbol.clojure
+>                              arg-y
+30 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure
+35 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure meta.symbol.clojure
+>                              (+ arg-xx
+30 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure
+31 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+32 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure entity.name.function.clojure
+33 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure
+39 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure meta.symbol.clojure
+>                                 arg-yy
+33 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure
+39 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure meta.symbol.clojure
+>                                 arg-zz))
+33 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure
+39 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure meta.symbol.clojure
+40 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+41 source.clojure meta.expression.clojure meta.expression.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+>                     arg-b))
+21 source.clojure meta.expression.clojure meta.expression.clojure
+26 source.clojure meta.expression.clojure meta.expression.clojure meta.symbol.clojure
+27 source.clojure meta.expression.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+28 source.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+>'(+ 1 2 3)
+2 source.clojure meta.quoted-expression.clojure punctuation.section.expression.begin.clojure
+3 source.clojure meta.quoted-expression.clojure meta.symbol.clojure
+4 source.clojure meta.quoted-expression.clojure
+5 source.clojure meta.quoted-expression.clojure constant.numeric.long.clojure
+6 source.clojure meta.quoted-expression.clojure
+7 source.clojure meta.quoted-expression.clojure constant.numeric.long.clojure
+8 source.clojure meta.quoted-expression.clojure
+9 source.clojure meta.quoted-expression.clojure constant.numeric.long.clojure
+10 source.clojure meta.quoted-expression.clojure punctuation.section.expression.end.trailing.clojure
+>;; ⇒ (+ 1 2 3)
+1 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+16 source.clojure comment.line.semicolon.clojure
+>(let [width     10
+1 source.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+4 source.clojure meta.expression.clojure storage.control.clojure
+5 source.clojure meta.expression.clojure
+6 source.clojure meta.expression.clojure meta.vector.clojure punctuation.section.vector.begin.clojure
+11 source.clojure meta.expression.clojure meta.vector.clojure meta.symbol.clojure
+16 source.clojure meta.expression.clojure meta.vector.clojure
+18 source.clojure meta.expression.clojure meta.vector.clojure constant.numeric.long.clojure
+>      height    20
+6 source.clojure meta.expression.clojure meta.vector.clojure
+12 source.clojure meta.expression.clojure meta.vector.clojure meta.symbol.clojure
+16 source.clojure meta.expression.clojure meta.vector.clojure
+18 source.clojure meta.expression.clojure meta.vector.clojure constant.numeric.long.clojure
+>      thickness 2]
+6 source.clojure meta.expression.clojure meta.vector.clojure
+15 source.clojure meta.expression.clojure meta.vector.clojure meta.symbol.clojure
+16 source.clojure meta.expression.clojure meta.vector.clojure
+17 source.clojure meta.expression.clojure meta.vector.clojure constant.numeric.long.clojure
+18 source.clojure meta.expression.clojure meta.vector.clojure punctuation.section.vector.end.trailing.clojure
+>  (println "hello from inside the `let`.")
+2 source.clojure meta.expression.clojure
+3 source.clojure meta.expression.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+10 source.clojure meta.expression.clojure meta.expression.clojure entity.name.function.clojure
+11 source.clojure meta.expression.clojure meta.expression.clojure
+12 source.clojure meta.expression.clojure meta.expression.clojure string.quoted.double.clojure punctuation.definition.string.begin.clojure
+40 source.clojure meta.expression.clojure meta.expression.clojure string.quoted.double.clojure
+41 source.clojure meta.expression.clojure meta.expression.clojure string.quoted.double.clojure punctuation.definition.string.end.clojure
+42 source.clojure meta.expression.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+>  (* width
+2 source.clojure meta.expression.clojure
+3 source.clojure meta.expression.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+4 source.clojure meta.expression.clojure meta.expression.clojure entity.name.function.clojure
+5 source.clojure meta.expression.clojure meta.expression.clojure
+10 source.clojure meta.expression.clojure meta.expression.clojure meta.symbol.clojure
+>     height
+5 source.clojure meta.expression.clojure meta.expression.clojure
+11 source.clojure meta.expression.clojure meta.expression.clojure meta.symbol.clojure
+>     thickness))
+5 source.clojure meta.expression.clojure meta.expression.clojure
+14 source.clojure meta.expression.clojure meta.expression.clojure meta.symbol.clojure
+15 source.clojure meta.expression.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+16 source.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+>
+0 source.clojure
+>;; Vectors
+1 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+10 source.clojure comment.line.semicolon.clojure
+>(def v   [:a :b :c])
+1 source.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+4 source.clojure meta.expression.clojure meta.definition.global.clojure keyword.control.clojure
+5 source.clojure meta.expression.clojure meta.definition.global.clojure
+6 source.clojure meta.expression.clojure meta.definition.global.clojure entity.global.clojure
+9 source.clojure meta.expression.clojure meta.definition.global.clojure
+10 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure punctuation.section.vector.begin.clojure
+12 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure constant.keyword.clojure
+13 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure
+15 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure constant.keyword.clojure
+16 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure
+18 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure constant.keyword.clojure
+19 source.clojure meta.expression.clojure meta.definition.global.clojure meta.vector.clojure punctuation.section.vector.end.trailing.clojure
+20 source.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+>(def li '(:a :b :c))
+1 source.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+4 source.clojure meta.expression.clojure meta.definition.global.clojure keyword.control.clojure
+5 source.clojure meta.expression.clojure meta.definition.global.clojure
+7 source.clojure meta.expression.clojure meta.definition.global.clojure entity.global.clojure
+8 source.clojure meta.expression.clojure meta.definition.global.clojure
+10 source.clojure meta.expression.clojure meta.definition.global.clojure meta.quoted-expression.clojure punctuation.section.expression.begin.clojure
+12 source.clojure meta.expression.clojure meta.definition.global.clojure meta.quoted-expression.clojure constant.keyword.clojure
+13 source.clojure meta.expression.clojure meta.definition.global.clojure meta.quoted-expression.clojure
+15 source.clojure meta.expression.clojure meta.definition.global.clojure meta.quoted-expression.clojure constant.keyword.clojure
+16 source.clojure meta.expression.clojure meta.definition.global.clojure meta.quoted-expression.clojure
+18 source.clojure meta.expression.clojure meta.definition.global.clojure meta.quoted-expression.clojure constant.keyword.clojure
+19 source.clojure meta.expression.clojure meta.definition.global.clojure meta.quoted-expression.clojure punctuation.section.expression.end.trailing.clojure
+20 source.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+>(conj v  :d)          ; ⇒ [:a :b :c :d]
+1 source.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+5 source.clojure meta.expression.clojure entity.name.function.clojure
+6 source.clojure meta.expression.clojure
+7 source.clojure meta.expression.clojure meta.symbol.clojure
+9 source.clojure meta.expression.clojure
+11 source.clojure meta.expression.clojure constant.keyword.clojure
+12 source.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+22 source.clojure
+23 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+41 source.clojure comment.line.semicolon.clojure
+>(conj li :d)          ; ⇒ (:d :a :b :c)
+1 source.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+5 source.clojure meta.expression.clojure entity.name.function.clojure
+6 source.clojure meta.expression.clojure
+8 source.clojure meta.expression.clojure meta.symbol.clojure
+9 source.clojure meta.expression.clojure
+11 source.clojure meta.expression.clojure constant.keyword.clojure
+12 source.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+22 source.clojure
+23 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+41 source.clojure comment.line.semicolon.clojure
+>
+0 source.clojure
+>v   ; ⇒ is still [:a :b :c]
+1 source.clojure meta.symbol.clojure
+4 source.clojure
+5 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+29 source.clojure comment.line.semicolon.clojure
+>li  ; ⇒ is still (:a :b :c)
+2 source.clojure meta.symbol.clojure
+4 source.clojure
+5 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+29 source.clojure comment.line.semicolon.clojure
+>
+0 source.clojure
+>;; Maps
+1 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+7 source.clojure comment.line.semicolon.clojure
+>(def m {:a 1 :b 2})
+1 source.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+4 source.clojure meta.expression.clojure meta.definition.global.clojure keyword.control.clojure
+5 source.clojure meta.expression.clojure meta.definition.global.clojure
+6 source.clojure meta.expression.clojure meta.definition.global.clojure entity.global.clojure
+7 source.clojure meta.expression.clojure meta.definition.global.clojure
+8 source.clojure meta.expression.clojure meta.definition.global.clojure meta.map.clojure punctuation.section.map.begin.clojure
+10 source.clojure meta.expression.clojure meta.definition.global.clojure meta.map.clojure constant.keyword.clojure
+11 source.clojure meta.expression.clojure meta.definition.global.clojure meta.map.clojure
+12 source.clojure meta.expression.clojure meta.definition.global.clojure meta.map.clojure constant.numeric.long.clojure
+13 source.clojure meta.expression.clojure meta.definition.global.clojure meta.map.clojure
+15 source.clojure meta.expression.clojure meta.definition.global.clojure meta.map.clojure constant.keyword.clojure
+16 source.clojure meta.expression.clojure meta.definition.global.clojure meta.map.clojure
+17 source.clojure meta.expression.clojure meta.definition.global.clojure meta.map.clojure constant.numeric.long.clojure
+18 source.clojure meta.expression.clojure meta.definition.global.clojure meta.map.clojure punctuation.section.map.end.trailing.clojure
+19 source.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+>(assoc m :c 3)        ; ⇒ {:a 1 :c 3 :b 2}
+1 source.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+6 source.clojure meta.expression.clojure entity.name.function.clojure
+7 source.clojure meta.expression.clojure
+8 source.clojure meta.expression.clojure meta.symbol.clojure
+9 source.clojure meta.expression.clojure
+11 source.clojure meta.expression.clojure constant.keyword.clojure
+12 source.clojure meta.expression.clojure
+13 source.clojure meta.expression.clojure constant.numeric.long.clojure
+14 source.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+22 source.clojure
+23 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+44 source.clojure comment.line.semicolon.clojure
+>(dissoc m :b)         ; ⇒ {:a 1}
+1 source.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+7 source.clojure meta.expression.clojure entity.name.function.clojure
+8 source.clojure meta.expression.clojure
+9 source.clojure meta.expression.clojure meta.symbol.clojure
+10 source.clojure meta.expression.clojure
+12 source.clojure meta.expression.clojure constant.keyword.clojure
+13 source.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+22 source.clojure
+23 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+34 source.clojure comment.line.semicolon.clojure
+>
+0 source.clojure
+>(def my-atom (atom {:foo 1}))
+1 source.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+4 source.clojure meta.expression.clojure meta.definition.global.clojure keyword.control.clojure
+5 source.clojure meta.expression.clojure meta.definition.global.clojure
+12 source.clojure meta.expression.clojure meta.definition.global.clojure entity.global.clojure
+13 source.clojure meta.expression.clojure meta.definition.global.clojure
+14 source.clojure meta.expression.clojure meta.definition.global.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+18 source.clojure meta.expression.clojure meta.definition.global.clojure meta.expression.clojure entity.name.function.clojure
+19 source.clojure meta.expression.clojure meta.definition.global.clojure meta.expression.clojure
+20 source.clojure meta.expression.clojure meta.definition.global.clojure meta.expression.clojure meta.map.clojure punctuation.section.map.begin.clojure
+24 source.clojure meta.expression.clojure meta.definition.global.clojure meta.expression.clojure meta.map.clojure constant.keyword.clojure
+25 source.clojure meta.expression.clojure meta.definition.global.clojure meta.expression.clojure meta.map.clojure
+26 source.clojure meta.expression.clojure meta.definition.global.clojure meta.expression.clojure meta.map.clojure constant.numeric.long.clojure
+27 source.clojure meta.expression.clojure meta.definition.global.clojure meta.expression.clojure meta.map.clojure punctuation.section.map.end.trailing.clojure
+28 source.clojure meta.expression.clojure meta.definition.global.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+29 source.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+>;; ⇒ #'user/my-atom
+1 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+21 source.clojure comment.line.semicolon.clojure
+>@my-atom
+1 source.clojure
+8 source.clojure meta.symbol.clojure
+>;; ⇒ {:foo 1}
+1 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+15 source.clojure comment.line.semicolon.clojure
+>(swap! my-atom update-in [:foo] inc)
+1 source.clojure meta.expression.clojure punctuation.section.expression.begin.clojure
+6 source.clojure meta.expression.clojure entity.name.function.clojure
+7 source.clojure meta.expression.clojure
+14 source.clojure meta.expression.clojure meta.symbol.clojure
+15 source.clojure meta.expression.clojure
+24 source.clojure meta.expression.clojure meta.symbol.clojure
+25 source.clojure meta.expression.clojure
+26 source.clojure meta.expression.clojure meta.vector.clojure punctuation.section.vector.begin.clojure
+30 source.clojure meta.expression.clojure meta.vector.clojure constant.keyword.clojure
+31 source.clojure meta.expression.clojure meta.vector.clojure punctuation.section.vector.end.clojure
+32 source.clojure meta.expression.clojure
+35 source.clojure meta.expression.clojure meta.symbol.clojure
+36 source.clojure meta.expression.clojure punctuation.section.expression.end.trailing.clojure
+>;; ⇒ {:foo 2}
+1 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+15 source.clojure comment.line.semicolon.clojure
+>@my-atom
+1 source.clojure
+8 source.clojure meta.symbol.clojure
+>;; ⇒ {:foo 2}
+1 source.clojure comment.line.semicolon.clojure punctuation.definition.comment.clojure
+15 source.clojure comment.line.semicolon.clojure

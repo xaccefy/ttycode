@@ -1,0 +1,314 @@
+># Copyright Microsoft Corporation
+1 source.powershell comment.line.powershell punctuation.definition.comment.powershell
+33 source.powershell comment.line.powershell
+>
+0 source.powershell
+>function Test-IsAdmin() {
+8 source.powershell meta.function.powershell storage.type.powershell
+9 source.powershell meta.function.powershell
+21 source.powershell meta.function.powershell entity.name.function.powershell
+22 source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell
+23 source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell
+24 source.powershell
+25 source.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell
+>    try {
+4 source.powershell meta.scriptblock.powershell
+7 source.powershell meta.scriptblock.powershell keyword.control.powershell
+8 source.powershell meta.scriptblock.powershell
+9 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell
+>        $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+8 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+9 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+17 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell
+18 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+19 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell keyword.operator.assignment.powershell
+20 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+21 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.bracket.begin.powershell
+55 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell storage.type.powershell
+56 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.bracket.end.powershell
+68 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+69 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell
+70 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell
+>        $principal = New-Object Security.Principal.WindowsPrincipal -ArgumentList $identity
+8 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+9 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+18 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell
+19 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+20 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell keyword.operator.assignment.powershell
+21 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+31 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell support.function.powershell
+68 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+69 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell keyword.operator.assignment.powershell
+82 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+83 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+91 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell
+>        return $principal.IsInRole( [Security.Principal.WindowsBuiltInRole]::Administrator )
+8 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+14 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell keyword.control.powershell
+15 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+16 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+25 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell
+34 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell variable.other.readwrite.powershell variable.other.member.powershell
+35 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell
+36 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell
+37 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.begin.powershell
+74 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell storage.type.powershell
+75 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.end.powershell
+91 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell
+92 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell
+>    } catch {
+4 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+5 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell
+6 source.powershell meta.scriptblock.powershell
+11 source.powershell meta.scriptblock.powershell keyword.control.powershell
+12 source.powershell meta.scriptblock.powershell
+13 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell
+>        throw "Failed to determine if the current user has elevated privileges. The error was: '{0}'." -f $_
+8 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+13 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell keyword.control.powershell
+14 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+15 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell string.quoted.double.powershell punctuation.definition.string.begin.powershell
+101 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell string.quoted.double.powershell
+102 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell string.quoted.double.powershell punctuation.definition.string.end.powershell
+103 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+105 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell keyword.operator.string-format.powershell
+106 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+107 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell support.variable.automatic.powershell punctuation.definition.variable.powershell
+108 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell support.variable.automatic.powershell
+>    }
+4 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+5 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell
+>}
+1 source.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell
+>
+0 source.powershell
+>function Invoke-Environment()
+8 source.powershell meta.function.powershell storage.type.powershell
+9 source.powershell meta.function.powershell
+27 source.powershell meta.function.powershell entity.name.function.powershell
+28 source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell
+29 source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell
+>{
+1 source.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell
+>    param
+4 source.powershell meta.scriptblock.powershell
+9 source.powershell meta.scriptblock.powershell keyword.control.powershell
+>    (
+4 source.powershell meta.scriptblock.powershell
+5 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell
+>        [Parameter(Mandatory=1)][string]$Command
+8 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell
+9 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell punctuation.section.bracket.begin.powershell
+18 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell support.function.attribute.powershell
+19 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell punctuation.section.group.begin.powershell
+28 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell variable.parameter.attribute.powershell
+29 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell keyword.operator.assignment.powershell
+30 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell constant.numeric.integer.powershell
+31 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell punctuation.section.group.end.powershell
+32 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell meta.attribute.powershell punctuation.section.bracket.end.powershell
+33 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.begin.powershell
+39 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell storage.type.powershell
+40 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.end.powershell
+41 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+48 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell variable.other.readwrite.powershell
+>    )
+4 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell
+5 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell
+>
+0 source.powershell meta.scriptblock.powershell
+>    foreach($_ in cmd /c "$Command  2>&1 & set") {
+4 source.powershell meta.scriptblock.powershell
+11 source.powershell meta.scriptblock.powershell keyword.control.powershell
+12 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell
+13 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell punctuation.definition.variable.powershell
+14 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell
+15 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell
+17 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell keyword.control.powershell
+22 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell
+23 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell keyword.operator.assignment.powershell
+25 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell
+26 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell punctuation.definition.string.begin.powershell
+27 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+34 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell variable.other.readwrite.powershell
+46 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell
+47 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell punctuation.definition.string.end.powershell
+48 source.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell
+49 source.powershell meta.scriptblock.powershell
+50 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell
+>        if ($_ -match '^([^=]+)=(.*)') {
+8 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+10 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell keyword.control.powershell
+11 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+12 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell
+13 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell punctuation.definition.variable.powershell
+14 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell
+15 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell
+21 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell keyword.operator.comparison.powershell
+22 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell
+23 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.single.powershell punctuation.definition.string.begin.powershell
+36 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.single.powershell
+37 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell string.quoted.single.powershell punctuation.definition.string.end.powershell
+38 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell
+39 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+40 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell
+>            [System.Environment]::SetEnvironmentVariable($matches[1], $matches[2])
+12 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+13 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.bracket.begin.powershell
+31 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell storage.type.powershell
+32 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.bracket.end.powershell
+56 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+57 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell
+58 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell punctuation.definition.variable.powershell
+65 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell
+66 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.begin.powershell
+67 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell constant.numeric.integer.powershell
+68 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.end.powershell
+69 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell keyword.operator.other.powershell
+70 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell
+71 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell punctuation.definition.variable.powershell
+78 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell support.variable.automatic.powershell
+79 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.begin.powershell
+80 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell constant.numeric.integer.powershell
+81 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.bracket.end.powershell
+82 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell
+>        }
+8 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+9 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell
+>    }
+4 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell
+5 source.powershell meta.scriptblock.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell
+>}
+1 source.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell
+>Write-Host -Object 'Initializing Azure PowerShell environment...';
+10 source.powershell support.function.powershell
+11 source.powershell
+12 source.powershell keyword.operator.assignment.powershell
+19 source.powershell
+20 source.powershell string.quoted.single.powershell punctuation.definition.string.begin.powershell
+64 source.powershell string.quoted.single.powershell
+65 source.powershell string.quoted.single.powershell punctuation.definition.string.end.powershell
+66 source.powershell punctuation.terminator.statement.powershell
+>
+0 source.powershell
+># PowerShell commands need elevation for dependencies installation and running tests
+1 source.powershell comment.line.powershell punctuation.definition.comment.powershell
+84 source.powershell comment.line.powershell
+>if (!(Test-IsAdmin)){
+2 source.powershell keyword.control.powershell
+3 source.powershell
+4 source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell
+5 source.powershell meta.group.simple.subexpression.powershell keyword.operator.unary.powershell
+6 source.powershell meta.group.simple.subexpression.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell
+18 source.powershell meta.group.simple.subexpression.powershell meta.group.simple.subexpression.powershell support.function.powershell
+19 source.powershell meta.group.simple.subexpression.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell
+20 source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell
+21 source.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell
+>    Write-Host -Object 'Please launch command under administrator account. It is needed for environment setting up and unit test.' -ForegroundColor Red;
+4 source.powershell meta.scriptblock.powershell
+14 source.powershell meta.scriptblock.powershell support.function.powershell
+15 source.powershell meta.scriptblock.powershell
+16 source.powershell meta.scriptblock.powershell keyword.operator.assignment.powershell
+23 source.powershell meta.scriptblock.powershell
+24 source.powershell meta.scriptblock.powershell string.quoted.single.powershell punctuation.definition.string.begin.powershell
+129 source.powershell meta.scriptblock.powershell string.quoted.single.powershell
+130 source.powershell meta.scriptblock.powershell string.quoted.single.powershell punctuation.definition.string.end.powershell
+131 source.powershell meta.scriptblock.powershell
+132 source.powershell meta.scriptblock.powershell keyword.operator.assignment.powershell
+151 source.powershell meta.scriptblock.powershell
+152 source.powershell meta.scriptblock.powershell punctuation.terminator.statement.powershell
+>}
+1 source.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell
+>
+0 source.powershell
+>$env:AzurePSRoot = Split-Path -Parent -Path $env:AzurePSRoot;
+1 source.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+5 source.powershell variable.other.readwrite.powershell support.variable.drive.powershell
+16 source.powershell variable.other.readwrite.powershell
+17 source.powershell
+18 source.powershell keyword.operator.assignment.powershell
+19 source.powershell
+29 source.powershell support.function.powershell
+30 source.powershell
+31 source.powershell keyword.operator.assignment.powershell
+38 source.powershell
+39 source.powershell keyword.operator.assignment.powershell
+44 source.powershell
+45 source.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+49 source.powershell variable.other.readwrite.powershell support.variable.drive.powershell
+60 source.powershell variable.other.readwrite.powershell
+61 source.powershell punctuation.terminator.statement.powershell
+>
+0 source.powershell
+>if (Test-Path -Path "$env:ADXSDKProgramFiles\Microsoft Visual Studio 12.0") {
+2 source.powershell keyword.control.powershell
+3 source.powershell
+4 source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.begin.powershell
+13 source.powershell meta.group.simple.subexpression.powershell support.function.powershell
+14 source.powershell meta.group.simple.subexpression.powershell
+15 source.powershell meta.group.simple.subexpression.powershell keyword.operator.assignment.powershell
+20 source.powershell meta.group.simple.subexpression.powershell
+21 source.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell punctuation.definition.string.begin.powershell
+22 source.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+26 source.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell variable.other.readwrite.powershell support.variable.drive.powershell
+44 source.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell variable.other.readwrite.powershell
+73 source.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell
+74 source.powershell meta.group.simple.subexpression.powershell string.quoted.double.powershell punctuation.definition.string.end.powershell
+75 source.powershell meta.group.simple.subexpression.powershell punctuation.section.group.end.powershell
+76 source.powershell
+77 source.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell
+>    $vsVersion="12.0"
+4 source.powershell meta.scriptblock.powershell
+5 source.powershell meta.scriptblock.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+14 source.powershell meta.scriptblock.powershell variable.other.readwrite.powershell
+15 source.powershell meta.scriptblock.powershell keyword.operator.assignment.powershell
+16 source.powershell meta.scriptblock.powershell string.quoted.double.powershell punctuation.definition.string.begin.powershell
+20 source.powershell meta.scriptblock.powershell string.quoted.double.powershell
+21 source.powershell meta.scriptblock.powershell string.quoted.double.powershell punctuation.definition.string.end.powershell
+>} else {
+1 source.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell
+2 source.powershell
+6 source.powershell keyword.control.powershell
+7 source.powershell
+8 source.powershell meta.scriptblock.powershell punctuation.section.braces.begin.powershell
+>    $vsVersion="11.0"
+4 source.powershell meta.scriptblock.powershell
+5 source.powershell meta.scriptblock.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+14 source.powershell meta.scriptblock.powershell variable.other.readwrite.powershell
+15 source.powershell meta.scriptblock.powershell keyword.operator.assignment.powershell
+16 source.powershell meta.scriptblock.powershell string.quoted.double.powershell punctuation.definition.string.begin.powershell
+20 source.powershell meta.scriptblock.powershell string.quoted.double.powershell
+21 source.powershell meta.scriptblock.powershell string.quoted.double.powershell punctuation.definition.string.end.powershell
+>}
+1 source.powershell meta.scriptblock.powershell punctuation.section.braces.end.powershell
+>
+0 source.powershell
+>$setVSEnv = '"{0}\Microsoft Visual Studio {1}\VC\vcvarsall.bat" x64' -f $env:ADXSDKProgramFiles, $vsVersion;
+1 source.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+9 source.powershell variable.other.readwrite.powershell
+10 source.powershell
+11 source.powershell keyword.operator.assignment.powershell
+12 source.powershell
+13 source.powershell string.quoted.single.powershell punctuation.definition.string.begin.powershell
+67 source.powershell string.quoted.single.powershell
+68 source.powershell string.quoted.single.powershell punctuation.definition.string.end.powershell
+69 source.powershell
+71 source.powershell keyword.operator.string-format.powershell
+72 source.powershell
+73 source.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+77 source.powershell variable.other.readwrite.powershell support.variable.drive.powershell
+95 source.powershell variable.other.readwrite.powershell
+96 source.powershell keyword.operator.other.powershell
+97 source.powershell
+98 source.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+107 source.powershell variable.other.readwrite.powershell
+108 source.powershell punctuation.terminator.statement.powershell
+>
+0 source.powershell
+>Invoke-Environment -Command $setVSEnv;
+18 source.powershell support.function.powershell
+19 source.powershell
+20 source.powershell keyword.operator.assignment.powershell
+28 source.powershell
+29 source.powershell variable.other.readwrite.powershell punctuation.definition.variable.powershell
+37 source.powershell variable.other.readwrite.powershell
+38 source.powershell punctuation.terminator.statement.powershell

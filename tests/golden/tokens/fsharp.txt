@@ -1,0 +1,150 @@
+>// from https://msdn.microsoft.com/en-us/library/dd233160.aspx
+62 source.fsharp comment.line.double-slash.fsharp
+>
+0 source.fsharp
+>// The declaration creates a constructor that takes two values, name and age.
+77 source.fsharp comment.line.double-slash.fsharp
+>type Person(name:string, age:int) =
+4 source.fsharp record.fsharp keyword.fsharp
+5 source.fsharp record.fsharp
+11 source.fsharp record.fsharp entity.name.type.fsharp
+12 source.fsharp record.fsharp keyword.symbol.fsharp
+16 source.fsharp record.fsharp variable.parameter.fsharp
+17 source.fsharp record.fsharp keyword.symbol.fsharp
+23 source.fsharp record.fsharp entity.name.type.fsharp
+24 source.fsharp record.fsharp keyword.symbol.fsharp
+25 source.fsharp record.fsharp
+28 source.fsharp record.fsharp variable.parameter.fsharp
+29 source.fsharp record.fsharp keyword.symbol.fsharp
+32 source.fsharp record.fsharp entity.name.type.fsharp
+33 source.fsharp record.fsharp keyword.symbol.fsharp
+34 source.fsharp record.fsharp
+35 source.fsharp record.fsharp keyword.symbol.fsharp
+>    let mutable internalAge = age
+4 source.fsharp
+15 source.fsharp binding.fsharp keyword.fsharp
+16 source.fsharp binding.fsharp
+27 source.fsharp binding.fsharp variable.fsharp
+28 source.fsharp binding.fsharp
+29 source.fsharp binding.fsharp keyword.symbol.fsharp
+33 source.fsharp
+>
+0 source.fsharp
+>    new(name:string) = Person(name, 0)
+4 source.fsharp
+7 source.fsharp keyword.fsharp
+8 source.fsharp keyword.symbol.fsharp
+12 source.fsharp
+13 source.fsharp keyword.symbol.fsharp
+19 source.fsharp
+20 source.fsharp keyword.symbol.fsharp
+21 source.fsharp
+22 source.fsharp keyword.symbol.fsharp
+29 source.fsharp
+30 source.fsharp keyword.symbol.fsharp
+34 source.fsharp
+35 source.fsharp keyword.symbol.fsharp
+36 source.fsharp
+37 source.fsharp constant.numeric.integer.nativeint.fsharp
+38 source.fsharp keyword.symbol.fsharp
+>
+0 source.fsharp
+>    member this.Name = name
+4 source.fsharp
+10 source.fsharp binding.fsharp keyword.fsharp
+11 source.fsharp binding.fsharp
+20 source.fsharp binding.fsharp variable.fsharp
+21 source.fsharp binding.fsharp
+22 source.fsharp binding.fsharp keyword.symbol.fsharp
+27 source.fsharp
+>    // A read/write property.
+4 source.fsharp
+29 source.fsharp comment.line.double-slash.fsharp
+>    member this.Age
+4 source.fsharp
+10 source.fsharp binding.fsharp keyword.fsharp
+11 source.fsharp binding.fsharp
+19 source.fsharp binding.fsharp variable.fsharp
+>        with get() = internalAge
+8 source.fsharp binding.fsharp
+12 source.fsharp binding.fsharp keyword.fsharp
+16 source.fsharp binding.fsharp
+18 source.fsharp binding.fsharp keyword.symbol.fsharp
+19 source.fsharp binding.fsharp
+20 source.fsharp binding.fsharp keyword.symbol.fsharp
+32 source.fsharp
+>        and set(value) = internalAge <- value
+8 source.fsharp
+11 source.fsharp binding.fsharp keyword.fsharp
+12 source.fsharp binding.fsharp
+15 source.fsharp binding.fsharp variable.fsharp
+16 source.fsharp binding.fsharp keyword.symbol.fsharp
+21 source.fsharp binding.fsharp variable.parameter.fsharp
+22 source.fsharp binding.fsharp keyword.symbol.fsharp
+23 source.fsharp binding.fsharp
+24 source.fsharp binding.fsharp keyword.symbol.fsharp
+37 source.fsharp
+39 source.fsharp keyword.symbol.arrow.fsharp
+45 source.fsharp
+>
+0 source.fsharp
+>    member this.HasABirthday () = internalAge <- internalAge + 1
+4 source.fsharp
+10 source.fsharp binding.fsharp keyword.fsharp
+11 source.fsharp binding.fsharp
+28 source.fsharp binding.fsharp variable.fsharp
+29 source.fsharp binding.fsharp variable.parameter.fsharp
+31 source.fsharp binding.fsharp keyword.symbol.fsharp
+32 source.fsharp binding.fsharp
+33 source.fsharp binding.fsharp keyword.symbol.fsharp
+46 source.fsharp
+48 source.fsharp keyword.symbol.arrow.fsharp
+61 source.fsharp
+62 source.fsharp keyword.symbol.fsharp
+63 source.fsharp
+64 source.fsharp constant.numeric.integer.nativeint.fsharp
+>    member this.IsOfAge targetAge = internalAge >= targetAge
+4 source.fsharp
+10 source.fsharp binding.fsharp keyword.fsharp
+11 source.fsharp binding.fsharp
+23 source.fsharp binding.fsharp variable.fsharp
+34 source.fsharp binding.fsharp variable.parameter.fsharp
+35 source.fsharp binding.fsharp keyword.symbol.fsharp
+48 source.fsharp
+50 source.fsharp keyword.symbol.fsharp
+60 source.fsharp
+>    override this.ToString () =
+4 source.fsharp
+12 source.fsharp binding.fsharp keyword.fsharp
+13 source.fsharp binding.fsharp
+26 source.fsharp binding.fsharp variable.fsharp
+27 source.fsharp binding.fsharp variable.parameter.fsharp
+29 source.fsharp binding.fsharp keyword.symbol.fsharp
+30 source.fsharp binding.fsharp
+31 source.fsharp binding.fsharp keyword.symbol.fsharp
+>        "Name:  " + name + "\n" + "Age:   " + (string)internalAge
+8 source.fsharp
+9 source.fsharp string.quoted.double.fsharp punctuation.definition.string.begin.fsharp
+16 source.fsharp string.quoted.double.fsharp
+17 source.fsharp string.quoted.double.fsharp punctuation.definition.string.end.fsharp
+18 source.fsharp
+19 source.fsharp keyword.symbol.fsharp
+25 source.fsharp
+26 source.fsharp keyword.symbol.fsharp
+27 source.fsharp
+28 source.fsharp string.quoted.double.fsharp punctuation.definition.string.begin.fsharp
+30 source.fsharp string.quoted.double.fsharp constant.character.string.escape.fsharp
+31 source.fsharp string.quoted.double.fsharp punctuation.definition.string.end.fsharp
+32 source.fsharp
+33 source.fsharp keyword.symbol.fsharp
+34 source.fsharp
+35 source.fsharp string.quoted.double.fsharp punctuation.definition.string.begin.fsharp
+42 source.fsharp string.quoted.double.fsharp
+43 source.fsharp string.quoted.double.fsharp punctuation.definition.string.end.fsharp
+44 source.fsharp
+45 source.fsharp keyword.symbol.fsharp
+46 source.fsharp
+47 source.fsharp keyword.symbol.fsharp
+53 source.fsharp
+54 source.fsharp keyword.symbol.fsharp
+65 source.fsharp

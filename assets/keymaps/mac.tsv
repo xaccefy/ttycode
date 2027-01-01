@@ -1,0 +1,1127 @@
+escape escape	workbench.action.exitZenMode	inZenMode	
+shift+escape	closeReferenceSearch	inReferenceSearchEditor && !config.editor.stablePeek	
+escape	closeReferenceSearch	inReferenceSearchEditor && !config.editor.stablePeek	
+shift+escape	editor.action.inlineSuggest.hide	inInlineEditsPreviewEditor	
+escape	editor.action.inlineSuggest.hide	inInlineEditsPreviewEditor	
+escape	editor.closeTestPeek	testing.isInPeek && !config.editor.stablePeek || testing.isPeekVisible && !config.editor.stablePeek	
+shift+escape	cancelSelection	editorHasSelection && textInputFocus	
+escape	cancelSelection	editorHasSelection && textInputFocus	
+cmd+down	cursorBottom	textInputFocus	
+shift+cmd+down	cursorBottomSelect	textInputFocus	
+shift+alt+cmd+down	cursorColumnSelectDown	textInputFocus	
+shift+alt+cmd+left	cursorColumnSelectLeft	textInputFocus	
+shift+alt+cmd+pagedown	cursorColumnSelectPageDown	textInputFocus	
+shift+alt+cmd+pageup	cursorColumnSelectPageUp	textInputFocus	
+shift+alt+cmd+right	cursorColumnSelectRight	textInputFocus	
+shift+alt+cmd+up	cursorColumnSelectUp	textInputFocus	
+ctrl+n	cursorDown	textInputFocus	
+down	cursorDown	textInputFocus	
+shift+down	cursorDownSelect	textInputFocus	
+cmd+right	cursorEnd	textInputFocus	{"sticky":false}
+end	cursorEnd	textInputFocus	{"sticky":false}
+shift+cmd+right	cursorEndSelect	textInputFocus	{"sticky":false}
+shift+end	cursorEndSelect	textInputFocus	{"sticky":false}
+cmd+left	cursorHome	textInputFocus	
+home	cursorHome	textInputFocus	
+shift+cmd+left	cursorHomeSelect	textInputFocus	
+shift+home	cursorHomeSelect	textInputFocus	
+ctrl+b	cursorLeft	textInputFocus	
+left	cursorLeft	textInputFocus	
+shift+left	cursorLeftSelect	textInputFocus	
+ctrl+e	cursorLineEnd	textInputFocus	
+ctrl+shift+e	cursorLineEndSelect	textInputFocus	
+ctrl+a	cursorLineStart	textInputFocus	
+ctrl+shift+a	cursorLineStartSelect	textInputFocus	
+pagedown	cursorPageDown	textInputFocus	
+shift+pagedown	cursorPageDownSelect	textInputFocus	
+pageup	cursorPageUp	textInputFocus	
+shift+pageup	cursorPageUpSelect	textInputFocus	
+ctrl+f	cursorRight	textInputFocus	
+right	cursorRight	textInputFocus	
+shift+right	cursorRightSelect	textInputFocus	
+cmd+up	cursorTop	textInputFocus	
+shift+cmd+up	cursorTopSelect	textInputFocus	
+ctrl+p	cursorUp	textInputFocus	
+up	cursorUp	textInputFocus	
+shift+up	cursorUpSelect	textInputFocus	
+ctrl+backspace	deleteLeft	textInputFocus	
+ctrl+h	deleteLeft	textInputFocus	
+shift+backspace	deleteLeft	textInputFocus	
+backspace	deleteLeft	textInputFocus	
+ctrl+delete	deleteRight	textInputFocus	
+ctrl+d	deleteRight	textInputFocus	
+delete	deleteRight	textInputFocus	
+cmd+a	editor.action.selectAll		
+cmd+l	expandLineSelection	textInputFocus	
+ctrl+o	lineBreakInsert	textInputFocus && !editorReadonly	
+shift+tab	outdent	editorTextFocus && !editorReadonly && !editorTabMovesFocus	
+shift+cmd+z	redo		
+ctrl+pagedown	scrollLineDown	textInputFocus	
+ctrl+pageup	scrollLineUp	textInputFocus	
+cmd+pagedown	scrollPageDown	textInputFocus	
+cmd+pageup	scrollPageUp	textInputFocus	
+tab	tab	editorTextFocus && !editorReadonly && !editorTabMovesFocus	
+cmd+z	undo		
+cmd+k cmd+i	workbench.action.showHover		
+shift+down	cursorColumnSelectDown	editorColumnSelection && textInputFocus	
+shift+left	cursorColumnSelectLeft	editorColumnSelection && textInputFocus	
+shift+pagedown	cursorColumnSelectPageDown	editorColumnSelection && textInputFocus	
+shift+pageup	cursorColumnSelectPageUp	editorColumnSelection && textInputFocus	
+shift+right	cursorColumnSelectRight	editorColumnSelection && textInputFocus	
+shift+up	cursorColumnSelectUp	editorColumnSelection && textInputFocus	
+shift+escape	removeSecondaryCursors	editorHasMultipleSelections && textInputFocus	
+escape	removeSecondaryCursors	editorHasMultipleSelections && textInputFocus	
+cmd+down	inlineChat.focus	editorTextFocus && inlineChatVisible && !accessibilityModeEnabled && !inlineChatFocused && !isEmbeddedDiffEditor && inlineChatOuterCursorPosition == 'above'	
+cmd+up	inlineChat.focus	editorTextFocus && inlineChatVisible && !accessibilityModeEnabled && !inlineChatFocused && !isEmbeddedDiffEditor && inlineChatOuterCursorPosition == 'below'	
+f12	goToNextReference	inReferenceSearchEditor || referenceSearchVisible	
+f4	goToNextReference	inReferenceSearchEditor || referenceSearchVisible	
+shift+f12	goToPreviousReference	inReferenceSearchEditor || referenceSearchVisible	
+shift+f4	goToPreviousReference	inReferenceSearchEditor || referenceSearchVisible	
+cmd+enter	refactorPreview.apply	refactorPreview.enabled && refactorPreview.hasCheckedChanges && focusedView == 'refactorPreview'	
+alt+enter	testing.editFocusedTest	focusedView == 'workbench.view.testing'	
+escape	agentsVoice.cancelActiveRequest	agentsVoiceConnected && chatSessionHasActiveRequest && config.agents.voice.enabled && inChatInput && !editorHasMultipleSelections && !editorHasSelection && !editorHoverVisible	
+escape	agentsVoice.disconnect	agentsVoiceConnected && config.agents.voice.enabled && inChatInput && !chatSessionHasActiveRequest && !editorHasMultipleSelections && !editorHasSelection && !editorHoverVisible	
+escape	notebook.cell.quitEdit	inputFocus && notebookEditorFocused && !editorHasMultipleSelections && !editorHasSelection && !editorHoverVisible && !inlineChatFocused	
+ctrl+enter	notebook.cell.quitEdit	inputFocus && notebookEditorFocused && !inlineChatFocused && notebookCellType == 'markup'	
+escape	workbench.edit.chat.cancel	chatSessionCurrentlyEditing && inChatInput && !editorHasMultipleSelections && !editorHasSelection && !editorHoverVisible || chatSessionCurrentlyEditingInput && inChatInput && !editorHasMultipleSelections && !editorHasSelection && !editorHoverVisible	
+escape	workbench.action.closeModalEditor	editorFocus && editorPartModal	
+cmd+f	actions.find	editorFocus || editorIsOpen	
+cmd+e	actions.findWithSelection		
+enter	breakpointWidget.action.acceptInput	breakpointWidgetVisible && inBreakpointWidget	
+cmd+up	chat.action.focus	chatCursorAtTop && inChatInput && !quickChatHasFocus	
+cmd+up	chat.action.focus	inChatInput && isLinux && !quickChatHasFocus || inChatInput && isWindows && !quickChatHasFocus	
+escape	chat.models.action.clearSearchResults	inModelsEditor && inModelsSearch	
+shift+escape	closeBreakpointWidget	breakpointWidgetVisible && textInputFocus	
+escape	closeBreakpointWidget	breakpointWidgetVisible && textInputFocus	
+cmd+u	cursorUndo	textInputFocus	
+alt+right	cursorWordEndRight	textInputFocus	
+shift+alt+right	cursorWordEndRightSelect	textInputFocus	
+alt+left	cursorWordLeft	textInputFocus	
+shift+alt+left	cursorWordLeftSelect	textInputFocus	
+ctrl+alt+left	cursorWordPartLeft	textInputFocus	
+ctrl+shift+alt+left	cursorWordPartLeftSelect	textInputFocus	
+ctrl+alt+right	cursorWordPartRight	textInputFocus	
+ctrl+shift+alt+right	cursorWordPartRightSelect	textInputFocus	
+cmd+backspace	deleteAllLeft	textInputFocus && !editorReadonly	
+cmd+delete	deleteAllRight	textInputFocus && !editorReadonly	
+ctrl+k	deleteAllRight	textInputFocus && !editorReadonly	
+alt+backspace	deleteWordLeft	textInputFocus && !editorReadonly	
+ctrl+alt+backspace	deleteWordPartLeft	textInputFocus && !editorReadonly	
+ctrl+alt+delete	deleteWordPartRight	textInputFocus && !editorReadonly	
+alt+delete	deleteWordRight	textInputFocus && !editorReadonly	
+f7	editor.action.accessibleDiffViewer.next	isInDiffEditor	
+shift+f7	editor.action.accessibleDiffViewer.prev	isInDiffEditor	
+cmd+k cmd+c	editor.action.addCommentLine	editorTextFocus && !editorReadonly	
+cmd+d	editor.action.addSelectionToNextFindMatch	editorFocus	
+alt+cmd+.	editor.action.autoFix	textInputFocus && !editorReadonly && supportedCodeAction =~ /(\s|^)quickfix\b/	
+shift+alt+a	editor.action.blockComment	editorTextFocus && !editorReadonly	
+escape	editor.action.cancelSelectionAnchor	editorTextFocus && selectionAnchorSet	
+cmd+f2	editor.action.changeAll	editorTextFocus && !editorReadonly	
+cmd+/	editor.action.commentLine	editorTextFocus && !editorReadonly	
+shift+alt+down	editor.action.copyLinesDownAction	editorTextFocus && !editorReadonly	
+shift+alt+up	editor.action.copyLinesUpAction	editorTextFocus && !editorReadonly	
+shift+cmd+k	editor.action.deleteLines	textInputFocus && !editorReadonly	
+alt+f3	editor.action.dirtydiff.next	editorTextFocus && !textCompareEditorActive	
+shift+alt+f3	editor.action.dirtydiff.previous	editorTextFocus && !textCompareEditorActive	
+enter	editor.action.extensioneditor.findNext	webviewFindWidgetFocused && !editorFocus && activeEditor == 'workbench.editor.extension'	
+shift+enter	editor.action.extensioneditor.findPrevious	webviewFindWidgetFocused && !editorFocus && activeEditor == 'workbench.editor.extension'	
+cmd+f	editor.action.extensioneditor.showfind	!editorFocus && activeEditor == 'workbench.editor.extension'	
+shift+alt+f	editor.action.formatDocument	editorHasDocumentFormattingProvider && editorTextFocus && !editorReadonly && !inCompositeEditor	
+shift+alt+f	editor.action.formatDocument.none	editorTextFocus && !editorHasDocumentFormattingProvider && !editorReadonly	
+cmd+k cmd+f	editor.action.formatSelection	editorHasDocumentSelectionFormattingProvider && editorTextFocus && !editorReadonly	
+cmd+down	editor.action.goToBottomHover	editorHoverFocused	
+end	editor.action.goToBottomHover	editorHoverFocused	
+enter	editor.action.goToFocusedStickyScrollLine	stickyScrollFocused	
+cmd+f12	editor.action.goToImplementation	editorHasImplementationProvider && editorTextFocus	
+shift+f12	editor.action.goToReferences	editorHasReferenceProvider && editorTextFocus && !inReferenceSearchEditor && !isInEmbeddedEditor	
+cmd+up	editor.action.goToTopHover	editorHoverFocused	
+home	editor.action.goToTopHover	editorHoverFocused	
+escape	editor.action.hideColorPicker	standaloneColorPickerVisible	
+shift+cmd+.	editor.action.inPlaceReplace.down	editorTextFocus && !editorReadonly	
+shift+cmd+,	editor.action.inPlaceReplace.up	editorTextFocus && !editorReadonly	
+cmd+]	editor.action.indentLines	editorTextFocus && !editorReadonly	
+alt+]	editor.action.inlineSuggest.showNext	inlineSuggestionVisible && !editorReadonly	
+alt+[	editor.action.inlineSuggest.showPrevious	inlineSuggestionVisible && !editorReadonly	
+enter	editor.action.insertColorWithStandaloneColorPicker	standaloneColorPickerFocused	
+alt+cmd+up	editor.action.insertCursorAbove	editorTextFocus	
+shift+alt+i	editor.action.insertCursorAtEndOfEachLineSelected	editorTextFocus	
+alt+cmd+down	editor.action.insertCursorBelow	editorTextFocus	
+cmd+enter	editor.action.insertLineAfter	editorTextFocus && !editorReadonly	
+shift+cmd+enter	editor.action.insertLineBefore	editorTextFocus && !editorReadonly	
+ctrl+j	editor.action.joinLines	editorTextFocus && !editorReadonly	
+shift+cmd+\	editor.action.jumpToBracket	editorTextFocus	
+shift+cmd+f2	editor.action.linkedEditing	editorHasRenameProvider && editorTextFocus && !editorReadonly	
+alt+f8	editor.action.marker.next	editorFocus	
+f8	editor.action.marker.nextInFiles	editorFocus	
+shift+alt+f8	editor.action.marker.prev	editorFocus	
+shift+f8	editor.action.marker.prevInFiles	editorFocus	
+alt+down	editor.action.moveLinesDownAction	editorTextFocus && !editorReadonly	
+alt+up	editor.action.moveLinesUpAction	editorTextFocus && !editorReadonly	
+cmd+k cmd+d	editor.action.moveSelectionToNextFindMatch	editorFocus	
+alt+f9	editor.action.nextCommentThreadAction		
+alt+f10	editor.action.nextCommentedRangeAction	activeEditorHasCommentingRange	
+cmd+k alt+cmd+down	editor.action.nextCommentingRange	accessibilityModeEnabled && commentFocused || accessibilityModeEnabled && editorFocus || accessibilityHelpIsShown && accessibilityModeEnabled && accessibleViewCurrentProviderId == 'comments'	
+f3	editor.action.nextMatchFindAction	editorFocus	
+cmd+g	editor.action.nextMatchFindAction	editorFocus	
+enter	editor.action.nextMatchFindAction	editorFocus && findInputFocussed	
+cmd+f3	editor.action.nextSelectionMatchFindAction	editorFocus	
+shift+alt+o	editor.action.organizeImports	textInputFocus && !editorReadonly && supportedCodeAction =~ /(\s|^)source\.organizeImports\b/	
+cmd+[	editor.action.outdentLines	editorTextFocus && !editorReadonly	
+alt+down	editor.action.pageDownHover	editorHoverFocused	
+pagedown	editor.action.pageDownHover	editorHoverFocused	
+alt+up	editor.action.pageUpHover	editorHoverFocused	
+pageup	editor.action.pageUpHover	editorHoverFocused	
+alt+f12	editor.action.peekDefinition	editorHasDefinitionProvider && editorTextFocus && !inReferenceSearchEditor && !isInEmbeddedEditor	
+shift+cmd+f12	editor.action.peekImplementation	editorHasImplementationProvider && editorTextFocus && !inReferenceSearchEditor && !isInEmbeddedEditor	
+shift+alt+f9	editor.action.previousCommentThreadAction		
+shift+alt+f10	editor.action.previousCommentedRangeAction	activeEditorHasCommentingRange	
+cmd+k alt+cmd+up	editor.action.previousCommentingRange	accessibilityModeEnabled && commentFocused || accessibilityModeEnabled && editorFocus || accessibilityHelpIsShown && accessibilityModeEnabled && accessibleViewCurrentProviderId == 'comments'	
+shift+f3	editor.action.previousMatchFindAction	editorFocus	
+shift+cmd+g	editor.action.previousMatchFindAction	editorFocus	
+shift+enter	editor.action.previousMatchFindAction	editorFocus && findInputFocussed	
+shift+cmd+f3	editor.action.previousSelectionMatchFindAction	editorFocus	
+cmd+.	editor.action.quickFix	editorHasCodeActionsProvider && textInputFocus && !editorReadonly	
+ctrl+shift+r	editor.action.refactor	editorHasCodeActionsProvider && textInputFocus && !editorReadonly	
+alt+cmd+backspace	editor.action.removeBrackets	editorTextFocus	
+cmd+k cmd+u	editor.action.removeCommentLine	editorTextFocus && !editorReadonly	
+f2	editor.action.rename	editorHasRenameProvider && editorTextFocus && !editorReadonly	
+f12	editor.action.revealDefinition	editorHasDefinitionProvider && editorTextFocus	
+cmd+f12	editor.action.revealDefinition	editorHasDefinitionProvider && editorTextFocus && isWeb	
+cmd+k f12	editor.action.revealDefinitionAside	editorHasDefinitionProvider && editorTextFocus && !isInEmbeddedEditor	
+cmd+k cmd+f12	editor.action.revealDefinitionAside	editorHasDefinitionProvider && editorTextFocus && isWeb && !isInEmbeddedEditor	
+down	editor.action.scrollDownHover	editorHoverFocused	
+left	editor.action.scrollLeftHover	editorHoverFocused	
+right	editor.action.scrollRightHover	editorHoverFocused	
+up	editor.action.scrollUpHover	editorHoverFocused	
+escape	editor.action.selectEditor	stickyScrollFocused	
+cmd+k cmd+k	editor.action.selectFromAnchorToCursor	editorTextFocus && selectionAnchorSet	
+shift+cmd+l	editor.action.selectHighlights	editorFocus	
+down	editor.action.selectNextStickyScrollLine	stickyScrollFocused	
+up	editor.action.selectPreviousStickyScrollLine	stickyScrollFocused	
+cmd+k cmd+b	editor.action.setSelectionAnchor	editorTextFocus	
+shift+f10	editor.action.showContextMenu	textInputFocus	
+cmd+k cmd+i	editor.action.showHover	editorTextFocus	
+ctrl+shift+right	editor.action.smartSelect.expand	editorTextFocus	
+ctrl+shift+cmd+right	editor.action.smartSelect.expand	editorTextFocus	
+ctrl+shift+left	editor.action.smartSelect.shrink	editorTextFocus	
+ctrl+shift+cmd+left	editor.action.smartSelect.shrink	editorTextFocus	
+alt+cmd+f	editor.action.startFindReplaceAction	editorFocus || editorIsOpen	
+cmd+enter	editor.action.submitComment	commentEditorFocused	
+ctrl+shift+m	editor.action.toggleTabFocusMode		
+alt+z	editor.action.toggleWordWrap		
+ctrl+t	editor.action.transposeLetters	textInputFocus && !editorReadonly	
+shift+cmd+space	editor.action.triggerParameterHints	editorHasSignatureHelpProvider && editorTextFocus	
+cmd+i	editor.action.triggerSuggest	editorHasCompletionItemProvider && textInputFocus && !editorReadonly && !suggestWidgetVisible	
+alt+escape	editor.action.triggerSuggest	editorHasCompletionItemProvider && textInputFocus && !editorReadonly && !suggestWidgetVisible	
+ctrl+space	editor.action.triggerSuggest	editorHasCompletionItemProvider && textInputFocus && !editorReadonly && !suggestWidgetVisible	
+cmd+k cmd+x	editor.action.trimTrailingWhitespace	editorTextFocus && !editorReadonly	
+enter	editor.action.webvieweditor.findNext	webviewFindWidgetFocused && !editorFocus && activeEditor == 'WebviewEditor'	
+shift+enter	editor.action.webvieweditor.findPrevious	webviewFindWidgetFocused && !editorFocus && activeEditor == 'WebviewEditor'	
+escape	editor.action.webvieweditor.hideFind	webviewFindWidgetVisible && !editorFocus && activeEditor == 'WebviewEditor'	
+cmd+f	editor.action.webvieweditor.showFind	webviewFindWidgetEnabled && !editorFocus && activeEditor == 'WebviewEditor'	
+f7	editor.action.wordHighlight.next	editorTextFocus && hasWordHighlights	
+shift+f7	editor.action.wordHighlight.prev	editorTextFocus && hasWordHighlights	
+escape	editor.cancelOperation	cancellableOperation	
+cmd+.	editor.changeDropType	dropWidgetVisible	
+cmd+.	editor.changePasteType	pasteWidgetVisible	
+cmd+k cmd+,	editor.createFoldingRangeFromSelection	editorTextFocus && foldingEnabled	
+escape	editor.debug.action.closeExceptionWidget	exceptionWidgetVisible	
+cmd+k cmd+i	editor.debug.action.showDebugHover	editorTextFocus && inDebugMode	
+f9	editor.debug.action.toggleBreakpoint	debuggersAvailable && disassemblyViewFocus || debuggersAvailable && editorTextFocus	
+tab	editor.emmet.action.expandAbbreviation	config.emmet.triggerExpansionOnTab && editorTextFocus && !editorReadonly && !editorTabMovesFocus	
+alt+cmd+[	editor.fold	editorTextFocus && foldingEnabled	
+cmd+k cmd+/	editor.foldAllBlockComments	editorTextFocus && foldingEnabled	
+cmd+k cmd+-	editor.foldAllExcept	editorTextFocus && foldingEnabled	
+cmd+k cmd+[	editor.foldRecursively	editorTextFocus && foldingEnabled	
+f12	editor.gotoNextSymbolFromResult	hasSymbols	
+escape	editor.gotoNextSymbolFromResult.cancel	hasSymbols	
+escape	editor.hideDropWidget	dropWidgetVisible	
+escape	editor.hidePasteWidget	pasteWidgetVisible	
+cmd+k cmd+.	editor.removeManualFoldingRanges	editorTextFocus && foldingEnabled	
+cmd+k cmd+l	editor.toggleFold	editorTextFocus && foldingEnabled	
+cmd+k shift+cmd+l	editor.toggleFoldRecursively	editorTextFocus && foldingEnabled	
+alt+cmd+]	editor.unfold	editorTextFocus && foldingEnabled	
+cmd+k cmd+j	editor.unfoldAll	editorTextFocus && foldingEnabled	
+cmd+k cmd+=	editor.unfoldAllExcept	editorTextFocus && foldingEnabled	
+cmd+k cmd+]	editor.unfoldRecursively	editorTextFocus && foldingEnabled	
+escape	inlayHints.stopReadingLineWithHint	isReadingLineWithInlayHints	
+escape	inlineChat.dismissEditorAffordance	editorTextFocus && inlineChatAffordanceVisible && config.inlineChat.affordance == 'editor'	
+tab	insertSnippet	editorTextFocus && hasSnippetCompletions && !editorTabMovesFocus && !inSnippetMode	
+cmd+enter	interactive.execute	isCompositeNotebook && activeEditor == 'workbench.editor.interactive'	
+shift+enter	interactive.execute	config.interactiveWindow.executeWithShiftEnter && isCompositeNotebook && activeEditor == 'workbench.editor.interactive'	
+enter	interactive.execute	isCompositeNotebook && !config.interactiveWindow.executeWithShiftEnter && activeEditor == 'workbench.editor.interactive'	
+cmd+enter	mergeEditor.acceptMerge	isMergeEditor	
+alt+f5	multiDiffEditor.goToNextChange	activeEditor == 'multiDiffEditor'	
+shift+alt+f5	multiDiffEditor.goToPreviousChange	activeEditor == 'multiDiffEditor'	
+pagedown	notebook.cell.cursorPageDown	editorTextFocus && inputFocus && notebookEditorFocused	
+shift+pagedown	notebook.cell.cursorPageDownSelect	editorTextFocus && inputFocus && notebookEditorFocused && !notebookOutputFocused	
+pageup	notebook.cell.cursorPageUp	editorTextFocus && inputFocus && notebookEditorFocused	
+shift+pageup	notebook.cell.cursorPageUpSelect	editorTextFocus && inputFocus && notebookEditorFocused && !notebookOutputFocused	
+ctrl+enter	notebook.cell.execute	notebookCellListFocused && notebookMissingKernelExtension && !notebookCellExecuting && notebookCellType == 'code' || notebookCellListFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelCount > 0 || notebookCellListFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelSourceCount > 0	
+alt+enter	notebook.cell.executeAndInsertBelow	notebookCellListFocused && notebookCellType == 'markup' || notebookCellListFocused && notebookMissingKernelExtension && !notebookCellExecuting && notebookCellType == 'code' || notebookCellListFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelCount > 0 || notebookCellListFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelSourceCount > 0	
+shift+enter	notebook.cell.executeAndSelectBelow	notebookCellListFocused && !inlineChatFocused && notebookCellType == 'markup' || notebookCellListFocused && notebookMissingKernelExtension && !inlineChatFocused && !notebookCellExecuting && notebookCellType == 'code' || notebookCellListFocused && !inlineChatFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelCount > 0 || notebookCellListFocused && !inlineChatFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelSourceCount > 0	
+cmd+v	notebook.cell.paste	notebookEditorFocused && !inputFocus	
+shift+cmd+v	notebook.cell.pasteAbove	notebookEditorFocused && !inputFocus	
+down	notebook.focusNextEditor	config.notebook.navigation.allowNavigateToSurroundingCells && editorTextFocus && inputFocus && notebookEditorFocused && !accessibilityModeEnabled && !isEmbeddedDiffEditor && notebookEditorCursorAtLineBoundary == 'both' && notebookEditorCursorAtBoundary != 'none' && notebookEditorCursorAtBoundary != 'top' || config.notebook.navigation.allowNavigateToSurroundingCells && editorTextFocus && inputFocus && notebookEditorFocused && !accessibilityModeEnabled && !isEmbeddedDiffEditor && notebookEditorCursorAtLineBoundary == 'end' && notebookEditorCursorAtBoundary != 'none' && notebookEditorCursorAtBoundary != 'top'	
+up	notebook.focusPreviousEditor	config.notebook.navigation.allowNavigateToSurroundingCells && editorTextFocus && inputFocus && notebookEditorFocused && !accessibilityModeEnabled && !isEmbeddedDiffEditor && notebookEditorCursorAtLineBoundary == 'both' && notebookEditorCursorAtBoundary != 'bottom' && notebookEditorCursorAtBoundary != 'none' || config.notebook.navigation.allowNavigateToSurroundingCells && editorTextFocus && inputFocus && notebookEditorFocused && !accessibilityModeEnabled && !isEmbeddedDiffEditor && notebookEditorCursorAtLineBoundary == 'start' && notebookEditorCursorAtBoundary != 'bottom' && notebookEditorCursorAtBoundary != 'none'	
+shift+alt+f	notebook.formatCell	editorHasDocumentFormattingProvider && editorTextFocus && inCompositeEditor && notebookEditable && !editorReadonly && activeEditor == 'workbench.editor.notebook'	
+ctrl+enter	openReferenceToSide	listFocus && referenceSearchVisible && !inputFocus && !treeElementCanCollapse && !treeElementCanExpand && !treestickyScrollFocused	
+enter	repl.action.acceptInput	inDebugRepl && textInputFocus	
+cmd+f	repl.action.filter	inDebugRepl && textInputFocus	
+alt+cmd+f	repl.action.find	inDebugRepl || inDebugRepl && focusedView == 'workbench.panel.repl.view'	
+cmd+enter	repl.execute	isCompositeNotebook && !notebookCellListFocused && activeEditor == 'workbench.editor.repl'	
+shift+enter	repl.execute	config.interactiveWindow.executeWithShiftEnter && isCompositeNotebook && !notebookCellListFocused && activeEditor == 'workbench.editor.repl'	
+enter	repl.execute	isCompositeNotebook && !config.interactiveWindow.executeWithShiftEnter && !notebookCellListFocused && activeEditor == 'workbench.editor.repl'	
+alt+end alt+end	repl.focusLastItemExecuted	isCompositeNotebook && mostRecentReplEditor || mostRecentReplEditor && !notebookCellListFocused	
+cmd+down	repl.input.focus	isCompositeNotebook && notebookEditorFocused	
+shift+cmd+r	rerunSearchEditorSearch	inSearchEditor	
+escape	search.action.focusQueryEditorWidget	inSearchEditor	
+shift+cmd+backspace	search.searchEditor.action.deleteFileResults	inSearchEditor	
+escape	settings.action.clearSearchResults	inSettingsEditor && inSettingsSearch	
+cmd+f	settings.action.search	inSettingsEditor	
+cmd+i	settings.action.toggleAiSearch	aiSettingResultsAvailable && inSettingsEditor	
+alt+f9	testing.coverage.goToNextMissedLine	activeEditor && testing.hasCoverageInFile	
+shift+alt+f9	testing.coverage.goToPreviousMissedLine	activeEditor && testing.hasCoverageInFile	
+cmd+/	toggleExplainMode	suggestWidgetVisible	
+cmd+k f2	togglePeekWidgetFocus	inReferenceSearchEditor || referenceSearchVisible	
+cmd+k f2	toggleQuickDiffWidgetFocus	dirtyDiffVisible	
+escape	welcome.goBack	inWelcome && activeEditor == 'gettingStartedPage'	
+cmd+k alt+cmd+c	workbench.action.addComment	activeCursorHasCommentingRange	
+cmd+/	workbench.action.chat.attachContext	inChatInput && chatLocation == 'panel'	
+cmd+.	workbench.action.chat.openModePicker	chatIsEnabled && inChatInput && chatLocation == 'panel'	
+ctrl+alt+enter	workbench.action.chat.runInTerminal	accessibleViewInCodeBlock && chatIsEnabled || chatIsEnabled && inChat	
+enter	workbench.action.chat.submit	chatInputHasSendableContent && chatSessionOptionsValid && inChatInput && !chatSessionRequestInProgress && !withinEditSessionDiff || chatInputHasSendableContent && chatSessionOptionsValid && inChatInput && !withinEditSessionDiff && chatEditingSentRequest == 's'	
+cmd+enter	workbench.action.chat.submitWithCodebase	chatInputHasText && inChatInput && !chatSessionRequestInProgress	
+shift+alt+enter	workbench.action.chat.submitWithoutDispatching	chatInputHasText && inChatInput && !chatSessionRequestInProgress && chatAgentKind == 'ask'	
+alt+f5	workbench.action.editor.nextChange	editorTextFocus && !textCompareEditorActive && quickDiffDecorationCount != '0'	
+shift+alt+f5	workbench.action.editor.previousChange	editorTextFocus && !textCompareEditorActive && quickDiffDecorationCount != '0'	
+shift+escape	workbench.action.hideComment	commentEditorFocused || commentFocused	
+escape	workbench.action.hideComment	commentEditorFocused || commentFocused	
+cmd+escape	workbench.action.hideComment	commentWidgetVisible && editorFocus	
+cmd+right	editor.action.inlineSuggest.acceptNextWord	cursorBeforeGhostText && inlineSuggestionVisible && !accessibilityModeEnabled && !editorReadonly	
+alt+f8	testing.goToNextMessage	editorFocus && testing.isPeekVisible	
+shift+alt+f8	testing.goToPreviousMessage	editorFocus && testing.isPeekVisible	
+alt+enter	workbench.action.chat.queueMessage	chatInputHasText && inChatInput && chatEditingSentRequest == 'st' || chatInputHasText && inChatInput && config.chat.requestQueuing.defaultAction == 'steer' && chatEditingSentRequest != 'q' && chatEditingSentRequest != 'st'	
+enter	workbench.action.chat.queueMessage	chatInputHasText && inChatInput && chatEditingSentRequest == 'q' && chatEditingSentRequest != 's' || chatInputHasText && chatSessionRequestInProgress && inChatInput && chatEditingSentRequest == 'q' && chatEditingSentRequest != 's' || chatInputHasText && inChatInput && chatEditingSentRequest == 'q' && chatEditingSentRequest == 'st' && chatEditingSentRequest != 's' || chatInputHasText && chatSessionRequestInProgress && inChatInput && chatEditingSentRequest != 'q' && chatEditingSentRequest != 's' && chatEditingSentRequest != 'st' && config.chat.requestQueuing.defaultAction != 'steer'	
+enter	workbench.action.chat.steerWithMessage	chatInputHasText && inChatInput && chatEditingSentRequest == 'st' && chatEditingSentRequest != 's' || chatInputHasText && chatSessionRequestInProgress && inChatInput && chatEditingSentRequest == 'st' && chatEditingSentRequest != 's' || chatInputHasText && inChatInput && chatEditingSentRequest == 'q' && chatEditingSentRequest == 'st' && chatEditingSentRequest != 's' || chatInputHasText && chatSessionRequestInProgress && inChatInput && config.chat.requestQueuing.defaultAction == 'steer' && chatEditingSentRequest != 'q' && chatEditingSentRequest != 's' && chatEditingSentRequest != 'st'	
+alt+enter	workbench.action.chat.steerWithMessage	chatInputHasText && inChatInput && chatEditingSentRequest == 'q' || chatInputHasText && inChatInput && chatEditingSentRequest != 'q' && chatEditingSentRequest != 'st' && config.chat.requestQueuing.defaultAction != 'steer'	
+shift+cmd+up	workbench.chat.action.focusLastFocused	chatCursorAtTop && inChatInput && !quickChatHasFocus	
+shift+cmd+up	workbench.chat.action.focusLastFocused	inChatInput && isLinux && !quickChatHasFocus || inChatInput && isWindows && !quickChatHasFocus	
+shift+escape	closeFindWidget	editorFocus && findWidgetVisible	
+escape	closeFindWidget	editorFocus && findWidgetVisible	
+alt+cmd+enter	editor.action.replaceAll	editorFocus && findWidgetVisible	
+cmd+enter	editor.action.replaceAll	editorFocus && findWidgetVisible && replaceInputFocussed	
+shift+cmd+1	editor.action.replaceOne	editorFocus && findWidgetVisible	
+enter	editor.action.replaceOne	editorFocus && findWidgetVisible && replaceInputFocussed	
+alt+enter	editor.action.selectAllMatches	editorFocus && findWidgetVisible	
+escape	notebook.hideFind	findWidgetVisible && notebookEditorFocused	
+alt+cmd+c	toggleFindCaseSensitive	editorFocus	
+alt+cmd+l	toggleFindInSelection	editorFocus	
+alt+cmd+r	toggleFindRegex	editorFocus	
+alt+cmd+w	toggleFindWholeWord	editorFocus	
+alt+cmd+p	togglePreserveCase	editorFocus	
+tab	jumpToNextSnippetPlaceholder	hasNextTabstop && inSnippetMode && textInputFocus	
+shift+tab	jumpToPrevSnippetPlaceholder	hasPrevTabstop && inSnippetMode && textInputFocus	
+escape	leaveEditorMessage	messageVisible	
+shift+escape	leaveSnippet	inSnippetMode && textInputFocus	
+escape	leaveSnippet	inSnippetMode && textInputFocus	
+shift+escape	closeMarkersNavigation	editorFocus && markersNavigationVisible	
+escape	closeMarkersNavigation	editorFocus && markersNavigationVisible	
+shift+escape	closeQuickDiff	dirtyDiffVisible	
+escape	closeQuickDiff	dirtyDiffVisible	
+escape	notifications.hideToasts	notificationToastsVisible	
+shift+escape	closeParameterHints	editorFocus && parameterHintsVisible	
+escape	closeParameterHints	editorFocus && parameterHintsVisible	
+ctrl+n	showNextParameterHint	editorFocus && parameterHintsMultipleSignatures && parameterHintsVisible	
+alt+down	showNextParameterHint	editorFocus && parameterHintsMultipleSignatures && parameterHintsVisible	
+down	showNextParameterHint	editorFocus && parameterHintsMultipleSignatures && parameterHintsVisible	
+ctrl+p	showPrevParameterHint	editorFocus && parameterHintsMultipleSignatures && parameterHintsVisible	
+alt+up	showPrevParameterHint	editorFocus && parameterHintsMultipleSignatures && parameterHintsVisible	
+up	showPrevParameterHint	editorFocus && parameterHintsMultipleSignatures && parameterHintsVisible	
+shift+tab	acceptAlternativeSelectedSuggestion	suggestWidgetHasFocusedSuggestion && suggestWidgetVisible && textInputFocus	
+shift+enter	acceptAlternativeSelectedSuggestion	suggestWidgetHasFocusedSuggestion && suggestWidgetVisible && textInputFocus	
+tab	acceptSelectedSuggestion	suggestWidgetHasFocusedSuggestion && suggestWidgetVisible && textInputFocus	
+enter	acceptSelectedSuggestion	acceptSuggestionOnEnter && suggestWidgetHasFocusedSuggestion && suggestWidgetVisible && suggestionMakesTextEdit && textInputFocus	
+escape	editor.action.inlineSuggest.hide	editorTextFocus && inlineEditIsVisible || editorTextFocus && inlineSuggestionVisible	
+cmd+i	focusSuggestion	suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion	
+ctrl+space	focusSuggestion	suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion	
+shift+escape	hideSuggestWidget	suggestWidgetVisible && textInputFocus	
+escape	hideSuggestWidget	suggestWidgetVisible && textInputFocus	
+tab	insertBestCompletion	atEndOfWord && textInputFocus && !hasOtherSuggestions && !inSnippetMode && !suggestWidgetVisible && config.editor.tabCompletion == 'on'	
+tab	insertNextSuggestion	hasOtherSuggestions && textInputFocus && !inSnippetMode && !suggestWidgetVisible && config.editor.tabCompletion == 'on'	
+shift+tab	insertPrevSuggestion	hasOtherSuggestions && textInputFocus && !inSnippetMode && !suggestWidgetVisible && config.editor.tabCompletion == 'on'	
+cmd+pagedown	selectNextPageSuggestion	suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion	
+pagedown	selectNextPageSuggestion	suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion	
+ctrl+n	selectNextSuggestion	suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion	
+cmd+down	selectNextSuggestion	suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion	
+down	selectNextSuggestion	suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion	
+cmd+pageup	selectPrevPageSuggestion	suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion	
+pageup	selectPrevPageSuggestion	suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion	
+ctrl+p	selectPrevSuggestion	suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion	
+cmd+up	selectPrevSuggestion	suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion	
+up	selectPrevSuggestion	suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion	
+cmd+i	toggleSuggestionDetails	suggestWidgetHasFocusedSuggestion && suggestWidgetVisible && textInputFocus	
+ctrl+space	toggleSuggestionDetails	suggestWidgetHasFocusedSuggestion && suggestWidgetVisible && textInputFocus	
+ctrl+alt+space	toggleSuggestionFocus	suggestWidgetVisible && textInputFocus	
+shift+tab	jumpToPrevSnippetPlaceholder	hasPrevTabstop && inSnippetChoice && inSnippetMode && textInputFocus	
+enter	acceptRenameInput	editorFocus && renameInputVisible	
+cmd+enter	acceptRenameInputWithPreview	config.editor.rename.enablePreview && editorFocus && renameInputVisible	
+shift+escape	cancelLinkedEditingInput	LinkedEditingInputVisible && editorTextFocus	
+escape	cancelLinkedEditingInput	LinkedEditingInputVisible && editorTextFocus	
+shift+escape	cancelRenameInput	editorFocus && renameInputVisible	
+escape	cancelRenameInput	editorFocus && renameInputVisible	
+down	focusNextRenameSuggestion	renameInputVisible	
+up	focusPreviousRenameSuggestion	renameInputVisible	
+shift+cmd+l	addCursorsAtSearchResults	fileMatchOrMatchFocus && searchViewletVisible	
+escape	agentSession.exitAgentSessionProjection	chatInAgentSessionProjection && chatIsEnabled	
+shift+cmd+space	agentsVoice.pushToTalk	agentsVoiceWidgetFocused && config.agents.voice.enabled && !inputFocus	
+shift+cmd+space	agentsVoice.startVoiceInChat	config.agents.voice.enabled && config.agents.voice.handsFree && inChatInput && !chatIsEnabled || config.agents.voice.enabled && config.agents.voice.handsFree && inChatInput && !chatSpeechToTextConfigured || config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatIsEnabled || config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured || chatIsEnabled && config.agents.voice.enabled && config.agents.voice.handsFree && inChatInput && !chatSpeechToTextConfigured || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured || chatSpeechToTextConfigured && config.agents.voice.enabled && config.agents.voice.handsFree && inChatInput && !chatIsEnabled || chatSpeechToTextConfigured && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatIsEnabled || config.agents.voice.enabled && config.agents.voice.handsFree && inChatInput && !agentsVoiceConnected && !chatIsEnabled || config.agents.voice.enabled && config.agents.voice.handsFree && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured	
+shift+cmd+;	breadcrumbs.focus	breadcrumbsPossible && breadcrumbsVisible	
+shift+cmd+.	breadcrumbs.focusAndSelect	breadcrumbsPossible && breadcrumbsVisible	
+alt+right	breadcrumbs.focusNext	breadcrumbsActive && breadcrumbsVisible	
+right	breadcrumbs.focusNext	breadcrumbsActive && breadcrumbsVisible	
+alt+left	breadcrumbs.focusPrevious	breadcrumbsActive && breadcrumbsVisible	
+left	breadcrumbs.focusPrevious	breadcrumbsActive && breadcrumbsVisible	
+cmd+enter	breadcrumbs.revealFocused	breadcrumbsActive && breadcrumbsVisible	
+space	breadcrumbs.revealFocused	breadcrumbsActive && breadcrumbsVisible	
+cmd+enter	breadcrumbs.revealFocusedFromTreeAside	breadcrumbsActive && breadcrumbsVisible && listFocus && !inputFocus && !treestickyScrollFocused	
+down	breadcrumbs.selectFocused	breadcrumbsActive && breadcrumbsVisible	
+enter	breadcrumbs.selectFocused	breadcrumbsActive && breadcrumbsVisible	
+shift+cmd+.	breadcrumbs.toggleToOn	!config.breadcrumbs.enabled	
+cmd+down	chat.action.focus	inChat && inChatInput && quickChatHasFocus	
+cmd+c	chat.inlineResourceAnchor.copyResource	chatAttachmentResource	
+cmd+enter	chatEditing.acceptAllFiles	hasUndecidedChatEditingResource && inChatInput	
+cmd+backspace	chatEditing.discardAllFiles	hasUndecidedChatEditingResource && inChatInput && !chatInputHasText	
+alt+f5	chatEditor.action.navigateNext	chatEdits.hasEditorModifications && chatIsEnabled && editorFocus || chatEdits.hasEditorModifications && chatIsEnabled && notebookCellListFocused	
+shift+alt+f5	chatEditor.action.navigatePrevious	chatEdits.hasEditorModifications && chatIsEnabled && editorFocus || chatEdits.hasEditorModifications && chatIsEnabled && notebookCellListFocused	
+f7	chatEditor.action.showAccessibleDiffView	accessibilityModeEnabled && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified	
+shift+alt+f7	chatEditor.action.toggleDiff	chatEdits.hasEditorModifications && editorFocus	
+escape	closeReplaceInFilesWidget	replaceInputBoxFocus && searchViewletVisible	
+escape	commentsClearFilterText	commentsFilterFocus	
+cmd+f	commentsFocusFilter	focusedView == 'workbench.panel.comments'	
+cmd+down	commentsFocusViewFromFilter	commentsFilterFocus	
+alt+cmd+c	copyFilePath	!editorFocus	
+cmd+k alt+cmd+c	copyFilePath	editorFocus	
+shift+alt+cmd+c	copyRelativeFilePath	!editorFocus	
+cmd+k shift+alt+cmd+c	copyRelativeFilePath	editorFocus	
+cmd+left	cursorWordAccessibilityLeft	accessibilityModeEnabled && isWindows && textInputFocus && focusedView == 'workbench.panel.output'	
+shift+cmd+left	cursorWordAccessibilityLeftSelect	accessibilityModeEnabled && isWindows && textInputFocus && focusedView == 'workbench.panel.output'	
+cmd+right	cursorWordAccessibilityRight	accessibilityModeEnabled && isWindows && textInputFocus && focusedView == 'workbench.panel.output'	
+shift+cmd+right	cursorWordAccessibilityRightSelect	accessibilityModeEnabled && isWindows && textInputFocus && focusedView == 'workbench.panel.output'	
+alt+cmd+c	debug.copyWatchExpression	watchExpressionsExist && !expressionSelected && focusedView == 'workbench.debug.watchExpressionsView'	
+alt+enter	debug.openBreakpointToSide	breakpointsFocused	
+cmd+enter	debug.openBreakpointToSide	breakpointsFocused	
+cmd+f5	debug.openView	!debuggersAvailable	
+f5	debug.openView	!debuggersAvailable	
+cmd+backspace	debug.removeBreakpoint	breakpointsFocused && !breakpointInputFocused	
+cmd+backspace	debug.removeWatchExpression	watchExpressionsFocused && !expressionSelected	
+alt+-	decreaseSearchEditorContextLines	inSearchEditor	
+alt+f1	editor.action.accessibilityHelp	!accessibilityHelpIsShown	
+alt+a	editor.action.accessibilityHelpConfigureAssignedKeybindings	accessibilityHelpIsShown && accessibleViewHasAssignedKeybindings	
+alt+k	editor.action.accessibilityHelpConfigureKeybindings	accessibilityHelpIsShown && accessibleViewHasUnassignedKeybindings	
+alt+h	editor.action.accessibilityHelpOpenHelpLink	accessibilityHelpIsShown	
+alt+f2	editor.action.accessibleView		
+ctrl+/	editor.action.accessibleViewAcceptInlineCompletion	accessibleViewIsShown && accessibleViewCurrentProviderId == 'inlineCompletions'	
+alt+f6	editor.action.accessibleViewDisableHint	accessibilityHelpIsShown && accessibleViewVerbosityEnabled || accessibleViewIsShown && accessibleViewVerbosityEnabled	
+alt+]	editor.action.accessibleViewNext	accessibleViewIsShown && accessibleViewSupportsNavigation	
+alt+cmd+pagedown	editor.action.accessibleViewNextCodeBlock	accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'inlineChat' || accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'panelChat' || accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'quickChat'	
+alt+[	editor.action.accessibleViewPrevious	accessibleViewIsShown && accessibleViewSupportsNavigation	
+alt+cmd+pageup	editor.action.accessibleViewPreviousCodeBlock	accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'inlineChat' || accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'panelChat' || accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'quickChat'	
+tab	editor.action.inlineSuggest.commit	inlineEditIsVisible && tabShouldAcceptInlineEdit && !editorHoverFocused && !editorTabMovesFocus && !suggestWidgetVisible || inlineEditIsVisible && inlineSuggestionVisible && tabShouldAcceptInlineEdit && !editorHoverFocused && !editorTabMovesFocus && !suggestWidgetVisible || inlineSuggestionHasIndentationLessThanTabSize && inlineSuggestionVisible && !editor.hasSelection && !editorHoverFocused && !editorTabMovesFocus && !suggestWidgetVisible || inlineEditIsVisible && inlineSuggestionHasIndentationLessThanTabSize && inlineSuggestionVisible && !editor.hasSelection && !editorHoverFocused && !editorTabMovesFocus && !suggestWidgetVisible	
+alt+cmd+o	editor.action.toggleOvertypeInsertMode		
+shift+f9	editor.debug.action.toggleInlineBreakpoint	editorTextFocus	
+shift+alt+d	editor.detectLanguage	editorTextFocus && !notebookEditable	
+shift+enter	editor.refocusCallHierarchy	callHierarchyVisible	
+shift+enter	editor.refocusTypeHierarchy	typeHierarchyVisible	
+shift+alt+h	editor.showCallHierarchy	editorHasCallHierarchyProvider && editorTextFocus && !inReferenceSearchEditor	
+shift+alt+h	editor.showIncomingCalls	callHierarchyVisible && callHierarchyDirection == 'outgoingCalls'	
+shift+alt+h	editor.showOutgoingCalls	callHierarchyVisible && callHierarchyDirection == 'incomingCalls'	
+shift+alt+h	editor.showSubtypes	typeHierarchyVisible && typeHierarchyDirection == 'supertypes'	
+shift+alt+h	editor.showSupertypes	typeHierarchyVisible && typeHierarchyDirection == 'subtypes'	
+ctrl+enter	explorer.openToSide	explorerViewletFocus && foldersViewVisible && !inputFocus	
+shift+alt+f	filesExplorer.findInFolder	explorerResourceIsFolder && filesExplorerFocus && foldersViewVisible && !inputFocus	
+alt+down	history.showNext	historyNavigationForwardsEnabled && historyNavigationWidgetFocus && !suggestWidgetVisible	
+down	history.showNext	historyNavigationForwardsEnabled && historyNavigationWidgetFocus && !suggestWidgetVisible	
+alt+up	history.showPrevious	historyNavigationBackwardsEnabled && historyNavigationWidgetFocus && !suggestWidgetVisible	
+up	history.showPrevious	historyNavigationBackwardsEnabled && historyNavigationWidgetFocus && !suggestWidgetVisible	
+down	iconSelectBox.focusDown	iconSelectBoxFocus	
+right	iconSelectBox.focusNext	iconSelectBoxFocus && iconSelectBoxInputEmpty || iconSelectBoxFocus && !iconSelectBoxInputFocus	
+left	iconSelectBox.focusPrevious	iconSelectBoxFocus && iconSelectBoxInputEmpty || iconSelectBoxFocus && !iconSelectBoxInputFocus	
+up	iconSelectBox.focusUp	iconSelectBoxFocus	
+enter	iconSelectBox.selectFocused	iconSelectBoxFocus	
+alt+=	increaseSearchEditorContextLines	inSearchEditor	
+cmd+i	inlineChat.askInChat	config.inlineChat.askInChat && editorFocus && inlineChatFileBelongsToChat && inlineChatHasEditsAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput || config.inlineChat.askInChat && editorFocus && inlineChatFileBelongsToChat && inlineChatHasNotebookAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || config.inlineChat.askInChat && editorFocus && inlineChatFileBelongsToChat && inlineChatHasNotebookInline && inlineChatPossible && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook'	
+cmd+i	inlineChat.start	editorFocus && inlineChatHasEditsAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput || editorFocus && inlineChatHasEditsAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat || editorFocus && inlineChatHasEditsAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat || editorFocus && inlineChatHasNotebookAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookInline && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookInline && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatHasNotebookInline && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook'	
+enter	inlineChat2.keep	chatEdits.hasEditorModifications && chatInputHasFocus && inlineChatHasEditsAgent && inlineChatVisible && !chatEdits.isRequestInProgress && !chatInputHasText || chatEdits.hasEditorModifications && chatInputHasFocus && inlineChatHasNotebookAgent && inlineChatVisible && !chatEdits.isRequestInProgress && !chatInputHasText && activeEditor == 'workbench.editor.notebook'	
+cmd+up	interactive.history.focus	isCompositeNotebook && isLinux && !notebookEditorFocused || isCompositeNotebook && isWindows && !notebookEditorFocused	
+down	interactive.history.next	isCompositeNotebook && !notebookEditorFocused && !suggestWidgetVisible && interactiveInputCursorAtBoundary != 'none' && interactiveInputCursorAtBoundary != 'top'	
+up	interactive.history.previous	isCompositeNotebook && !notebookEditorFocused && !suggestWidgetVisible && interactiveInputCursorAtBoundary != 'bottom' && interactiveInputCursorAtBoundary != 'none'	
+cmd+down	interactive.scrollToBottom	activeEditor == 'workbench.editor.interactive'	
+cmd+up	interactive.scrollToTop	activeEditor == 'workbench.editor.interactive'	
+enter	keybindings.editor.acceptWhenExpression	inKeybindings && whenFocus && !suggestWidgetVisible	
+cmd+k cmd+a	keybindings.editor.addKeybinding	inKeybindings && keybindingFocus	
+escape	keybindings.editor.clearSearchResults	inKeybindings && inKeybindingsSearch && keybindingsSearchHasValue	
+cmd+c	keybindings.editor.copyKeybindingEntry	inKeybindings && keybindingFocus && !whenFocus	
+enter	keybindings.editor.defineKeybinding	inKeybindings && keybindingFocus && !whenFocus	
+cmd+k cmd+e	keybindings.editor.defineWhenExpression	inKeybindings && keybindingFocus	
+cmd+down	keybindings.editor.focusKeybindings	inKeybindings && inKeybindingsSearch	
+alt+cmd+k	keybindings.editor.recordSearchKeys	inKeybindings && inKeybindingsSearch	
+escape	keybindings.editor.rejectWhenExpression	inKeybindings && whenFocus && !suggestWidgetVisible	
+cmd+backspace	keybindings.editor.removeKeybinding	inKeybindings && keybindingFocus && !inputFocus	
+cmd+f	keybindings.editor.searchKeybindings	inKeybindings	
+alt+cmd+p	keybindings.editor.toggleSortByPrecedence	inKeybindings	
+escape	list.clear	listFocus && listHasSelectionOrFocus && !inputFocus && !treestickyScrollFocused	
+escape	list.closeFind	listFocus && treeFindOpen	
+cmd+up	list.collapse	listFocus && treeElementCanCollapse && !inputFocus && !treestickyScrollFocused || listFocus && treeElementHasParent && !inputFocus && !treestickyScrollFocused	
+left	list.collapse	listFocus && treeElementCanCollapse && !inputFocus && !treestickyScrollFocused || listFocus && treeElementHasParent && !inputFocus && !treestickyScrollFocused	
+shift+cmd+up	list.collapseAll	listFocus && !inputFocus && !treestickyScrollFocused	
+cmd+left	list.collapseAll	listFocus && !inputFocus && !treestickyScrollFocused	
+right	list.expand	listFocus && treeElementCanExpand && !inputFocus && !treestickyScrollFocused || listFocus && treeElementHasChild && !inputFocus && !treestickyScrollFocused	
+shift+down	list.expandSelectionDown	listFocus && listSupportsMultiselect && !inputFocus && !treestickyScrollFocused	
+shift+up	list.expandSelectionUp	listFocus && listSupportsMultiselect && !inputFocus && !treestickyScrollFocused	
+f3	list.find	listFocus && listSupportsFind	
+alt+cmd+f	list.find	listFocus && listSupportsFind	
+ctrl+alt+n	list.focusAnyDown	listFocus && !inputFocus && !treestickyScrollFocused	
+alt+down	list.focusAnyDown	listFocus && !inputFocus && !treestickyScrollFocused	
+alt+home	list.focusAnyFirst	listFocus && !inputFocus && !treestickyScrollFocused	
+alt+end	list.focusAnyLast	listFocus && !inputFocus && !treestickyScrollFocused	
+ctrl+alt+p	list.focusAnyUp	listFocus && !inputFocus && !treestickyScrollFocused	
+alt+up	list.focusAnyUp	listFocus && !inputFocus && !treestickyScrollFocused	
+ctrl+n	list.focusDown	listFocus && !inputFocus && !treestickyScrollFocused	
+down	list.focusDown	listFocus && !inputFocus && !treestickyScrollFocused	
+home	list.focusFirst	listFocus && !inputFocus && !treestickyScrollFocused	
+end	list.focusLast	listFocus && !inputFocus && !treestickyScrollFocused	
+pagedown	list.focusPageDown	listFocus && !inputFocus && !treestickyScrollFocused	
+pageup	list.focusPageUp	listFocus && !inputFocus && !treestickyScrollFocused	
+ctrl+p	list.focusUp	listFocus && !inputFocus && !treestickyScrollFocused	
+up	list.focusUp	listFocus && !inputFocus && !treestickyScrollFocused	
+cmd+down	list.scrollDown	listFocus && !inputFocus && !treestickyScrollFocused && listScrollAtBoundary != 'both' && listScrollAtBoundary != 'bottom'	
+cmd+up	list.scrollUp	listFocus && !inputFocus && !treestickyScrollFocused && listScrollAtBoundary != 'both' && listScrollAtBoundary != 'top'	
+cmd+down	list.select	listFocus && !inputFocus && !treestickyScrollFocused	
+enter	list.select	listFocus && !inputFocus && !treestickyScrollFocused	
+cmd+a	list.selectAll	listFocus && listSupportsMultiselect && !inputFocus && !treestickyScrollFocused	
+cmd+k cmd+i	list.showHover	listFocus && !inputFocus && !treestickyScrollFocused	
+space	list.toggleExpand	listFocus && !inputFocus && !treestickyScrollFocused	
+shift+cmd+enter	list.toggleSelection	listFocus && !inputFocus && !treestickyScrollFocused	
+backspace	noteMultiCursor.deleteLeft	config.notebook.multiCursor.enabled && isNotebookMultiSelect && activeEditor == 'workbench.editor.notebook' && notebookMultiSelectCursorState == '1' || config.notebook.multiCursor.enabled && isNotebookMultiSelect && activeEditor == 'workbench.editor.notebook' && notebookMultiSelectCursorState == '2'	
+delete	noteMultiCursor.deleteRight	config.notebook.multiCursor.enabled && isNotebookMultiSelect && activeEditor == 'workbench.editor.notebook' && notebookMultiSelectCursorState == '1' || config.notebook.multiCursor.enabled && isNotebookMultiSelect && activeEditor == 'workbench.editor.notebook' && notebookMultiSelectCursorState == '2'	
+escape	noteMultiCursor.exit	config.notebook.multiCursor.enabled && isNotebookMultiSelect && activeEditor == 'workbench.editor.notebook'	
+cmd+d	notebook.addFindMatchToSelection	config.notebook.multiCursor.enabled && notebookCellEditorFocused && activeEditor == 'workbench.editor.notebook'	
+cmd+k m	notebook.cell.changeLanguage	notebookCellEditable && notebookEditable && notebookEditorFocused	
+y	notebook.cell.changeToCode	notebookEditorFocused && !inputFocus && !notebookOutputFocused && activeEditor == 'workbench.editor.notebook' && notebookCellType == 'markup'	
+m	notebook.cell.changeToMarkdown	notebookEditorFocused && !inputFocus && !notebookOutputFocused && activeEditor == 'workbench.editor.notebook' && notebookCellType == 'code'	
+cmd+k i	notebook.cell.chat.start	config.notebook.experimental.cellChat && notebookChatAgentRegistered && notebookEditable && notebookEditorFocused && !inputFocus || config.notebook.experimental.generate && notebookChatAgentRegistered && notebookEditable && notebookEditorFocused && !inputFocus	
+cmd+i	notebook.cell.chat.start	config.notebook.experimental.cellChat && notebookChatAgentRegistered && notebookEditable && notebookEditorFocused && !inputFocus || config.notebook.experimental.generate && notebookChatAgentRegistered && notebookEditable && notebookEditorFocused && !inputFocus	
+alt+delete	notebook.cell.clearOutputs	notebookCellEditable && notebookCellHasOutputs && notebookEditable && notebookEditorFocused && !inputFocus	
+cmd+k cmd+c	notebook.cell.collapseCellInput	notebookCellListFocused && !inputFocus && !notebookCellInputIsCollapsed	
+cmd+k t	notebook.cell.collapseCellOutput	notebookCellHasOutputs && notebookCellListFocused && !inputFocus && !notebookCellOutputIsCollapsed	
+cmd+c	notebook.cell.copy	notebookEditorFocused && !inputFocus	
+shift+alt+down	notebook.cell.copyDown	notebookEditorFocused && !inputFocus	
+shift+alt+up	notebook.cell.copyUp	notebookEditorFocused && !inputFocus	
+cmd+x	notebook.cell.cut	notebookEditorFocused && !inputFocus	
+cmd+backspace	notebook.cell.delete	notebookEditorFocused && !inputFocus && !notebookOutputInputFocused	
+shift+alt+d	notebook.cell.detectLanguage	notebookCellEditable && notebookEditable	
+enter	notebook.cell.edit	notebookCellListFocused && !editorHoverFocused && !inputFocus && !notebookOutputInputFocused	
+cmd+k cmd+c	notebook.cell.expandCellInput	notebookCellInputIsCollapsed && notebookCellListFocused	
+cmd+k t	notebook.cell.expandCellOutput	notebookCellListFocused && notebookCellOutputIsCollapsed	
+cmd+down	notebook.cell.focusInOutput	isWindows && notebookCellHasOutputs && !isCompositeNotebook && activeEditor == 'workbench.editor.interactive' || isWindows && notebookCellHasOutputs && !isCompositeNotebook && activeEditor == 'workbench.editor.notebook' || isWindows && notebookCellHasOutputs && !isCompositeNotebook && activeEditor == 'workbench.editor.repl'	
+ctrl+cmd+down	notebook.cell.focusInOutput	activeEditor == 'workbench.editor.interactive' || activeEditor == 'workbench.editor.notebook' || activeEditor == 'workbench.editor.repl'	
+ctrl+cmd+up	notebook.cell.focusOutOutput	notebookEditorFocused && notebookOutputFocused	
+shift+cmd+enter	notebook.cell.insertCodeCellAbove	notebookCellListFocused && !inputFocus	
+cmd+enter	notebook.cell.insertCodeCellBelow	notebookCellListFocused && !inputFocus	
+ctrl+shift+alt+j	notebook.cell.joinAbove	notebookEditorFocused	
+ctrl+alt+j	notebook.cell.joinBelow	notebookEditorFocused	
+alt+down	notebook.cell.moveDown	notebookEditorFocused && !inputFocus	
+alt+up	notebook.cell.moveUp	notebookEditorFocused && !inputFocus	
+cmd+.	notebook.cell.openFailureActions	notebookCellFocused && notebookCellHasErrorDiagnostics && !notebookCellEditorFocused	
+cmd+k shift+cmd+\	notebook.cell.split	editorTextFocus && notebookCellEditable && notebookEditable && notebookEditorFocused	
+cmd+k y	notebook.cell.toggleOutputScrolling	notebookCellHasOutputs && notebookCellListFocused && !inputFocus	
+ctrl+l	notebook.centerActiveCell	notebookEditorFocused	
+cmd+/	notebook.commentSelectedCells	notebookEditable && notebookEditorFocused && !inputFocus	
+alt+f3	notebook.diff.action.next	activeEditor == 'workbench.editor.notebookTextDiffEditor'	
+shift+alt+f3	notebook.diff.action.previous	activeEditor == 'workbench.editor.notebookTextDiffEditor'	
+cmd+f	notebook.find	notebookEditorFocused && !editorFocus && activeEditor == 'workbench.editor.interactive' || notebookEditorFocused && !editorFocus && activeEditor == 'workbench.editor.notebook'	
+cmd+end	notebook.focusBottom	notebookEditorFocused && !inputFocus	
+cmd+down	notebook.focusBottom	notebookEditorFocused && !inputFocus	
+down	notebook.focusNextEditor	config.notebook.navigation.allowNavigateToSurroundingCells && notebookCursorNavigationMode && notebookEditorFocused && !accessibilityModeEnabled && !isEmbeddedDiffEditor && !notebookCellMarkdownEditMode && notebookCellType == 'markup'	
+ctrl+cmd+down	notebook.focusNextEditor	notebookEditorFocused && notebookOutputFocused	
+up	notebook.focusPreviousEditor	config.notebook.navigation.allowNavigateToSurroundingCells && notebookCursorNavigationMode && notebookEditorFocused && !accessibilityModeEnabled && !isEmbeddedDiffEditor && !notebookCellMarkdownEditMode && notebookCellType == 'markup'	
+cmd+home	notebook.focusTop	notebookEditorFocused && !inputFocus	
+cmd+up	notebook.focusTop	notebookEditorFocused && !inputFocus	
+left	notebook.fold	notebookEditorFocused && !inputFocus && activeEditor == 'workbench.editor.notebook'	
+alt+cmd+[	notebook.fold	notebookEditorFocused && !inputFocus && activeEditor == 'workbench.editor.notebook'	
+shift+alt+f	notebook.format	notebookEditable && !editorTextFocus && activeEditor == 'workbench.editor.notebook'	
+shift+cmd+l	notebook.selectAllFindMatches	config.notebook.multiCursor.enabled && notebookFindWidgetFocused || config.notebook.multiCursor.enabled && notebookCellEditorFocused && activeEditor == 'workbench.editor.notebook'	
+right	notebook.unfold	notebookEditorFocused && !inputFocus && activeEditor == 'workbench.editor.notebook'	
+alt+cmd+]	notebook.unfold	notebookEditorFocused && !inputFocus && activeEditor == 'workbench.editor.notebook'	
+cmd+backspace	notification.clear	notificationFocus	
+left	notification.collapse	notificationFocus	
+right	notification.expand	notificationFocus	
+enter	notification.toggle	notificationFocus	
+space	notification.toggle	notificationFocus	
+home	notifications.focusFirstToast	notificationFocus && notificationToastsVisible	
+pageup	notifications.focusFirstToast	notificationFocus && notificationToastsVisible	
+end	notifications.focusLastToast	notificationFocus && notificationToastsVisible	
+pagedown	notifications.focusLastToast	notificationFocus && notificationToastsVisible	
+down	notifications.focusNextToast	notificationFocus && notificationToastsVisible	
+up	notifications.focusPreviousToast	notificationFocus && notificationToastsVisible	
+cmd+k shift+cmd+n	notifications.showList		
+escape	problems.action.clearFilterText	problemsFilterFocus	
+cmd+c	problems.action.copy	problemsVisibility && !relatedInformationFocus && focusedView == 'workbench.panel.markers.view'	
+cmd+f	problems.action.focusFilter	focusedView == 'workbench.panel.markers.view'	
+cmd+down	problems.action.focusProblemsFromFilter	problemsFilterFocus	
+cmd+down	problems.action.open	problemFocus	
+enter	problems.action.open	problemFocus	
+ctrl+enter	problems.action.openToSide	problemFocus	
+cmd+.	problems.action.showQuickFixes	problemFocus	
+ctrl+alt+cmd+enter	quickInput.accept	inQuickInput && quickInputType != 'quickWidget'	
+alt+cmd+enter	quickInput.accept	inQuickInput && quickInputType != 'quickWidget'	
+ctrl+cmd+enter	quickInput.accept	inQuickInput && quickInputType != 'quickWidget'	
+cmd+enter	quickInput.accept	inQuickInput && quickInputType != 'quickWidget'	
+ctrl+shift+alt+enter	quickInput.accept	inQuickInput && quickInputType != 'quickWidget'	
+ctrl+shift+enter	quickInput.accept	inQuickInput && quickInputType != 'quickWidget'	
+shift+alt+enter	quickInput.accept	inQuickInput && quickInputType != 'quickWidget'	
+shift+enter	quickInput.accept	inQuickInput && quickInputType != 'quickWidget'	
+ctrl+alt+enter	quickInput.accept	inQuickInput && quickInputType != 'quickWidget'	
+ctrl+enter	quickInput.accept	inQuickInput && quickInputType != 'quickWidget'	
+alt+enter	quickInput.accept	inQuickInput && quickInputType != 'quickWidget'	
+enter	quickInput.accept	inQuickInput && quickInputType != 'quickWidget'	
+ctrl+alt+cmd+home	quickInput.first	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+cmd+home	quickInput.first	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+alt+home	quickInput.first	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+home	quickInput.first	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+alt+cmd+escape	quickInput.hide	inQuickInput	
+alt+cmd+escape	quickInput.hide	inQuickInput	
+ctrl+cmd+escape	quickInput.hide	inQuickInput	
+cmd+escape	quickInput.hide	inQuickInput	
+ctrl+alt+escape	quickInput.hide	inQuickInput	
+ctrl+escape	quickInput.hide	inQuickInput	
+alt+escape	quickInput.hide	inQuickInput	
+escape	quickInput.hide	inQuickInput	
+ctrl+alt+cmd+end	quickInput.last	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+cmd+end	quickInput.last	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+alt+end	quickInput.last	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+end	quickInput.last	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+down	quickInput.next	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+down	quickInput.next	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+alt+cmd+down	quickInput.nextSeparator	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+cmd+down	quickInput.nextSeparator	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+alt+cmd+down	quickInput.nextSeparator	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+cmd+down	quickInput.nextSeparatorWithQuickAccessFallback	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+alt+cmd+pagedown	quickInput.pageNext	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+alt+cmd+pagedown	quickInput.pageNext	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+cmd+pagedown	quickInput.pageNext	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+cmd+pagedown	quickInput.pageNext	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+alt+pagedown	quickInput.pageNext	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+pagedown	quickInput.pageNext	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+alt+pagedown	quickInput.pageNext	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+pagedown	quickInput.pageNext	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+alt+cmd+pageup	quickInput.pagePrevious	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+alt+cmd+pageup	quickInput.pagePrevious	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+cmd+pageup	quickInput.pagePrevious	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+cmd+pageup	quickInput.pagePrevious	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+alt+pageup	quickInput.pagePrevious	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+pageup	quickInput.pagePrevious	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+alt+pageup	quickInput.pagePrevious	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+pageup	quickInput.pagePrevious	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+up	quickInput.previous	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+up	quickInput.previous	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+alt+cmd+up	quickInput.previousSeparator	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+ctrl+cmd+up	quickInput.previousSeparator	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+alt+cmd+up	quickInput.previousSeparator	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+cmd+up	quickInput.previousSeparatorWithQuickAccessFallback	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+space	quickInput.toggleCheckbox	inQuickInput && !inputFocus && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickTree'	
+ctrl+space	quickInput.toggleHover	inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'	
+space	refactorPreview.toggleCheckedState	listFocus && refactorPreview.enabled && !inputFocus && !treestickyScrollFocused	
+cmd+down	revealReference	listFocus && referenceSearchVisible && !inputFocus && !treeElementCanCollapse && !treeElementCanExpand && !treestickyScrollFocused	
+enter	revealReference	listFocus && referenceSearchVisible && !inputFocus && !treeElementCanCollapse && !treeElementCanExpand && !treestickyScrollFocused	
+alt+cmd+s	saveAll		
+cmd+enter	scm.acceptInput	scmRepository	
+escape	scm.clearInput	scmRepository && !editorHasSelection && !inlineSuggestionVisible && !scmInputHasValidationMessage && !suggestWidgetVisible	
+escape	scm.clearValidation	scmInputHasValidationMessage && scmRepository	
+alt+down	scm.forceViewNextCommit	scmRepository	
+alt+up	scm.forceViewPreviousCommit	scmRepository	
+down	scm.viewNextCommit	scmInputIsInLastPosition && scmRepository && !suggestWidgetVisible	
+up	scm.viewPreviousCommit	scmInputIsInFirstPosition && scmRepository && !suggestWidgetVisible	
+escape	search.action.cancel	listFocus && searchViewletVisible && !inputFocus && !treestickyScrollFocused && searchState != '0'	
+cmd+c	search.action.copyMatch	fileMatchOrMatchFocus	
+alt+cmd+c	search.action.copyPath	fileMatchOrFolderMatchWithResourceFocus	
+f4	search.action.focusNextSearchResult	hasSearchResult || inSearchEditor	
+shift+f4	search.action.focusPreviousSearchResult	hasSearchResult || inSearchEditor	
+cmd+up	search.action.focusSearchFromResults	accessibilityModeEnabled && searchViewletVisible || firstMatchFocus && searchViewletVisible	
+cmd+enter	search.action.openInEditor	hasSearchResult && searchViewletFocus	
+cmd+down	search.action.openResult	fileMatchOrMatchFocus && searchViewletVisible	
+enter	search.action.openResult	fileMatchOrMatchFocus && searchViewletVisible	
+ctrl+enter	search.action.openResultToSide	fileMatchOrMatchFocus && searchViewletVisible	
+cmd+backspace	search.action.remove	fileMatchOrMatchFocus && searchViewletVisible	
+shift+cmd+1	search.action.replace	isEditableItem && matchFocus && replaceActive && searchViewletVisible	
+alt+cmd+enter	search.action.replaceAll	replaceActive && searchViewletVisible && !findWidgetVisible	
+shift+cmd+enter	search.action.replaceAllInFile	fileMatchFocus && isEditableItem && replaceActive && searchViewletVisible	
+shift+cmd+1	search.action.replaceAllInFile	fileMatchFocus && isEditableItem && replaceActive && searchViewletVisible	
+shift+cmd+enter	search.action.replaceAllInFolder	folderMatchFocus && isEditableItem && replaceActive && searchViewletVisible	
+shift+cmd+1	search.action.replaceAllInFolder	folderMatchFocus && isEditableItem && replaceActive && searchViewletVisible	
+shift+alt+f	search.action.restrictSearchToFolder	folderMatchWithResourceFocus && searchViewletVisible	
+cmd+i	search.action.searchWithAI	hasAIResultProviderKey && searchViewletFocus	
+cmd+down	search.focus.nextInputBox	inSearchEditor && inputBoxFocus || inputBoxFocus && searchViewletVisible	
+cmd+up	search.focus.previousInputBox	inSearchEditor && inputBoxFocus || inputBoxFocus && searchViewletVisible && !searchInputBoxFocus	
+shift+cmd+l	selectAllSearchEditorMatches	inSearchEditor	
+escape	settings.action.focusLevelUp	inSettingsEditor && !inSettingsJSONEditor && !inSettingsSearch	
+enter	settings.action.focusSettingControl	inSettingsEditor && settingRowFocus	
+enter	settings.action.focusSettingsFromSearchOnEnter	inSettingsSearch && !suggestWidgetVisible	
+enter	settings.action.focusSettingsList	inSettingsEditor && settingsTocRowFocus	
+left	settings.action.focusTOC	inSettingsEditor && settingRowFocus	
+shift+f9	settings.action.showContextMenu	inSettingsEditor	
+cmd+c	suggestWidgetCopy	suggestWidgetDetailsFocused	
+cmd+; cmd+x	testing.cancelRun		
+cmd+; shift+cmd+a	testing.coverageAll		
+cmd+; shift+cmd+c	testing.coverageAtCursor	editorTextFocus	
+cmd+; shift+cmd+f	testing.coverageCurrentFile	editorTextFocus	
+cmd+; shift+cmd+l	testing.coverageLastRun		
+cmd+; cmd+a	testing.debugAll		
+cmd+; cmd+c	testing.debugAtCursor	editorTextFocus	
+cmd+; cmd+f	testing.debugCurrentFile	editorTextFocus	
+cmd+; cmd+e	testing.debugFailTests		
+cmd+; cmd+l	testing.debugLastRun		
+cmd+; cmd+m	testing.openOutputPeek		
+cmd+; e	testing.reRunFailTests		
+cmd+; l	testing.reRunLastRun		
+cmd+; cmd+r	testing.refreshTests	testing.canRefresh	
+cmd+; a	testing.runAll		
+cmd+; c	testing.runAtCursor	editorTextFocus	
+cmd+; f	testing.runCurrentFile	editorTextFocus	
+cmd+; cmd+o	testing.showMostRecentOutput	testing.hasAnyResults	
+cmd+; shift+cmd+i	testing.toggleInlineCoverage		
+cmd+; cmd+i	testing.toggleInlineTestOutput		
+alt+h	testing.toggleTestingPeekHistory	testing.isPeekVisible	
+alt+cmd+c	toggleSearchCaseSensitive	searchViewletFocus && !fileMatchOrFolderMatchFocus	
+alt+cmd+c	toggleSearchEditorCaseSensitive	inSearchEditor && searchInputBoxFocus	
+alt+cmd+l	toggleSearchEditorContextLines	inSearchEditor	
+alt+cmd+r	toggleSearchEditorRegex	inSearchEditor && searchInputBoxFocus	
+alt+cmd+w	toggleSearchEditorWholeWord	inSearchEditor && searchInputBoxFocus	
+alt+cmd+p	toggleSearchPreserveCase	searchViewletFocus	
+alt+cmd+r	toggleSearchRegex	searchViewletFocus	
+alt+cmd+w	toggleSearchWholeWord	searchViewletFocus	
+ctrl+alt+cmd+n	welcome.showNewFileEntries	!isSessionsWindow	
+cmd+down	widgetNavigation.focusNext	inputFocus && navigableContainerFocused || navigableContainerFocused && treestickyScrollFocused || navigableContainerFocused && !listFocus || navigableContainerFocused && listScrollAtBoundary == 'both' || navigableContainerFocused && listScrollAtBoundary == 'bottom'	
+cmd+up	widgetNavigation.focusPrevious	inputFocus && navigableContainerFocused || navigableContainerFocused && treestickyScrollFocused || navigableContainerFocused && !listFocus || navigableContainerFocused && listScrollAtBoundary == 'both' || navigableContainerFocused && listScrollAtBoundary == 'top'	
+cmd+escape	workbench.action.chat.cancel	chatSessionHasActiveRequest && !chatRemoteJobCreating	
+enter	workbench.action.chat.editRequests	inChat && !chatIsReadonly && !textInputFocus	
+shift+cmd+a	workbench.action.chat.focusConfirmation	accessibilityModeEnabled && chatIsEnabled && !chatHasQuestionCarousel	
+cmd+down	workbench.action.chat.focusInput	inChat && !inChatInput && !quickChatHasFocus	
+cmd+up	workbench.action.chat.focusInput	inChat && quickChatHasFocus && !inChatInput	
+shift+cmd+a	workbench.action.chat.focusQuestionCarousel	chatHasQuestionCarousel && inChat	
+alt+t	workbench.action.chat.focusQuestionCarouselTerminal	chatHasQuestionCarousel && chatQuestionCarouselHasTerminal && inChat && inChatQuestionCarousel	
+shift+cmd+/	workbench.action.chat.focusTip	inChat || inChat && inChatTip	
+alt+cmd+pagedown	workbench.action.chat.nextCodeBlock	chatIsEnabled && inChat	
+cmd+f9	workbench.action.chat.nextFileTree	chatIsEnabled && inChat	
+alt+n	workbench.action.chat.nextQuestion	chatHasQuestionCarousel && inChat && inChatQuestionCarousel	
+alt+cmd+down	workbench.action.chat.nextUserPrompt	chatIsEnabled && inChat	
+ctrl+cmd+i	workbench.action.chat.open	!chatSetupDisabledInWorkspace && !chatSetupHidden	
+alt+cmd+.	workbench.action.chat.openModelPicker	chatIsEnabled && inChatInput	
+shift+cmd+i	workbench.action.chat.openagent	config.chat.agent.enabled && !chatSetupDisabledInWorkspace && !chatSetupHidden	
+alt+cmd+pageup	workbench.action.chat.previousCodeBlock	chatIsEnabled && inChat	
+shift+cmd+f9	workbench.action.chat.previousFileTree	chatIsEnabled && inChat	
+alt+p	workbench.action.chat.previousQuestion	chatHasQuestionCarousel && inChat && inChatQuestionCarousel	
+alt+cmd+up	workbench.action.chat.previousUserPrompt	chatIsEnabled && inChat	
+cmd+backspace	workbench.action.chat.restoreCheckpoint	inChat && !chatIsReadonly && !inChatQuestionCarousel && !textInputFocus	
+ctrl+alt+cmd+/	workbench.action.chat.run-in-new-chat.prompt.current	chatIsEnabled && editorTextFocus && resourceSet && resourceLangId == 'prompt'	
+ctrl+alt+/	workbench.action.chat.run.prompt	chatIsEnabled	
+ctrl+alt+/	workbench.action.chat.run.prompt.current	chatIsEnabled && editorTextFocus && resourceSet && resourceLangId == 'prompt'	
+shift+cmd+enter	workbench.action.chat.sendToNewChat	chatInputHasText && inChatInput	
+alt+t	workbench.action.chat.toggleThinkingContentAccessibleView	accessibleViewIsShown && chatIsEnabled && accessibleViewCurrentProviderId == 'panelChat'	
+cmd+backspace	workbench.action.chat.undoEdits	inChat && !chatIsReadonly && !inChatQuestionCarousel && !textInputFocus	
+shift+cmd+space	workbench.action.chat.voiceInputMode.holdToTalk	config.agents.voice.enabled && inChatInput	
+cmd+w	workbench.action.closeActiveEditor		
+cmd+k cmd+w	workbench.action.closeAllEditors		
+cmd+k shift+cmd+w	workbench.action.closeAllGroups		
+cmd+k w	workbench.action.closeEditorsInGroup		
+cmd+k f	workbench.action.closeFolder	emptyWorkspaceSupport && !isSessionsWindow && workbenchState != 'empty'	
+cmd+w	workbench.action.closeGroup	activeEditorGroupEmpty && multipleEditorGroups	
+alt+cmd+t	workbench.action.closeOtherEditors		
+shift+escape	workbench.action.closeQuickOpen	inQuickOpen	
+escape	workbench.action.closeQuickOpen	inQuickOpen	
+cmd+k u	workbench.action.closeUnmodifiedEditors		
+alt+f5	workbench.action.compareEditor.nextChange	textCompareEditorVisible	
+cmd+k shift+o	workbench.action.compareEditor.openSide	inDiffEditor	
+shift+alt+f5	workbench.action.compareEditor.previousChange	textCompareEditorVisible	
+cmd+k o	workbench.action.copyEditorToNewWindow	activeEditor	
+shift+f5	workbench.action.debug.disconnect	focusedSessionIsAttach && inDebugMode	
+shift+cmd+f5	workbench.action.debug.restart	inDebugMode	
+ctrl+f5	workbench.action.debug.run	debuggersAvailable && debugState != 'initializing'	
+f5	workbench.action.debug.start	debuggersAvailable && debugState == 'inactive'	
+cmd+f11	workbench.action.debug.stepIntoTarget	inDebugMode && stepIntoTargetsSupported && debugState == 'stopped'	
+shift+f11	workbench.action.debug.stepOut	debugState == 'stopped'	
+f10	workbench.action.debug.stepOver	debugState == 'stopped'	
+shift+f5	workbench.action.debug.stop	inDebugMode && !focusedSessionIsAttach	
+cmd+k m	workbench.action.editor.changeLanguageMode	!notebookEditorFocused	
+alt+cmd+v	workbench.action.editorDictation.start	editorDictation.inProgress && hasSpeechProvider && !editorReadonly || hasSpeechProvider && !editorReadonly && !speechToTextInProgress || chatIsEnabled && chatSpeechToTextConfigured && editorDictation.inProgress && !editorReadonly || chatIsEnabled && chatSpeechToTextConfigured && !editorReadonly && !speechToTextInProgress	
+cmd+k p	workbench.action.files.copyPathOfActiveFile		
+cmd+n	workbench.action.files.newUntitledFile		
+alt+cmd+n	workbench.action.files.newUntitledFile		
+cmd+o	workbench.action.files.openFile	true	
+cmd+o	workbench.action.files.openFileFolder	isMacNative && openFolderWorkspaceSupport	
+cmd+o	workbench.action.files.openFolderViaWorkspace	!openFolderWorkspaceSupport && workbenchState == 'workspace'	
+cmd+s	workbench.action.files.save		
+shift+cmd+s	workbench.action.files.saveAs		
+cmd+k s	workbench.action.files.saveWithoutFormatting		
+shift+cmd+f	workbench.action.findInFiles	!isSessionsWindow	
+cmd+k cmd+up	workbench.action.focusAboveGroup		
+cmd+k cmd+down	workbench.action.focusBelowGroup		
+cmd+k cmd+left	workbench.action.focusLeftGroup		
+f6	workbench.action.focusNextPart		
+shift+f6	workbench.action.focusPreviousPart		
+cmd+k cmd+right	workbench.action.focusRightGroup		
+ctrl+g	workbench.action.gotoLine		
+shift+cmd+o	workbench.action.gotoSymbol	!accessibilityHelpIsShown && !accessibleViewIsShown	
+down	workbench.action.interactivePlayground.arrowDown	interactivePlaygroundFocus && !editorTextFocus	
+up	workbench.action.interactivePlayground.arrowUp	interactivePlaygroundFocus && !editorTextFocus	
+pagedown	workbench.action.interactivePlayground.pageDown	interactivePlaygroundFocus && !editorTextFocus	
+pageup	workbench.action.interactivePlayground.pageUp	interactivePlaygroundFocus && !editorTextFocus	
+cmd+k shift+cmd+\	workbench.action.joinEditorInGroup	sideBySideEditorActive	
+cmd+k enter	workbench.action.keepEditor		
+cmd+k cmd+r	workbench.action.keybindingsReference		
+ctrl+0	workbench.action.lastEditorInGroup		
+cmd+k down	workbench.action.moveActiveEditorGroupDown		
+cmd+k left	workbench.action.moveActiveEditorGroupLeft		
+cmd+k right	workbench.action.moveActiveEditorGroupRight		
+cmd+k up	workbench.action.moveActiveEditorGroupUp		
+cmd+k shift+cmd+left	workbench.action.moveEditorLeftInGroup		
+cmd+k shift+cmd+right	workbench.action.moveEditorRightInGroup		
+ctrl+cmd+right	workbench.action.moveEditorToNextGroup		
+ctrl+cmd+left	workbench.action.moveEditorToPreviousGroup		
+browserback	workbench.action.navigateBack	canNavigateBack	
+ctrl+-	workbench.action.navigateBack	canNavigateBack	
+browserforward	workbench.action.navigateForward	canNavigateForward	
+ctrl+shift+-	workbench.action.navigateForward	canNavigateForward	
+cmd+k cmd+q	workbench.action.navigateToLastEditLocation		
+shift+cmd+n	workbench.action.newWindow		
+shift+alt+cmd+n	workbench.action.newWindow		
+shift+cmd+]	workbench.action.nextEditor		
+cmd+n	workbench.action.openChat	chatIsEnabled && inChat && inChatEditor	
+ctrl+1	workbench.action.openEditorAtIndex1		
+ctrl+2	workbench.action.openEditorAtIndex2		
+ctrl+3	workbench.action.openEditorAtIndex3		
+ctrl+4	workbench.action.openEditorAtIndex4		
+ctrl+5	workbench.action.openEditorAtIndex5		
+ctrl+6	workbench.action.openEditorAtIndex6		
+ctrl+7	workbench.action.openEditorAtIndex7		
+ctrl+8	workbench.action.openEditorAtIndex8		
+ctrl+9	workbench.action.openEditorAtIndex9		
+cmd+k cmd+s	workbench.action.openGlobalKeybindings		
+ctrl+r	workbench.action.openRecent		
+cmd+,	workbench.action.openSettings		
+shift+cmd+u	workbench.action.output.toggleOutput	workbench.panel.output.active	
+cmd+k shift+enter	workbench.action.pinEditor	!activeEditorIsPinned	
+shift+cmd+[	workbench.action.previousEditor		
+cmd+p	workbench.action.quickOpen		
+ctrl+shift+tab	workbench.action.quickOpenLeastRecentlyUsedEditorInGroup	!activeEditorGroupEmpty	
+ctrl+tab	workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup	!activeEditorGroupEmpty	
+ctrl+q	workbench.action.quickOpenView		
+shift+alt+cmd+l	workbench.action.quickchat.toggle	chatIsEnabled	
+alt+cmd+o	workbench.action.remote.showMenu		
+shift+cmd+t	workbench.action.reopenClosedEditor		
+shift+cmd+h	workbench.action.replaceInFiles	!isSessionsWindow	
+cmd+w	workbench.action.restoreAuxiliaryBar	auxiliaryBarMaximized	
+shift+cmd+j	workbench.action.search.toggleQueryDetails	inSearchEditor || searchViewletFocus	
+cmd+k cmd+t	workbench.action.selectTheme		
+alt+cmd+tab	workbench.action.showAllEditors		
+cmd+t	workbench.action.showAllSymbols		
+f1	workbench.action.showCommands		
+shift+cmd+p	workbench.action.showCommands		
+cmd+\	workbench.action.splitEditor		
+cmd+k cmd+\	workbench.action.splitEditorDown		
+cmd+k shift+cmd+\	workbench.action.splitEditorInGroup	activeEditorCanSplitInGroup	
+cmd+k cmd+\	workbench.action.splitEditorLeft		
+cmd+k cmd+\	workbench.action.splitEditorOrthogonal		
+cmd+k cmd+\	workbench.action.splitEditorRight		
+cmd+k cmd+\	workbench.action.splitEditorUp		
+shift+cmd+b	workbench.action.tasks.build	taskCommandsRegistered	
+ctrl+shift+r	workbench.action.tasks.rerunForActiveTerminal	taskTerminalActive && terminalFocus	
+escape	workbench.action.terminal.chat.close	chatIsEnabled && terminalChatFocus && terminalChatVisible || chatIsEnabled && terminalChatVisible && terminalFocus	
+shift+alt+cmd+o	workbench.action.terminal.chat.focusMostRecentChatTerminalOutput	inChat	
+alt+cmd+enter	workbench.action.terminal.chat.insertCommand	chatIsEnabled && terminalChatResponseContainsCodeBlock && terminalHasBeenCreated && !terminalChatActiveRequest && !terminalChatResponseContainsMultipleCodeBlocks || chatIsEnabled && terminalChatResponseContainsCodeBlock && terminalProcessSupported && !terminalChatActiveRequest && !terminalChatResponseContainsMultipleCodeBlocks	
+alt+enter	workbench.action.terminal.chat.insertCommand	chatIsEnabled && terminalChatResponseContainsCodeBlock && terminalHasBeenCreated && !terminalChatActiveRequest && !terminalChatResponseContainsMultipleCodeBlocks || chatIsEnabled && terminalChatResponseContainsCodeBlock && terminalProcessSupported && !terminalChatActiveRequest && !terminalChatResponseContainsMultipleCodeBlocks	
+alt+cmd+enter	workbench.action.terminal.chat.insertFirstCommand	chatIsEnabled && terminalChatResponseContainsMultipleCodeBlocks && terminalHasBeenCreated && !terminalChatActiveRequest || chatIsEnabled && terminalChatResponseContainsMultipleCodeBlocks && terminalProcessSupported && !terminalChatActiveRequest	
+alt+enter	workbench.action.terminal.chat.insertFirstCommand	chatIsEnabled && terminalChatResponseContainsMultipleCodeBlocks && terminalHasBeenCreated && !terminalChatActiveRequest || chatIsEnabled && terminalChatResponseContainsMultipleCodeBlocks && terminalProcessSupported && !terminalChatActiveRequest	
+cmd+r	workbench.action.terminal.chat.rerunRequest	chatIsEnabled && terminalChatFocus && terminalHasBeenCreated && !terminalChatActiveRequest || chatIsEnabled && terminalChatFocus && terminalProcessSupported && !terminalChatActiveRequest	
+cmd+enter	workbench.action.terminal.chat.runCommand	chatIsEnabled && terminalChatResponseContainsCodeBlock && terminalHasBeenCreated && !terminalChatActiveRequest && !terminalChatResponseContainsMultipleCodeBlocks || chatIsEnabled && terminalChatResponseContainsCodeBlock && terminalProcessSupported && !terminalChatActiveRequest && !terminalChatResponseContainsMultipleCodeBlocks	
+cmd+enter	workbench.action.terminal.chat.runFirstCommand	chatIsEnabled && terminalChatResponseContainsMultipleCodeBlocks && terminalHasBeenCreated && !terminalChatActiveRequest || chatIsEnabled && terminalChatResponseContainsMultipleCodeBlocks && terminalProcessSupported && !terminalChatActiveRequest	
+escape	workbench.action.terminal.clearSelection	terminalFocusInAny && terminalHasBeenCreated && terminalTextSelected && !terminalFindVisible || terminalFocusInAny && terminalProcessSupported && terminalTextSelected && !terminalFindVisible	
+cmd+c	workbench.action.terminal.copySelection	terminalTextSelectedInFocused || terminalFocus && terminalHasBeenCreated && terminalTextSelected || terminalFocus && terminalProcessSupported && terminalTextSelected || terminalFocus && terminalTextSelected && terminalTextSelectedInFocused || terminalHasBeenCreated && terminalTextSelected && terminalTextSelectedInFocused || terminalProcessSupported && terminalTextSelected && terminalTextSelectedInFocused	
+f3	workbench.action.terminal.findNext	terminalFindFocused && terminalHasBeenCreated || terminalFindFocused && terminalProcessSupported || terminalFocusInAny && terminalHasBeenCreated || terminalFocusInAny && terminalProcessSupported	
+cmd+g	workbench.action.terminal.findNext	terminalFindFocused && terminalHasBeenCreated || terminalFindFocused && terminalProcessSupported || terminalFocusInAny && terminalHasBeenCreated || terminalFocusInAny && terminalProcessSupported	
+shift+enter	workbench.action.terminal.findNext	terminalFindInputFocused && terminalHasBeenCreated || terminalFindInputFocused && terminalProcessSupported	
+shift+f3	workbench.action.terminal.findPrevious	terminalFindFocused && terminalHasBeenCreated || terminalFindFocused && terminalProcessSupported || terminalFocusInAny && terminalHasBeenCreated || terminalFocusInAny && terminalProcessSupported	
+shift+cmd+g	workbench.action.terminal.findPrevious	terminalFindFocused && terminalHasBeenCreated || terminalFindFocused && terminalProcessSupported || terminalFocusInAny && terminalHasBeenCreated || terminalFocusInAny && terminalProcessSupported	
+enter	workbench.action.terminal.findPrevious	terminalFindInputFocused && terminalHasBeenCreated || terminalFindInputFocused && terminalProcessSupported	
+cmd+down	workbench.action.terminal.focus	accessibilityModeEnabled && accessibleViewOnLastLine && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibilityModeEnabled && accessibleViewOnLastLine && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'	
+cmd+up	workbench.action.terminal.focusAccessibleBuffer	accessibilityModeEnabled && terminalFocus && terminalHasBeenCreated || accessibilityModeEnabled && terminalFocus && terminalProcessSupported	
+alt+f2	workbench.action.terminal.focusAccessibleBuffer	accessibilityModeEnabled && terminalFocus && terminalHasBeenCreated || accessibilityModeEnabled && terminalFocus && terminalProcessSupported	
+cmd+f	workbench.action.terminal.focusFind	terminalFindFocused && terminalHasBeenCreated || terminalFindFocused && terminalProcessSupported || terminalFocusInAny && terminalHasBeenCreated || terminalFocusInAny && terminalProcessSupported	
+cmd+k cmd+i	workbench.action.terminal.focusHover	terminalFocus && terminalHasBeenCreated || terminalFocus && terminalIsOpen || terminalFocus && terminalProcessSupported || terminalHasBeenCreated && terminalTabsFocus || terminalIsOpen && terminalTabsFocus || terminalProcessSupported && terminalTabsFocus	
+shift+cmd+]	workbench.action.terminal.focusNext	terminalFocus && terminalHasBeenCreated && !terminalEditorFocus || terminalFocus && terminalProcessSupported && !terminalEditorFocus	
+shift+cmd+[	workbench.action.terminal.focusPrevious	terminalFocus && terminalHasBeenCreated && !terminalEditorFocus || terminalFocus && terminalProcessSupported && !terminalEditorFocus	
+shift+cmd+\	workbench.action.terminal.focusTabs	terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported || terminalHasBeenCreated && terminalTabsFocus || terminalProcessSupported && terminalTabsFocus	
+cmd+g	workbench.action.terminal.goToRecentDirectory	terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported	
+shift+escape	workbench.action.terminal.hideFind	terminalFindVisible && terminalFocusInAny && terminalHasBeenCreated || terminalFindVisible && terminalFocusInAny && terminalProcessSupported	
+escape	workbench.action.terminal.hideFind	terminalFindVisible && terminalFocusInAny && terminalHasBeenCreated || terminalFindVisible && terminalFocusInAny && terminalProcessSupported	
+delete	workbench.action.terminal.killActiveTab	terminalHasBeenCreated && terminalTabsFocus || terminalIsOpen && terminalTabsFocus || terminalProcessSupported && terminalTabsFocus	
+cmd+backspace	workbench.action.terminal.killActiveTab	terminalHasBeenCreated && terminalTabsFocus || terminalIsOpen && terminalTabsFocus || terminalProcessSupported && terminalTabsFocus	
+cmd+w	workbench.action.terminal.killEditor	terminalEditorFocus && terminalFocus && terminalHasBeenCreated || terminalEditorFocus && terminalFocus && terminalProcessSupported	
+ctrl+shift+`	workbench.action.terminal.new	terminalProcessSupported || terminalWebExtensionContributedProfile	
+shift+cmd+c	workbench.action.terminal.new	!terminalFocus	
+ctrl+shift+alt+`	workbench.action.terminal.newInNewWindow	terminalHasBeenCreated || terminalProcessSupported	
+cmd+v	workbench.action.terminal.paste	terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported	
+enter	workbench.action.terminal.renameActiveTab	terminalHasBeenCreated && terminalTabsFocus && terminalTabsSingularSelection || terminalProcessSupported && terminalTabsFocus && terminalTabsSingularSelection	
+ctrl+cmd+down	workbench.action.terminal.resizePaneDown	terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported	
+ctrl+cmd+left	workbench.action.terminal.resizePaneLeft	terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported	
+ctrl+cmd+right	workbench.action.terminal.resizePaneRight	terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported	
+ctrl+cmd+up	workbench.action.terminal.resizePaneUp	terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported	
+cmd+r	workbench.action.terminal.runRecentCommand	accessibilityModeEnabled && terminalFocus && terminalHasBeenCreated || accessibilityModeEnabled && terminalFocus && terminalProcessSupported || accessibilityModeEnabled && accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibilityModeEnabled && accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'	
+ctrl+alt+r	workbench.action.terminal.runRecentCommand	terminalFocus && terminalHasBeenCreated && !accessibilityModeEnabled || terminalFocus && terminalProcessSupported && !accessibilityModeEnabled	
+alt+cmd+pagedown	workbench.action.terminal.scrollDown	terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive	
+pagedown	workbench.action.terminal.scrollDownPage	terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive	
+cmd+end	workbench.action.terminal.scrollToBottom	terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive	
+cmd+end	workbench.action.terminal.scrollToBottomAccessibleView	accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'	
+cmd+down	workbench.action.terminal.scrollToNextCommand	terminalFocus && terminalHasBeenCreated && !accessibilityModeEnabled || terminalFocus && terminalProcessSupported && !accessibilityModeEnabled	
+cmd+up	workbench.action.terminal.scrollToPreviousCommand	terminalFocus && terminalHasBeenCreated && !accessibilityModeEnabled || terminalFocus && terminalProcessSupported && !accessibilityModeEnabled	
+cmd+home	workbench.action.terminal.scrollToTop	terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive	
+cmd+home	workbench.action.terminal.scrollToTopAccessibleView	accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'	
+alt+cmd+pageup	workbench.action.terminal.scrollUp	terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive	
+pageup	workbench.action.terminal.scrollUpPage	terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive	
+cmd+a	workbench.action.terminal.selectAll	terminalFocusInAny && terminalHasBeenCreated || terminalFocusInAny && terminalProcessSupported	
+shift+cmd+down	workbench.action.terminal.selectToNextCommand	terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported	
+shift+cmd+up	workbench.action.terminal.selectToPreviousCommand	terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported	
+ctrl+space	workbench.action.terminal.sendSequence	config.terminal.integrated.enableWin32InputMode && terminalFocus && terminalShellIntegrationEnabled && !accessibilityModeEnabled && terminalShellType == 'pwsh'	{"text":"\u001b[24~a"}
+alt+space	workbench.action.terminal.sendSequence	config.terminal.integrated.enableWin32InputMode && terminalFocus && terminalShellIntegrationEnabled && !accessibilityModeEnabled && terminalShellType == 'pwsh'	{"text":"\u001b[24~b"}
+shift+enter	workbench.action.terminal.sendSequence	config.terminal.integrated.enableWin32InputMode && terminalFocus && terminalShellIntegrationEnabled && !accessibilityModeEnabled && terminalShellType == 'pwsh'	{"text":"\u001b[24~c"}
+shift+cmd+right	workbench.action.terminal.sendSequence	config.terminal.integrated.enableWin32InputMode && terminalFocus && terminalShellIntegrationEnabled && !accessibilityModeEnabled && terminalShellType == 'pwsh'	{"text":"\u001b[24~d"}
+shift+cmd+left	workbench.action.terminal.sendSequence	config.terminal.integrated.enableWin32InputMode && terminalFocus && terminalShellType == 'pwsh'	{"text":"\u001b[1;2H"}
+alt+up	workbench.action.terminal.sendSequence	terminalFocus	{"text":"\u001b[1;5A"}
+alt+down	workbench.action.terminal.sendSequence	terminalFocus	{"text":"\u001b[1;5B"}
+alt+right	workbench.action.terminal.sendSequence	terminalFocus	{"text":"\u001bf"}
+alt+left	workbench.action.terminal.sendSequence	terminalFocus	{"text":"\u001bb"}
+ctrl+alt+r	workbench.action.terminal.sendSequence	accessibilityModeEnabled && terminalFocus	{"text":"\u0012"}
+ctrl+alt+g	workbench.action.terminal.sendSequence	terminalFocus	{"text":"\u0007"}
+alt+backspace	workbench.action.terminal.sendSequence	terminalFocus	{"text":"\u0017"}
+alt+delete	workbench.action.terminal.sendSequence	terminalFocus	{"text":"\u001bd"}
+cmd+backspace	workbench.action.terminal.sendSequence	terminalFocus	{"text":"\u0015"}
+cmd+left	workbench.action.terminal.sendSequence	terminalFocus	{"text":"\u0001"}
+cmd+right	workbench.action.terminal.sendSequence	terminalFocus	{"text":"\u0005"}
+ctrl+shift+2	workbench.action.terminal.sendSequence	terminalFocus	{"text":"\u0000"}
+ctrl+shift+6	workbench.action.terminal.sendSequence	terminalFocus	{"text":"\u001e"}
+cmd+.	workbench.action.terminal.showQuickFixes	terminalFocus	
+alt+z	workbench.action.terminal.sizeToContentWidth	terminalFocus && terminalHasBeenCreated && terminalIsOpen || terminalFocus && terminalIsOpen && terminalProcessSupported	
+ctrl+shift+5	workbench.action.terminal.split	terminalFocus && terminalProcessSupported || terminalFocus && terminalWebExtensionContributedProfile	
+cmd+\	workbench.action.terminal.split	terminalFocus && terminalProcessSupported || terminalFocus && terminalWebExtensionContributedProfile	
+ctrl+shift+5	workbench.action.terminal.splitActiveTab	terminalProcessSupported && terminalTabsFocus	
+cmd+\	workbench.action.terminal.splitActiveTab	terminalProcessSupported && terminalTabsFocus	
+ctrl+alt+space	workbench.action.terminal.suggestToggleDetailsFocus	!textInputFocus	
+alt+cmd+c	workbench.action.terminal.toggleFindCaseSensitive	terminalFindVisible && terminalHasBeenCreated || terminalFindVisible && terminalProcessSupported	
+alt+cmd+r	workbench.action.terminal.toggleFindRegex	terminalFindVisible && terminalHasBeenCreated || terminalFindVisible && terminalProcessSupported	
+alt+cmd+w	workbench.action.terminal.toggleFindWholeWord	terminalFindVisible && terminalHasBeenCreated || terminalFindVisible && terminalProcessSupported	
+ctrl+`	workbench.action.terminal.toggleTerminal	terminal.active	
+alt+cmd+b	workbench.action.toggleAuxiliaryBar		
+alt+cmd+0	workbench.action.toggleEditorGroupLayout		
+ctrl+cmd+f	workbench.action.toggleFullScreen	!isIOS	
+cmd+k cmd+m	workbench.action.toggleMaximizeEditorGroup	editorPartMaximizedEditorGroup || editorPartMultipleEditorGroups	
+cmd+j	workbench.action.togglePanel		
+cmd+b	workbench.action.toggleSidebarVisibility		
+cmd+k z	workbench.action.toggleZenMode	!isAuxiliaryWindowFocusedContext	
+cmd+k shift+enter	workbench.action.unpinEditor	activeEditorIsPinned	
+alt+f10	workbench.actions.menubar.focus	isWeb	
+shift+cmd+m	workbench.actions.view.problems	workbench.panel.markers.view.active	
+escape	workbench.actions.workbench.panel.output.clearFilterText	outputFilterFocus	
+escape	workbench.banner.focusBanner	bannerFocused	
+down	workbench.banner.focusNextAction	bannerFocused	
+right	workbench.banner.focusNextAction	bannerFocused	
+up	workbench.banner.focusPreviousAction	bannerFocused	
+left	workbench.banner.focusPreviousAction	bannerFocused	
+shift+cmd+y	workbench.debug.action.toggleRepl	workbench.panel.repl.view.active	
+cmd+c	workbench.debug.viewlet.action.copyValue	!expressionSelected && focusedView == 'workbench.debug.variablesView' || !expressionSelected && focusedView == 'workbench.debug.watchExpressionsView'	
+cmd+k c	workbench.files.action.compareWithClipboard	!isSessionsWindow	
+cmd+k d	workbench.files.action.compareWithSaved		
+cmd+k e	workbench.files.action.focusOpenEditorsView	workbench.explorer.openEditorsView.active	
+ctrl+cmd+i	workbench.panel.chat	workbench.panel.chat.view.copilot.active	
+escape	workbench.statusBar.clearFocus	statusBarFocused	
+home	workbench.statusBar.focusFirst	statusBarFocused	
+end	workbench.statusBar.focusLast	statusBarFocused	
+down	workbench.statusBar.focusNext	statusBarFocused	
+right	workbench.statusBar.focusNext	statusBarFocused	
+up	workbench.statusBar.focusPrevious	statusBarFocused	
+left	workbench.statusBar.focusPrevious	statusBarFocused	
+shift+cmd+d	workbench.view.debug	viewContainer.workbench.view.debug.enabled	
+shift+cmd+e	workbench.view.explorer	viewContainer.workbench.view.explorer.enabled	
+shift+cmd+x	workbench.view.extensions	viewContainer.workbench.view.extensions.enabled	
+ctrl+shift+g	workbench.view.scm	workbench.scm.active	
+shift+cmd+f	workbench.view.search	workbench.view.search.active && neverMatch =~ /doesNotMatch/	
+cmd+backspace	agentSession.archive	agentSessionsViewerFocused && !agentSessionIsArchived	
+enter	agentSession.rename	agentSessionsViewerFocused && !agentSessionHasMultipleSelected && chatSessionType == 'local' || agentSessionsViewerFocused && !agentSessionHasMultipleSelected && chatSessionType =~ /^agent-host-/ || agentSessionsViewerFocused && !agentSessionHasMultipleSelected && chatSessionType =~ /^remote-/	
+shift+cmd+backspace	agentSession.unarchive	agentSessionIsArchived && agentSessionsViewerFocused	
+alt+right	breadcrumbs.focusNextWithPicker	breadcrumbsActive && breadcrumbsVisible && listFocus && !inputFocus && !treestickyScrollFocused	
+alt+left	breadcrumbs.focusPreviousWithPicker	breadcrumbsActive && breadcrumbsVisible && listFocus && !inputFocus && !treestickyScrollFocused	
+escape	breadcrumbs.selectEditor	breadcrumbsActive && breadcrumbsVisible	
+cmd+y	chatEditor.action.acceptHunk	chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified	
+cmd+n	chatEditor.action.undoHunk	chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified	
+tab	editor.action.inlineSuggest.jump	inlineEditIsVisible && tabShouldJumpToInlineEdit && !editorHoverFocused && !editorTabMovesFocus && !suggestWidgetVisible	
+escape	inlineChat2.cancel	chatEdits.isRequestInProgress && chatInputHasFocus && inlineChatHasEditsAgent && inlineChatVisible || chatEdits.isRequestInProgress && editorFocus && inlineChatHasEditsAgent && inlineChatVisible || chatEdits.isRequestInProgress && chatInputHasFocus && inlineChatHasNotebookAgent && inlineChatVisible && activeEditor == 'workbench.editor.notebook' || chatEdits.isRequestInProgress && editorFocus && inlineChatHasNotebookAgent && inlineChatVisible && activeEditor == 'workbench.editor.notebook'	
+escape	inlineChat2.close	chatInputHasFocus && inlineChatHasEditsAgent && inlineChatVisible || chatInputHasFocus && inlineChatHasNotebookAgent && inlineChatVisible && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatVisible && !chatEdits.hasEditorModifications || editorFocus && inlineChatHasNotebookAgent && inlineChatVisible && !chatEdits.hasEditorModifications && activeEditor == 'workbench.editor.notebook'	
+f3	list.find.replInputFocus	view == 'workbench.panel.repl.view'	
+alt+cmd+f	list.find.replInputFocus	view == 'workbench.panel.repl.view'	
+down	notebook.cell.nullAction	notebookOutputInputFocused	
+up	notebook.cell.nullAction	notebookOutputInputFocused	
+cmd+a	notebook.cell.output.selectAll	notebookEditorFocused && notebookOutputFocused	
+f3	notebook.findNext.fromWidget	findWidgetVisible && notebookEditorFocused	
+cmd+g	notebook.findNext.fromWidget	findWidgetVisible && notebookEditorFocused	
+shift+f3	notebook.findPrevious.fromWidget	findWidgetVisible && notebookEditorFocused	
+shift+cmd+g	notebook.findPrevious.fromWidget	findWidgetVisible && notebookEditorFocused	
+ctrl+pageup	notebook.focusNextEditor	accessibilityModeEnabled && notebookCellEditorFocused	
+ctrl+pageup	notebook.focusPreviousEditor	accessibilityModeEnabled && notebookCellEditorFocused	
+shift+cmd+a	notification.acceptPrimaryAction	accessibilityModeEnabled && notificationFocus || accessibilityModeEnabled && notificationToastsVisible	
+up	settings.action.focusSearchFromSettings	inSettingsEditor && settingFirstRowFocus && settingRowFocus	
+down	settings.action.focusSettingsFromSearch	inSettingsSearch && !suggestWidgetVisible	
+up	settings.action.showPreviousSearch	inSettingsSearch && !suggestWidgetVisible	
+cmd+/	terminalSuggestToggleExplainMode	terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible	
+cmd+k down	views.moveViewDown	focusedView != ''	
+cmd+k left	views.moveViewLeft	focusedView != ''	
+cmd+k right	views.moveViewRight	focusedView != ''	
+cmd+k up	views.moveViewUp	focusedView != ''	
+cmd+enter	workbench.action.chat.acceptElicitation	chatHasElicitationRequest && inChat	
+cmd+enter	workbench.action.chat.acceptTool	chatHasToolConfirmation && inChat	
+escape	workbench.action.chat.cancelSpeechToText	chatSpeechToTextRecording && inChatInput	
+shift+cmd+t	workbench.action.chat.focusTodosView	inChatInput && chatAgentKind == 'agent' || inChatTodoList && chatAgentKind == 'agent'	
+ctrl+l	workbench.action.chat.newChat	chatIsEnabled && inChat && chatLocation == 'panel'	
+cmd+n	workbench.action.chat.newChat	chatIsEnabled && inChat && chatLocation == 'panel'	
+ctrl+enter	workbench.action.chat.openSessionInEditorGroup	agentSessionsViewerFocused && !isSessionsWindow	
+ctrl+alt+enter	workbench.action.chat.openSessionInNewEditorGroup	agentSessionsViewerFocused && !isSessionsWindow	
+alt+cmd+enter	workbench.action.chat.skipTool	chatHasToolConfirmation && inChat	
+cmd+i	workbench.action.chat.toggleSpeechToText	chatIsEnabled && chatSpeechToTextConfigured && inChatInput && !editorFocus && !notebookEditorFocused	
+escape	workbench.action.closeModalEditor	editorPartModal && listFocus && !treeFindOpen && !treestickyScrollFocused	
+shift+cmd+]	workbench.action.debug.nextConsole	inDebugRepl	
+shift+cmd+[	workbench.action.debug.prevConsole	inDebugRepl	
+enter	workbench.action.terminal.acceptSelectedSuggestion	simpleSuggestWidgetExplicitlyInvoked && simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || simpleSuggestWidgetExplicitlyInvoked && simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible || simpleSuggestWidgetHasFocusedSuggestion && simpleSuggestWidgetHasNavigated && terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || simpleSuggestWidgetHasFocusedSuggestion && simpleSuggestWidgetHasNavigated && terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible || simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible && !simpleSuggestWidgetFirstSuggestionFocused || simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible && config.terminal.integrated.suggest.selectionMode != 'partial' || simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible && !simpleSuggestWidgetFirstSuggestionFocused || simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible && config.terminal.integrated.suggest.selectionMode != 'partial'	
+enter	workbench.action.terminal.acceptSelectedSuggestionEnter	terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible && config.terminal.integrated.suggest.runOnEnter != 'never' || terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible && config.terminal.integrated.suggest.runOnEnter != 'never'	
+cmd+k	workbench.action.terminal.clear	terminalFocus && terminalHasBeenCreated && !accessibilityModeEnabled || terminalFocus && terminalProcessSupported && !accessibilityModeEnabled || accessibilityModeEnabled && accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibilityModeEnabled && accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'	
+alt+cmd+down	workbench.action.terminal.focusNextPane	terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive	
+alt+cmd+up	workbench.action.terminal.focusPreviousPane	terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive	
+escape	workbench.action.terminal.hideSuggestWidget	terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible	
+shift+cmd+o	workbench.action.terminal.openDetectedLink	terminalFocus && terminalHasBeenCreated	
+shift+cmd+g	workbench.action.terminal.openDetectedLink	accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal'	
+pagedown	workbench.action.terminal.selectNextPageSuggestion	terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible	
+down	workbench.action.terminal.selectNextSuggestion	terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible	
+pageup	workbench.action.terminal.selectPrevPageSuggestion	terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible	
+up	workbench.action.terminal.selectPrevSuggestion	simpleSuggestWidgetHasNavigated && terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || simpleSuggestWidgetHasNavigated && terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible || terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible && !config.terminal.integrated.suggest.upArrowNavigatesHistory || terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible && !config.terminal.integrated.suggest.upArrowNavigatesHistory	
+ctrl+space	workbench.action.terminal.triggerSuggest	config.terminal.integrated.suggest.enabled && terminalFocus && terminalProcessSupported && !terminalSuggestWidgetVisible	
+shift+cmd+down	workbench.chat.action.focusLastFocused	inChat && inChatInput && quickChatHasFocus	
+cmd+k	workbench.debug.panel.action.clearReplAction	focusedView == 'workbench.panel.repl.view'	
+tab	editor.action.inlineSuggest.commit	inInlineEditsPreviewEditor	
+f6	workbench.action.debug.pause	debugState == 'running'	
+tab	workbench.action.terminal.acceptSelectedSuggestion	simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible	
+alt+down	workbench.action.terminal.accessibleBufferGoToNextCommand	accessibleViewIsShown && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'	
+alt+up	workbench.action.terminal.accessibleBufferGoToPreviousCommand	accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'	
+up	workbench.action.terminal.hideSuggestWidgetAndNavigateHistory	config.terminal.integrated.suggest.upArrowNavigatesHistory && terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible && !simpleSuggestWidgetHasNavigated || config.terminal.integrated.suggest.upArrowNavigatesHistory && terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible && !simpleSuggestWidgetHasNavigated	
+shift+tab	editor.action.inlineSuggest.commitAlternativeAction	inInlineEditsPreviewEditor	
+shift+tab	editor.action.inlineSuggest.commitAlternativeAction	inlineEditIsVisible && inlineSuggestionAlternativeActionVisible	
+enter	debug.renameWatchExpression	watchExpressionsFocused	
+enter	debug.setVariable	variablesFocused	
+space	debug.toggleBreakpoint	breakpointsFocused && !inputFocus	
+cmd+up	interactive.history.focus	isCompositeNotebook && !notebookEditorFocused && interactiveInputCursorAtBoundary != 'bottom' && interactiveInputCursorAtBoundary != 'none'	
+escape	notebook.cell.quitEdit	notebookEditorFocused && notebookOutputFocused	
+alt+home alt+home	repl.input.focus	mostRecentReplEditor	
+cmd+v	filesExplorer.paste	filesExplorerFocus && foldersViewVisible && !explorerResourceReadonly && !inputFocus	
+shift+cmd+y	chatEditor.action.accept	chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified	
+alt+cmd+y	chatEditor.action.acceptAllEdits	chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified	
+shift+cmd+n	chatEditor.action.reject	chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified	
+alt+cmd+backspace	deleteFile	filesExplorerFocus && foldersViewVisible && !inputFocus	
+cmd+backspace	deleteFile	filesExplorerFocus && foldersViewVisible && !explorerResourceMoveableToTrash && !inputFocus	
+shift+cmd+.	editor.action.accessibleViewGoToSymbol	accessibilityHelpIsShown && accessibleViewGoToSymbolSupported || accessibleViewGoToSymbolSupported && accessibleViewIsShown	
+shift+cmd+o	editor.action.accessibleViewGoToSymbol	accessibilityHelpIsShown && accessibleViewGoToSymbolSupported || accessibleViewGoToSymbolSupported && accessibleViewIsShown	
+shift+alt+cmd+g	editor.action.announceCursorPosition	accessibilityModeEnabled && editorTextFocus	
+cmd+e	editor.action.toggleScreenReaderAccessibilityMode	accessibilityHelpIsShown	
+shift+alt+f1	editor.action.toggleScreenReaderAccessibilityMode		
+escape	editor.closeCallHierarchy	callHierarchyVisible && !config.editor.stablePeek	
+escape	editor.closeTypeHierarchy	typeHierarchyVisible && !config.editor.stablePeek	
+cmd+down	explorer.openAndPassFocus	filesExplorerFocus && foldersViewVisible && !explorerResourceIsFolder && !inputFocus	
+escape	filesExplorer.cancelCut	explorerResourceCut && filesExplorerFocus && foldersViewVisible && !inputFocus	
+cmd+c	filesExplorer.copy	filesExplorerFocus && foldersViewVisible && !explorerResourceIsRoot && !inputFocus	
+cmd+x	filesExplorer.cut	filesExplorerFocus && foldersViewVisible && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus	
+space	filesExplorer.openFilePreserveFocus	filesExplorerFocus && foldersViewVisible && !explorerResourceIsFolder && !inputFocus	
+home	firstCompressedFolder	explorerViewletCompressedFocus && filesExplorerFocus && foldersViewVisible && !explorerViewletCompressedFirstFocus && !inputFocus	
+cmd+enter	inlineChat2.keep	chatEdits.hasEditorModifications && inlineChatHasEditsAgent && inlineChatVisible && !chatEdits.isRequestInProgress || chatEdits.hasEditorModifications && inlineChatHasNotebookAgent && inlineChatVisible && !chatEdits.isRequestInProgress && activeEditor == 'workbench.editor.notebook'	
+end	lastCompressedFolder	explorerViewletCompressedFocus && filesExplorerFocus && foldersViewVisible && !explorerViewletCompressedLastFocus && !inputFocus	
+shift+cmd+t	mergeEditor.toggleBetweenInputs	isMergeEditor	
+delete	moveFileToTrash	explorerResourceMoveableToTrash && filesExplorerFocus && foldersViewVisible && !inputFocus	
+cmd+backspace	moveFileToTrash	explorerResourceMoveableToTrash && filesExplorerFocus && foldersViewVisible && !inputFocus	
+right	nextCompressedFolder	explorerViewletCompressedFocus && filesExplorerFocus && foldersViewVisible && !explorerViewletCompressedLastFocus && !inputFocus	
+left	previousCompressedFolder	explorerViewletCompressedFocus && filesExplorerFocus && foldersViewVisible && !explorerViewletCompressedFirstFocus && !inputFocus	
+delete	remote.tunnel.closeInline	tunnelCloseable && tunnelViewFocus	
+cmd+backspace	remote.tunnel.closeInline	tunnelCloseable && tunnelViewFocus	
+cmd+c	remote.tunnel.copyAddressInline	tunnelViewFocus && tunnelType == 'Detected' && tunnelViewMultiSelection == 'undefined' || tunnelViewFocus && tunnelType == 'Forwarded' && tunnelViewMultiSelection == 'undefined'	
+enter	remote.tunnel.label	tunnelViewFocus && tunnelType == 'Forwarded' && tunnelViewMultiSelection == 'undefined'	
+enter	renameFile	filesExplorerFocus && foldersViewVisible && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus	
+escape	workbench.action.closeModalEditor	editorPartModal && !editorFocus && !listFocus	
+f5	workbench.action.debug.continue	debugState == 'stopped'	
+f11	workbench.action.debug.stepInto	debugState != 'inactive'	
+alt+down	workbench.action.navigateModalEditorNext	editorPartModal && editorPartModalNavigation	
+alt+up	workbench.action.navigateModalEditorPrevious	editorPartModal && editorPartModalNavigation	
+shift+escape	closeReferenceSearch	editorTextFocus && referenceSearchVisible && !config.editor.stablePeek || referenceSearchVisible && !config.editor.stablePeek && !inputFocus	
+escape	closeReferenceSearch	editorTextFocus && referenceSearchVisible && !config.editor.stablePeek || referenceSearchVisible && !config.editor.stablePeek && !inputFocus	
+cmd+up	list.stickyScroll.collapse	treestickyScrollFocused	
+left	list.stickyScroll.collapse	treestickyScrollFocused	
+cmd+down	list.stickyScrollselect	treestickyScrollFocused	
+enter	list.stickyScrollselect	treestickyScrollFocused	
+space	list.stickyScrolltoggleExpand	treestickyScrollFocused	
+escape	notifications.hideList	notificationCenterVisible	
+ctrl+cmd+right	quickInput.acceptInBackground	cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'	
+cmd+right	quickInput.acceptInBackground	cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'	
+ctrl+alt+right	quickInput.acceptInBackground	cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'	
+ctrl+right	quickInput.acceptInBackground	cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'	
+alt+right	quickInput.acceptInBackground	cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'	
+right	quickInput.acceptInBackground	cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'	
+ctrl+-	workbench.action.quickInputBack	inQuickOpen	
+ctrl+tab	workbench.action.quickOpenNavigateNextInEditorPicker	inEditorsPicker && inQuickOpen	
+cmd+p	workbench.action.quickOpenNavigateNextInFilePicker	inFilesPicker && inQuickOpen	
+ctrl+r	workbench.action.quickOpenNavigateNextInRecentFilesPicker	inQuickOpen && inRecentFilesPicker	
+ctrl+q	workbench.action.quickOpenNavigateNextInViewPicker	inQuickOpen && inViewsPicker	
+ctrl+shift+tab	workbench.action.quickOpenNavigatePreviousInEditorPicker	inEditorsPicker && inQuickOpen	
+shift+cmd+p	workbench.action.quickOpenNavigatePreviousInFilePicker	inFilesPicker && inQuickOpen	
+ctrl+shift+r	workbench.action.quickOpenNavigatePreviousInRecentFilesPicker	inQuickOpen && inRecentFilesPicker	
+ctrl+shift+q	workbench.action.quickOpenNavigatePreviousInViewPicker	inQuickOpen && inViewsPicker	
+ctrl+n	workbench.action.quickOpenSelectNext	inQuickOpen	
+ctrl+p	workbench.action.quickOpenSelectPrevious	inQuickOpen	
+cmd+r	workbench.action.reloadWindow	isDevelopment	
+shift+cmd+f	workbench.action.terminal.searchWorkspace	terminalFocus && terminalProcessSupported && terminalTextSelected	
+escape	notifications.hideToasts	notificationFocus && notificationToastsVisible	
+f10	extension.node-debug.startWithStopOnEntry	!inDebugMode && debugConfigurationType == 'node' || !inDebugMode && debugConfigurationType == 'pwa-extensionHost' || !inDebugMode && debugConfigurationType == 'pwa-node'	
+cmd+k alt+cmd+s	git.stageSelectedRanges	editorTextFocus && !operationInProgress && resourceScheme == 'vscode-remote'	
+cmd+k v	markdown.showPreviewToSide	editorFocus && !notebookEditorFocused && editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/	
+shift+alt+f12	references-view.findReferences	editorHasReferenceProvider	
+f11	extension.node-debug.startWithStopOnEntry	!inDebugMode && activeViewlet == 'workbench.view.debug' && debugConfigurationType == 'node' || !inDebugMode && activeViewlet == 'workbench.view.debug' && debugConfigurationType == 'pwa-extensionHost' || !inDebugMode && activeViewlet == 'workbench.view.debug' && debugConfigurationType == 'pwa-node'	
+cmd+k cmd+n	git.unstageSelectedRanges	editorTextFocus && isInDiffEditor && isInDiffRightEditor && !operationInProgress && resourceScheme == 'git'	
+shift+cmd+v	markdown.togglePreview	!terminalFocus && activeCustomEditorId == 'vscode.markdown.preview.editor' || editorFocus && !notebookEditorFocused && !terminalFocus && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/	
+f4	references-view.next	reference-list.hasResult && references-view.canNavigate	
+cmd+k cmd+r	git.revertSelectedRanges	editorTextFocus && !operationInProgress && resourceScheme == 'vscode-remote'	
+shift+f4	references-view.prev	reference-list.hasResult && references-view.canNavigate	
+shift+alt+h	references-view.showCallHierarchy	editorHasCallHierarchyProvider	
+ctrl+enter	workbench.action.chat.applyInEditor	accessibleViewInCodeBlock && chatIsEnabled || chatIsEnabled && inChat && !inChatInput	
+ctrl+enter	workbench.action.chat.insertCodeBlock	accessibleViewInCodeBlock && chatIsEnabled || chatIsEnabled && inChat && !inChatInput	
+cmd+i	workbench.action.terminal.chat.start	chatIsEnabled && terminalChatAgentRegistered && terminalFocusInAny && terminalHasBeenCreated || chatIsEnabled && terminalChatAgentRegistered && terminalFocusInAny && terminalProcessSupported	
+ctrl+enter	chat.inlineResourceAnchor.openToSide	chatAttachmentResource	
+cmd+i	workbench.action.terminal.suggestToggleDetails	simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible	
+ctrl+space	workbench.action.terminal.suggestToggleDetails	simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible	
+cmd+.	acceptSelectedCodeAction	codeActionMenuVisible	
+enter	acceptSelectedCodeAction	codeActionMenuVisible	
+left	collapseSectionCodeAction	codeActionMenuVisible && !codeActionMenuFilterFocused	
+right	expandSectionCodeAction	codeActionMenuVisible && !codeActionMenuFilterFocused	
+shift+escape	hideCodeActionWidget	codeActionMenuVisible	
+escape	hideCodeActionWidget	codeActionMenuVisible	
+cmd+enter	previewSelectedCodeAction	codeActionMenuVisible	
+ctrl+n	selectNextCodeAction	codeActionMenuVisible	
+cmd+down	selectNextCodeAction	codeActionMenuVisible	
+down	selectNextCodeAction	codeActionMenuVisible	
+ctrl+p	selectPrevCodeAction	codeActionMenuVisible	
+cmd+up	selectPrevCodeAction	codeActionMenuVisible	
+up	selectPrevCodeAction	codeActionMenuVisible	
+space	toggleSectionCodeAction	codeActionMenuVisible && !codeActionMenuFilterFocused	
+escape	clearFilterCodeActionWidget	codeActionMenuFilterFocused && codeActionMenuVisible	
+escape	diffEditor.exitCompareMove	comparingMovedCode	

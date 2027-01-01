@@ -1,0 +1,226 @@
+><div class="entry">
+1 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+4 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+5 text.html.handlebars meta.tag.block.any.html
+10 text.html.handlebars meta.tag.block.any.html entity.other.attribute-name.html entity.other.attribute-name.generic.html
+11 text.html.handlebars meta.tag.block.any.html entity.other.attribute-name.html punctuation.separator.key-value.html
+12 text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.begin.html
+17 text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars
+18 text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.end.html
+19 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+>	<h1>{{title}}</h1>
+1 text.html.handlebars
+2 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+4 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+5 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+7 text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+12 text.html.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars
+14 text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+16 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+18 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+19 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+>	{{#if author}}
+1 text.html.handlebars
+3 text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars
+6 text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars keyword.control
+7 text.html.handlebars meta.function.block.start.handlebars
+13 text.html.handlebars meta.function.block.start.handlebars variable.parameter.handlebars
+15 text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars
+>	<h2>{{author.firstName}} {{author.lastName}}</h2>
+1 text.html.handlebars
+2 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+4 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+5 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+7 text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+23 text.html.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars
+25 text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+26 text.html.handlebars
+28 text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+43 text.html.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars
+45 text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+47 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+49 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+50 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+>	{{else}}
+1 text.html.handlebars
+3 text.html.handlebars meta.function.inline.else.handlebars support.constant.handlebars
+7 text.html.handlebars meta.function.inline.else.handlebars support.constant.handlebars keyword.control
+9 text.html.handlebars meta.function.inline.else.handlebars support.constant.handlebars
+>	<h2>Unknown Author</h2>
+1 text.html.handlebars
+2 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+4 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+5 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+19 text.html.handlebars
+21 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+23 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+24 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+>	{{/if}}
+1 text.html.handlebars
+3 text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars
+6 text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars keyword.control
+8 text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars
+>	{{contentBody}}
+1 text.html.handlebars
+3 text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+14 text.html.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars
+16 text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+></div>
+2 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+5 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+6 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+>
+0 text.html.handlebars
+>{{#unless license}}
+2 text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars
+9 text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars keyword.control
+10 text.html.handlebars meta.function.block.start.handlebars
+17 text.html.handlebars meta.function.block.start.handlebars variable.parameter.handlebars
+19 text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars
+>  <h3 class="warning">WARNING: This entry does not have a license!</h3>
+2 text.html.handlebars
+3 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+5 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+6 text.html.handlebars meta.tag.block.any.html
+11 text.html.handlebars meta.tag.block.any.html entity.other.attribute-name.html entity.other.attribute-name.generic.html
+12 text.html.handlebars meta.tag.block.any.html entity.other.attribute-name.html punctuation.separator.key-value.html
+13 text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.begin.html
+20 text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars
+21 text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.end.html
+22 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+66 text.html.handlebars
+68 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+70 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+71 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+>{{/unless}}
+2 text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars
+9 text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars keyword.control
+11 text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars
+>
+0 text.html.handlebars
+><div class="footnotes">
+1 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+4 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+5 text.html.handlebars meta.tag.block.any.html
+10 text.html.handlebars meta.tag.block.any.html entity.other.attribute-name.html entity.other.attribute-name.generic.html
+11 text.html.handlebars meta.tag.block.any.html entity.other.attribute-name.html punctuation.separator.key-value.html
+12 text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.begin.html
+21 text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars
+22 text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.end.html
+23 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+>	<ul>
+1 text.html.handlebars
+2 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+4 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+5 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+>		{{#each footnotes}}
+2 text.html.handlebars
+4 text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars
+9 text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars keyword.control
+10 text.html.handlebars meta.function.block.start.handlebars
+19 text.html.handlebars meta.function.block.start.handlebars variable.parameter.handlebars
+21 text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars
+>		<li>{{this}}</li>
+2 text.html.handlebars
+3 text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html
+5 text.html.handlebars meta.tag.inline.any.html entity.name.tag.inline.any.html
+6 text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html
+8 text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+12 text.html.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars
+14 text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+16 text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html
+18 text.html.handlebars meta.tag.inline.any.html entity.name.tag.inline.any.html
+19 text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html
+>		{{/each}}
+2 text.html.handlebars
+4 text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars
+9 text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars keyword.control
+11 text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars
+>	</ul>
+1 text.html.handlebars
+3 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+5 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+6 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+></div>
+2 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+5 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+6 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+>
+0 text.html.handlebars
+><h1>Comments</h1>
+1 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+3 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+4 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+12 text.html.handlebars
+14 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+16 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+17 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+>
+0 text.html.handlebars
+><div id="comments">
+1 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+4 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+5 text.html.handlebars meta.tag.block.any.html
+7 text.html.handlebars meta.tag.block.any.html meta.attribute-with-value.id.html entity.other.attribute-name.id.html
+8 text.html.handlebars meta.tag.block.any.html meta.attribute-with-value.id.html punctuation.separator.key-value.html
+9 text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.begin.html
+17 text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars
+18 text.html.handlebars meta.tag.block.any.html string.quoted.double.handlebars punctuation.definition.string.end.html
+19 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+>	{{#each comments}}
+1 text.html.handlebars
+3 text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars
+8 text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars keyword.control
+9 text.html.handlebars meta.function.block.start.handlebars
+17 text.html.handlebars meta.function.block.start.handlebars variable.parameter.handlebars
+19 text.html.handlebars meta.function.block.start.handlebars support.constant.handlebars
+>	<h2><a href="/posts/{{../permalink}}#{{id}}">{{title}}</a></h2>
+1 text.html.handlebars
+2 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+4 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+5 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+6 text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html
+7 text.html.handlebars meta.tag.inline.any.html entity.name.tag.inline.any.html
+8 text.html.handlebars meta.tag.inline.any.html
+12 text.html.handlebars meta.tag.inline.any.html entity.other.attribute-name.html entity.other.attribute-name.generic.html
+13 text.html.handlebars meta.tag.inline.any.html entity.other.attribute-name.html punctuation.separator.key-value.html
+14 text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars punctuation.definition.string.begin.html
+21 text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars
+23 text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+35 text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars
+37 text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+38 text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars
+40 text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+42 text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars
+44 text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+45 text.html.handlebars meta.tag.inline.any.html string.quoted.double.handlebars punctuation.definition.string.end.html
+46 text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html
+48 text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+53 text.html.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars
+55 text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+57 text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html
+58 text.html.handlebars meta.tag.inline.any.html entity.name.tag.inline.any.html
+59 text.html.handlebars meta.tag.inline.any.html punctuation.definition.tag.html
+61 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+63 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+64 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+>	<div>{{body}}</div>
+1 text.html.handlebars
+2 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+5 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+6 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+8 text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+12 text.html.handlebars meta.function.inline.other.handlebars variable.parameter.handlebars
+14 text.html.handlebars meta.function.inline.other.handlebars support.constant.handlebars
+16 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+19 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+20 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+>	{{/each}}
+1 text.html.handlebars
+3 text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars
+8 text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars keyword.control
+10 text.html.handlebars meta.function.block.end.handlebars support.constant.handlebars
+></div>
+2 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html
+5 text.html.handlebars meta.tag.block.any.html entity.name.tag.block.any.html
+6 text.html.handlebars meta.tag.block.any.html punctuation.definition.tag.html

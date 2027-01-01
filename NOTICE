@@ -1,0 +1,70 @@
+ttycode
+
+An unofficial rewrite in Rust of terminal-code (`tode`) by Zenbu Labs. Not affiliated with or endorsed
+by Zenbu Labs, Microsoft, Coder, DEEIX or JetBrains. "Visual Studio Code" and "VS Code" are trademarks
+of Microsoft. "CPUI" is a trademark of its authors.
+
+The program itself is under the MIT License (LICENSE). It carries the works below. Their full license
+texts are in THIRD-PARTY-LICENSES; whoever passes the program on has to pass LICENSE, NOTICE and that
+file on with it.
+
+terminal-code (https://github.com/zenbu-labs/terminal-code), MIT, Copyright 2026 Zenbu Labs, Inc.
+    What the program does and says follows it; so does the theme generated from
+    the terminal's colors.
+
+Visual Studio Code (https://github.com/microsoft/vscode), MIT, Copyright (c) Microsoft Corporation
+    Shell integration scripts (assets/shell), key bindings, command titles, settings with their
+    descriptions, theme colors, the words shown to the user, language configurations, snippets, the
+    default themes and file icons (assets/builtin.pack). The comparison of texts and the help for JSON
+    follow its code and that of vscode-json-languageservice (MIT, Microsoft). The data was packed from
+    code-server (https://github.com/coder/code-server), MIT, Copyright (c) Coder Technologies Inc.
+
+Grammars and themes of others, as VS Code ships them (assets/builtin.pack). MIT where not said:
+    mmims/language-batchfile; atom/language-clojure, language-coffee-script, language-sass,
+    language-xml; jeff-hykin/better-cpp-syntax, better-c-syntax, better-objc-syntax,
+    better-objcpp-syntax, better-shell-syntax, better-snippet-syntax; NVIDIA/cuda-cpp-grammar;
+    dotnet/csharp-tmLanguage, razor (dotnet/roslyn); microsoft/vscode-css, TypeScript-TmLanguage,
+    vscode-JSON.tmLanguage, vscode-markdown-tm-grammar, vscode-mssql; dotenv-org/dotenv-vscode;
+    ionide/ionide-fsgrammar; walles/git-commit-message-plus; worlpaker/go-syntax; daaain/Handlebars;
+    tgjones/shaders-tmLanguage; redhat-developer/vscode-java; JuliaEditorSupport/atom-language-julia;
+    jlelong/vscode-latex-basics; radium-v/Better-Less; emilast/vscode-logfile-highlighter;
+    James-Yu/LaTeX-Workshop; KapitanOczywisty/language-php; PowerShell/EditorSyntax;
+    davidrios/pug-tmbundle; MagicStack/MagicPython; REditorSupport/vscode-R-syntax;
+    trond-snekvik/vscode-rst; Shopify/ruby-lsp; dustypomerleau/rust-syntax; jtbandes/swift-tmlanguage;
+    owensd/vscode-swift; RedCMD/YAML-Syntax-Highlighter
+    textmate c, diff, groovy, html, ini, javascript, markdown, perl and asp.vb.net bundles,
+    textmate/git.tmbundle, sumneko/lua.tmbundle, fadeevab/make.tmbundle (TextMate Bundle License
+    where THIRD-PARTY-LICENSES says so)
+    dart-lang/dart-syntax-highlight (BSD)
+    moby/moby, the Dockerfile grammar (Apache-2.0)
+    Colorsublime-Themes: the Abyss, Kimbie, Monokai, Monokai Dimmed, Quiet Light, Red, Solarized and
+    Tomorrow Night Blue themes (notice: Copyright (c) 2015 Colorsublime.com)
+
+Emmet (https://github.com/emmetio/emmet), MIT, Copyright (c) 2020 Sergey Chikuyonok
+    Abbreviation rules and snippets (assets/emmet, src/editor/emmet.rs).
+
+Seti UI (https://github.com/jesseweed/seti-ui), MIT, Copyright (c) 2014 Jesse Weed
+    The file icon theme and its font (assets/fonts/seti.ttf).
+
+Codicons (https://github.com/microsoft/vscode-codicons), Copyright (c) Microsoft Corporation
+    assets/fonts/codicon.ttf and codicons.tsv. The icons are under Creative Commons Attribution 4.0
+    (https://creativecommons.org/licenses/by/4.0/), the code under MIT. The font is unchanged from
+    the one in code-server.
+
+JetBrains Mono (https://github.com/JetBrains/JetBrainsMono), SIL Open Font License 1.1,
+    Copyright 2020 The JetBrains Mono Project Authors. Changed: the hinting instructions are removed.
+
+CPUI, cpui-render (https://github.com/DEEIX-AI/cpui), Apache-2.0, unchanged
+    CPUI
+    Copyright 2026 Chenyme (https://github.com/chenyme) and DEEIX AI (https://deeix.com)
+    This product is licensed under the Apache License, Version 2.0.
+    The rendering layer (crates/cpui-render) is derived from Winc (https://github.com/DEEIX-AI/Winc),
+    Copyright 2026 Chenyme and DEEIX AI, licensed under the Apache License, Version 2.0.
+
+Oniguruma (in the crate onig_sys), BSD-2-Clause, Copyright (c) K.Kosako and contributors
+
+Rust crates (Cargo.lock) and the Rust standard library, mostly MIT or Apache-2.0. Others among them:
+    ring (Apache-2.0 AND ISC, with parts of BoringSSL), webpki-roots (Mozilla's root certificates,
+    CDLA-Permissive-2.0), the Unicode data in unicode-ident, unicode-properties, yoke and zerofrom
+    (Unicode-3.0), and crates under BSD, ISC and Zlib. Each is listed with its text in
+    THIRD-PARTY-LICENSES.

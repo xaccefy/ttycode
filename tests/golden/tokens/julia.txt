@@ -1,0 +1,261 @@
+># n-queens (nqueens) solver, for nsquaresx-by-nsquaresy board
+1 source.julia comment.line.number-sign.julia punctuation.definition.comment.julia
+61 source.julia comment.line.number-sign.julia
+>
+0 source.julia
+>struct Queen
+6 source.julia keyword.other.julia
+12 source.julia
+>    x::Int
+5 source.julia
+7 source.julia keyword.operator.relation.types.julia
+10 source.julia support.type.julia
+>    y::Int
+5 source.julia
+7 source.julia keyword.operator.relation.types.julia
+10 source.julia support.type.julia
+>end
+3 source.julia keyword.control.end.julia
+>hitshorz(queena, queenb) = queena.x == queenb.x
+8 source.julia entity.name.function.julia
+9 source.julia meta.bracket.julia
+15 source.julia
+16 source.julia punctuation.separator.comma.julia
+23 source.julia
+24 source.julia meta.bracket.julia
+25 source.julia
+26 source.julia keyword.operator.update.julia
+33 source.julia
+34 source.julia keyword.operator.dots.julia
+36 source.julia
+38 source.julia keyword.operator.relation.julia
+45 source.julia
+46 source.julia keyword.operator.dots.julia
+47 source.julia
+>hitsvert(queena, queenb) = queena.y == queenb.y
+8 source.julia entity.name.function.julia
+9 source.julia meta.bracket.julia
+15 source.julia
+16 source.julia punctuation.separator.comma.julia
+23 source.julia
+24 source.julia meta.bracket.julia
+25 source.julia
+26 source.julia keyword.operator.update.julia
+33 source.julia
+34 source.julia keyword.operator.dots.julia
+36 source.julia
+38 source.julia keyword.operator.relation.julia
+45 source.julia
+46 source.julia keyword.operator.dots.julia
+47 source.julia
+>hitsdiag(queena, queenb) = abs(queena.x - queenb.x) == abs(queena.y - queenb.y)
+8 source.julia entity.name.function.julia
+9 source.julia meta.bracket.julia
+15 source.julia
+16 source.julia punctuation.separator.comma.julia
+23 source.julia
+24 source.julia meta.bracket.julia
+25 source.julia
+26 source.julia keyword.operator.update.julia
+27 source.julia
+30 source.julia support.function.julia
+31 source.julia meta.bracket.julia
+37 source.julia
+38 source.julia keyword.operator.dots.julia
+40 source.julia
+41 source.julia keyword.operator.arithmetic.julia
+48 source.julia
+49 source.julia keyword.operator.dots.julia
+50 source.julia
+51 source.julia meta.bracket.julia
+52 source.julia
+54 source.julia keyword.operator.relation.julia
+55 source.julia
+58 source.julia support.function.julia
+59 source.julia meta.bracket.julia
+65 source.julia
+66 source.julia keyword.operator.dots.julia
+68 source.julia
+69 source.julia keyword.operator.arithmetic.julia
+76 source.julia
+77 source.julia keyword.operator.dots.julia
+78 source.julia
+79 source.julia meta.bracket.julia
+>hitshvd(qa, qb) = hitshorz(qa, qb) || hitsvert(qa, qb) || hitsdiag(qa, qb)
+7 source.julia entity.name.function.julia
+8 source.julia meta.bracket.julia
+10 source.julia
+11 source.julia punctuation.separator.comma.julia
+14 source.julia
+15 source.julia meta.bracket.julia
+16 source.julia
+17 source.julia keyword.operator.update.julia
+18 source.julia
+26 source.julia support.function.julia
+27 source.julia meta.bracket.julia
+29 source.julia
+30 source.julia punctuation.separator.comma.julia
+33 source.julia
+34 source.julia meta.bracket.julia
+35 source.julia
+37 source.julia keyword.operator.boolean.julia
+38 source.julia
+46 source.julia support.function.julia
+47 source.julia meta.bracket.julia
+49 source.julia
+50 source.julia punctuation.separator.comma.julia
+53 source.julia
+54 source.julia meta.bracket.julia
+55 source.julia
+57 source.julia keyword.operator.boolean.julia
+58 source.julia
+66 source.julia support.function.julia
+67 source.julia meta.bracket.julia
+69 source.julia
+70 source.julia punctuation.separator.comma.julia
+73 source.julia
+74 source.julia meta.bracket.julia
+>hitsany(testqueen, queens) = any(q -> hitshvd(testqueen, q), queens)
+7 source.julia entity.name.function.julia
+8 source.julia meta.bracket.julia
+17 source.julia
+18 source.julia punctuation.separator.comma.julia
+25 source.julia
+26 source.julia meta.bracket.julia
+27 source.julia
+28 source.julia keyword.operator.update.julia
+29 source.julia
+32 source.julia support.function.julia
+33 source.julia meta.bracket.julia
+35 source.julia
+37 source.julia keyword.operator.arrow.julia
+38 source.julia
+45 source.julia support.function.julia
+46 source.julia meta.bracket.julia
+55 source.julia
+56 source.julia punctuation.separator.comma.julia
+58 source.julia
+59 source.julia meta.bracket.julia
+60 source.julia punctuation.separator.comma.julia
+67 source.julia
+68 source.julia meta.bracket.julia
+>
+0 source.julia
+>function trysolve(nsquaresx, nsquaresy, nqueens, presqueens = ())
+8 source.julia keyword.other.julia
+9 source.julia
+17 source.julia entity.name.function.julia
+18 source.julia meta.bracket.julia
+27 source.julia
+28 source.julia punctuation.separator.comma.julia
+38 source.julia
+39 source.julia punctuation.separator.comma.julia
+47 source.julia
+48 source.julia punctuation.separator.comma.julia
+60 source.julia
+61 source.julia keyword.operator.update.julia
+62 source.julia
+65 source.julia meta.bracket.julia
+>    nqueens == 0 && return presqueens
+12 source.julia
+14 source.julia keyword.operator.relation.julia
+15 source.julia
+16 source.julia constant.numeric.julia
+17 source.julia
+19 source.julia keyword.operator.boolean.julia
+20 source.julia
+26 source.julia keyword.control.julia
+37 source.julia
+>    for xsquare in 1:nsquaresx
+4 source.julia
+7 source.julia keyword.control.julia
+16 source.julia
+18 source.julia keyword.operator.relation.in.julia
+19 source.julia
+20 source.julia constant.numeric.julia
+21 source.julia keyword.operator.range.julia
+30 source.julia
+>        for ysquare in 1:nsquaresy
+8 source.julia
+11 source.julia keyword.control.julia
+20 source.julia
+22 source.julia keyword.operator.relation.in.julia
+23 source.julia
+24 source.julia constant.numeric.julia
+25 source.julia keyword.operator.range.julia
+34 source.julia
+>            testqueen = Queen(xsquare, ysquare)
+22 source.julia
+23 source.julia keyword.operator.update.julia
+24 source.julia
+29 source.julia support.function.julia
+30 source.julia meta.bracket.julia
+37 source.julia
+38 source.julia punctuation.separator.comma.julia
+46 source.julia
+47 source.julia meta.bracket.julia
+>            if !hitsany(testqueen, presqueens)
+12 source.julia
+14 source.julia keyword.control.julia
+15 source.julia
+16 source.julia keyword.operator.boolean.julia
+23 source.julia support.function.julia
+24 source.julia meta.bracket.julia
+33 source.julia
+34 source.julia punctuation.separator.comma.julia
+45 source.julia
+46 source.julia meta.bracket.julia
+>                tryqueens = (presqueens..., testqueen)
+26 source.julia
+27 source.julia keyword.operator.update.julia
+28 source.julia
+29 source.julia meta.bracket.julia
+39 source.julia
+42 source.julia keyword.operator.dots.julia
+43 source.julia punctuation.separator.comma.julia
+53 source.julia
+54 source.julia meta.bracket.julia
+>                maybesol = trysolve(nsquaresx, nsquaresy, nqueens - 1, tryqueens)
+25 source.julia
+26 source.julia keyword.operator.update.julia
+27 source.julia
+35 source.julia support.function.julia
+36 source.julia meta.bracket.julia
+45 source.julia
+46 source.julia punctuation.separator.comma.julia
+56 source.julia
+57 source.julia punctuation.separator.comma.julia
+66 source.julia
+67 source.julia keyword.operator.arithmetic.julia
+68 source.julia
+69 source.julia constant.numeric.julia
+70 source.julia punctuation.separator.comma.julia
+80 source.julia
+81 source.julia meta.bracket.julia
+>                maybesol !== nothing && return maybesol
+25 source.julia
+27 source.julia keyword.operator.relation.julia
+28 source.julia keyword.operator.update.julia
+29 source.julia
+36 source.julia constant.language.julia
+37 source.julia
+39 source.julia keyword.operator.boolean.julia
+40 source.julia
+46 source.julia keyword.control.julia
+55 source.julia
+>            end
+12 source.julia
+15 source.julia keyword.control.end.julia
+>        end
+8 source.julia
+11 source.julia keyword.control.end.julia
+>    end
+4 source.julia
+7 source.julia keyword.control.end.julia
+>    return nothing
+4 source.julia
+10 source.julia keyword.control.julia
+11 source.julia
+18 source.julia constant.language.julia
+>end
+3 source.julia keyword.control.end.julia

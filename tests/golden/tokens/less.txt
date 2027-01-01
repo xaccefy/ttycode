@@ -1,0 +1,394 @@
+>@import "mystyle.css";
+1 source.css.less meta.at-rule.import.less keyword.control.at-rule.import.less punctuation.definition.keyword.less
+7 source.css.less meta.at-rule.import.less keyword.control.at-rule.import.less
+8 source.css.less meta.at-rule.import.less
+9 source.css.less meta.at-rule.import.less string.quoted.double.less punctuation.definition.string.begin.less
+20 source.css.less meta.at-rule.import.less string.quoted.double.less
+21 source.css.less meta.at-rule.import.less string.quoted.double.less punctuation.definition.string.end.less
+22 source.css.less meta.at-rule.import.less punctuation.terminator.rule.less
+>@import url("mystyle.css");
+1 source.css.less meta.at-rule.import.less keyword.control.at-rule.import.less punctuation.definition.keyword.less
+7 source.css.less meta.at-rule.import.less keyword.control.at-rule.import.less
+8 source.css.less meta.at-rule.import.less
+11 source.css.less meta.at-rule.import.less meta.function-call.less support.function.url.less
+12 source.css.less meta.at-rule.import.less meta.function-call.less punctuation.definition.group.begin.less
+13 source.css.less meta.at-rule.import.less meta.function-call.less string.quoted.double.less punctuation.definition.string.begin.less
+24 source.css.less meta.at-rule.import.less meta.function-call.less string.quoted.double.less
+25 source.css.less meta.at-rule.import.less meta.function-call.less string.quoted.double.less punctuation.definition.string.end.less
+26 source.css.less meta.at-rule.import.less meta.function-call.less punctuation.definition.group.end.less
+27 source.css.less meta.at-rule.import.less punctuation.terminator.rule.less
+>@import url("bluish.css") projection, tv;
+1 source.css.less meta.at-rule.import.less keyword.control.at-rule.import.less punctuation.definition.keyword.less
+7 source.css.less meta.at-rule.import.less keyword.control.at-rule.import.less
+8 source.css.less meta.at-rule.import.less
+11 source.css.less meta.at-rule.import.less meta.function-call.less support.function.url.less
+12 source.css.less meta.at-rule.import.less meta.function-call.less punctuation.definition.group.begin.less
+13 source.css.less meta.at-rule.import.less meta.function-call.less string.quoted.double.less punctuation.definition.string.begin.less
+23 source.css.less meta.at-rule.import.less meta.function-call.less string.quoted.double.less
+24 source.css.less meta.at-rule.import.less meta.function-call.less string.quoted.double.less punctuation.definition.string.end.less
+25 source.css.less meta.at-rule.import.less meta.function-call.less punctuation.definition.group.end.less
+26 source.css.less meta.at-rule.import.less
+36 source.css.less meta.at-rule.import.less support.constant.media.less
+37 source.css.less meta.at-rule.import.less punctuation.definition.arbitrary-repetition.less
+38 source.css.less meta.at-rule.import.less
+40 source.css.less meta.at-rule.import.less support.constant.media.less
+41 source.css.less meta.at-rule.import.less punctuation.terminator.rule.less
+>
+0 source.css.less
+>@base: #f938ab;
+1 source.css.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less
+5 source.css.less meta.property-value.less variable.other.readwrite.less support.other.variable.less
+6 source.css.less meta.property-value.less punctuation.separator.key-value.less
+7 source.css.less meta.property-value.less meta.property-value.less
+8 source.css.less meta.property-value.less constant.other.color.rgb-value.less punctuation.definition.constant.less
+14 source.css.less meta.property-value.less constant.other.color.rgb-value.less
+15 source.css.less meta.property-value.less punctuation.terminator.rule.less
+>
+0 source.css.less
+>.box-shadow(@style, @c) when (iscolor(@c)) {
+1 source.css.less meta.selector.less entity.other.attribute-name.class.less punctuation.definition.entity.less
+11 source.css.less meta.selector.less entity.other.attribute-name.class.less
+12 source.css.less meta.selector.less meta.group.less punctuation.definition.group.begin.less
+13 source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less
+18 source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less support.other.variable.less
+19 source.css.less meta.selector.less meta.group.less meta.property-value.less punctuation.separator.less
+20 source.css.less meta.selector.less meta.group.less meta.property-value.less
+21 source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less
+22 source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less support.other.variable.less
+23 source.css.less meta.selector.less meta.group.less punctuation.definition.group.end.less
+24 source.css.less meta.selector.less meta.conditional.guarded-namespace.less
+28 source.css.less meta.selector.less meta.conditional.guarded-namespace.less keyword.control.conditional.less
+29 source.css.less meta.selector.less meta.conditional.guarded-namespace.less
+30 source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less punctuation.definition.group.begin.less
+37 source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less support.function.type.less
+38 source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less punctuation.definition.group.begin.less
+39 source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less variable.other.readwrite.less punctuation.definition.variable.less
+40 source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less variable.other.readwrite.less support.other.variable.less
+41 source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less punctuation.definition.group.end.less
+42 source.css.less meta.selector.less meta.conditional.guarded-namespace.less punctuation.definition.group.end.less
+43 source.css.less meta.selector.less meta.conditional.guarded-namespace.less
+44 source.css.less meta.property-list.less punctuation.definition.block.begin.less
+>	border-radius: @style @c;
+1 source.css.less meta.property-list.less
+14 source.css.less meta.property-list.less support.type.property-name.less
+15 source.css.less meta.property-list.less punctuation.separator.key-value.less
+16 source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less
+17 source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less
+22 source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less support.other.variable.less
+23 source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less
+24 source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less
+25 source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less support.other.variable.less
+26 source.css.less meta.property-list.less punctuation.terminator.rule.less
+>}
+1 source.css.less punctuation.definition.block.end.less
+>
+0 source.css.less
+>.box-shadow(@style, @alpha: 50%) when (isnumber(@alpha)) {
+1 source.css.less meta.selector.less entity.other.attribute-name.class.less punctuation.definition.entity.less
+11 source.css.less meta.selector.less entity.other.attribute-name.class.less
+12 source.css.less meta.selector.less meta.group.less punctuation.definition.group.begin.less
+13 source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less
+18 source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less support.other.variable.less
+19 source.css.less meta.selector.less meta.group.less meta.property-value.less punctuation.separator.less
+20 source.css.less meta.selector.less meta.group.less meta.property-value.less
+21 source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less
+26 source.css.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less support.other.variable.less
+27 source.css.less meta.selector.less meta.group.less meta.property-value.less punctuation.separator.key-value.less
+28 source.css.less meta.selector.less meta.group.less meta.property-value.less meta.property-value.less
+30 source.css.less meta.selector.less meta.group.less meta.property-value.less constant.numeric.less
+31 source.css.less meta.selector.less meta.group.less meta.property-value.less constant.numeric.less keyword.other.unit.less
+32 source.css.less meta.selector.less meta.group.less punctuation.definition.group.end.less
+33 source.css.less meta.selector.less meta.conditional.guarded-namespace.less
+37 source.css.less meta.selector.less meta.conditional.guarded-namespace.less keyword.control.conditional.less
+38 source.css.less meta.selector.less meta.conditional.guarded-namespace.less
+39 source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less punctuation.definition.group.begin.less
+47 source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less support.function.type.less
+48 source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less punctuation.definition.group.begin.less
+49 source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less variable.other.readwrite.less punctuation.definition.variable.less
+54 source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less variable.other.readwrite.less support.other.variable.less
+55 source.css.less meta.selector.less meta.conditional.guarded-namespace.less meta.group.less meta.function-call.less punctuation.definition.group.end.less
+56 source.css.less meta.selector.less meta.conditional.guarded-namespace.less punctuation.definition.group.end.less
+57 source.css.less meta.selector.less meta.conditional.guarded-namespace.less
+58 source.css.less meta.property-list.less punctuation.definition.block.begin.less
+>	.box-shadow(@style, rgba(0, 0, 0, @alpha));
+1 source.css.less meta.property-list.less
+2 source.css.less meta.property-list.less meta.selector.less entity.other.attribute-name.class.less punctuation.definition.entity.less
+12 source.css.less meta.property-list.less meta.selector.less entity.other.attribute-name.class.less
+13 source.css.less meta.property-list.less meta.selector.less meta.group.less punctuation.definition.group.begin.less
+14 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less
+19 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less variable.other.readwrite.less support.other.variable.less
+20 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less punctuation.separator.less
+21 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less
+25 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less support.function.color.less
+26 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less punctuation.definition.group.begin.less
+27 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less constant.numeric.less
+28 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less punctuation.separator.less
+29 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less
+30 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less constant.numeric.less
+31 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less punctuation.separator.less
+32 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less
+33 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less constant.numeric.less
+34 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less punctuation.separator.less
+35 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less
+36 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less variable.other.readwrite.less punctuation.definition.variable.less
+41 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less variable.other.readwrite.less support.other.variable.less
+42 source.css.less meta.property-list.less meta.selector.less meta.group.less meta.property-value.less meta.function-call.less punctuation.definition.group.end.less
+43 source.css.less meta.property-list.less meta.selector.less meta.group.less punctuation.definition.group.end.less
+44 source.css.less meta.property-list.less punctuation.terminator.rule.less
+>}
+1 source.css.less punctuation.definition.block.end.less
+>
+0 source.css.less
+>.box {
+1 source.css.less meta.selector.less entity.other.attribute-name.class.less punctuation.definition.entity.less
+4 source.css.less meta.selector.less entity.other.attribute-name.class.less
+5 source.css.less meta.selector.less
+6 source.css.less meta.property-list.less punctuation.definition.block.begin.less
+>	color: saturate(@base, 5%);
+1 source.css.less meta.property-list.less
+6 source.css.less meta.property-list.less support.type.property-name.less
+7 source.css.less meta.property-list.less punctuation.separator.key-value.less
+8 source.css.less meta.property-list.less meta.property-value.less
+16 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less support.function.color-operation.less
+17 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.definition.group.begin.less
+18 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less variable.other.readwrite.less punctuation.definition.variable.less
+22 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less variable.other.readwrite.less support.other.variable.less
+23 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.separator.less
+24 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less
+25 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less constant.numeric.less
+26 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less constant.numeric.less keyword.other.unit.less
+27 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.definition.group.end.less
+28 source.css.less meta.property-list.less punctuation.terminator.rule.less
+>	border-color: lighten(@base, 30%);
+1 source.css.less meta.property-list.less
+13 source.css.less meta.property-list.less support.type.property-name.less
+14 source.css.less meta.property-list.less punctuation.separator.key-value.less
+15 source.css.less meta.property-list.less meta.property-value.less
+22 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less support.function.color-operation.less
+23 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.definition.group.begin.less
+24 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less variable.other.readwrite.less punctuation.definition.variable.less
+28 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less variable.other.readwrite.less support.other.variable.less
+29 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.separator.less
+30 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less
+32 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less constant.numeric.less
+33 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less constant.numeric.less keyword.other.unit.less
+34 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.definition.group.end.less
+35 source.css.less meta.property-list.less punctuation.terminator.rule.less
+>
+0 source.css.less meta.property-list.less
+>	div {
+1 source.css.less meta.property-list.less
+4 source.css.less meta.property-list.less meta.selector.less entity.name.tag.less
+5 source.css.less meta.property-list.less meta.selector.less
+6 source.css.less meta.property-list.less meta.property-list.less punctuation.definition.block.begin.less
+>		.box-shadow((0 0 5px), 30%);
+2 source.css.less meta.property-list.less meta.property-list.less
+3 source.css.less meta.property-list.less meta.property-list.less meta.selector.less entity.other.attribute-name.class.less punctuation.definition.entity.less
+13 source.css.less meta.property-list.less meta.property-list.less meta.selector.less entity.other.attribute-name.class.less
+14 source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less punctuation.definition.group.begin.less
+15 source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less punctuation.definition.group.begin.less
+16 source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less constant.numeric.less
+17 source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less
+18 source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less constant.numeric.less
+19 source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less
+20 source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less constant.numeric.less
+22 source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less constant.numeric.less keyword.other.unit.less
+23 source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less meta.group.less punctuation.definition.group.end.less
+24 source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less punctuation.separator.less
+25 source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less
+27 source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less constant.numeric.less
+28 source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less constant.numeric.less keyword.other.unit.less
+29 source.css.less meta.property-list.less meta.property-list.less meta.selector.less meta.group.less punctuation.definition.group.end.less
+30 source.css.less meta.property-list.less meta.property-list.less punctuation.terminator.rule.less
+>	}
+1 source.css.less meta.property-list.less
+2 source.css.less meta.property-list.less punctuation.definition.block.end.less
+>}
+1 source.css.less punctuation.definition.block.end.less
+>
+0 source.css.less
+>#header {
+1 source.css.less meta.selector.less entity.other.attribute-name.id.less punctuation.definition.entity.less
+7 source.css.less meta.selector.less entity.other.attribute-name.id.less
+8 source.css.less meta.selector.less
+9 source.css.less meta.property-list.less punctuation.definition.block.begin.less
+>	h1 {
+1 source.css.less meta.property-list.less
+3 source.css.less meta.property-list.less meta.selector.less entity.name.tag.less
+4 source.css.less meta.property-list.less meta.selector.less
+5 source.css.less meta.property-list.less meta.property-list.less punctuation.definition.block.begin.less
+>		font-size: 26px;
+2 source.css.less meta.property-list.less meta.property-list.less
+11 source.css.less meta.property-list.less meta.property-list.less support.type.property-name.less
+12 source.css.less meta.property-list.less meta.property-list.less punctuation.separator.key-value.less
+13 source.css.less meta.property-list.less meta.property-list.less meta.property-value.less
+15 source.css.less meta.property-list.less meta.property-list.less meta.property-value.less constant.numeric.less
+17 source.css.less meta.property-list.less meta.property-list.less meta.property-value.less constant.numeric.less keyword.other.unit.less
+18 source.css.less meta.property-list.less meta.property-list.less punctuation.terminator.rule.less
+>		font-weight: bold;
+2 source.css.less meta.property-list.less meta.property-list.less
+13 source.css.less meta.property-list.less meta.property-list.less support.type.property-name.less
+14 source.css.less meta.property-list.less meta.property-list.less punctuation.separator.key-value.less
+15 source.css.less meta.property-list.less meta.property-list.less meta.property-value.less
+19 source.css.less meta.property-list.less meta.property-list.less meta.property-value.less support.constant.property-value.less
+20 source.css.less meta.property-list.less meta.property-list.less punctuation.terminator.rule.less
+>	}
+1 source.css.less meta.property-list.less
+2 source.css.less meta.property-list.less punctuation.definition.block.end.less
+>
+0 source.css.less meta.property-list.less
+>	p { font-size: 12px;
+1 source.css.less meta.property-list.less
+2 source.css.less meta.property-list.less meta.selector.less entity.name.tag.less
+3 source.css.less meta.property-list.less meta.selector.less
+4 source.css.less meta.property-list.less meta.property-list.less punctuation.definition.block.begin.less
+5 source.css.less meta.property-list.less meta.property-list.less
+14 source.css.less meta.property-list.less meta.property-list.less support.type.property-name.less
+15 source.css.less meta.property-list.less meta.property-list.less punctuation.separator.key-value.less
+16 source.css.less meta.property-list.less meta.property-list.less meta.property-value.less
+18 source.css.less meta.property-list.less meta.property-list.less meta.property-value.less constant.numeric.less
+20 source.css.less meta.property-list.less meta.property-list.less meta.property-value.less constant.numeric.less keyword.other.unit.less
+21 source.css.less meta.property-list.less meta.property-list.less punctuation.terminator.rule.less
+>		a { text-decoration: none;
+2 source.css.less meta.property-list.less meta.property-list.less
+3 source.css.less meta.property-list.less meta.property-list.less meta.selector.less entity.name.tag.less
+4 source.css.less meta.property-list.less meta.property-list.less meta.selector.less
+5 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less punctuation.definition.block.begin.less
+6 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less
+21 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less support.type.property-name.less
+22 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less punctuation.separator.key-value.less
+23 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-value.less
+27 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-value.less support.constant.property-value.less
+28 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less punctuation.terminator.rule.less
+>			&:hover { border-width: 1px }
+3 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less
+4 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.selector.less entity.other.attribute-name.parent.less punctuation.definition.entity.less
+5 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.selector.less meta.function-call.less punctuation.definition.entity.less
+10 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.selector.less meta.function-call.less entity.other.attribute-name.pseudo-class.less
+11 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.selector.less
+12 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less punctuation.definition.block.begin.less
+13 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less
+25 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less support.type.property-name.less
+26 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less punctuation.separator.key-value.less
+27 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-value.less
+28 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-value.less constant.numeric.less
+30 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-value.less constant.numeric.less keyword.other.unit.less
+31 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-list.less meta.property-value.less
+32 source.css.less meta.property-list.less meta.property-list.less meta.property-list.less punctuation.definition.block.end.less
+>		}
+2 source.css.less meta.property-list.less meta.property-list.less
+3 source.css.less meta.property-list.less meta.property-list.less punctuation.definition.block.end.less
+>	}
+1 source.css.less meta.property-list.less
+2 source.css.less meta.property-list.less punctuation.definition.block.end.less
+>}
+1 source.css.less punctuation.definition.block.end.less
+>
+0 source.css.less
+>@the-border: 1px;
+1 source.css.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less
+11 source.css.less meta.property-value.less variable.other.readwrite.less support.other.variable.less
+12 source.css.less meta.property-value.less punctuation.separator.key-value.less
+13 source.css.less meta.property-value.less meta.property-value.less
+14 source.css.less meta.property-value.less constant.numeric.less
+16 source.css.less meta.property-value.less constant.numeric.less keyword.other.unit.less
+17 source.css.less meta.property-value.less punctuation.terminator.rule.less
+>@base-color: #111;
+1 source.css.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less
+11 source.css.less meta.property-value.less variable.other.readwrite.less support.other.variable.less
+12 source.css.less meta.property-value.less punctuation.separator.key-value.less
+13 source.css.less meta.property-value.less meta.property-value.less
+14 source.css.less meta.property-value.less constant.other.color.rgb-value.less punctuation.definition.constant.less
+17 source.css.less meta.property-value.less constant.other.color.rgb-value.less
+18 source.css.less meta.property-value.less punctuation.terminator.rule.less
+>@red:        #842210;
+1 source.css.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less
+4 source.css.less meta.property-value.less variable.other.readwrite.less support.other.variable.less
+5 source.css.less meta.property-value.less punctuation.separator.key-value.less
+13 source.css.less meta.property-value.less meta.property-value.less
+14 source.css.less meta.property-value.less constant.other.color.rgb-value.less punctuation.definition.constant.less
+20 source.css.less meta.property-value.less constant.other.color.rgb-value.less
+21 source.css.less meta.property-value.less punctuation.terminator.rule.less
+>
+0 source.css.less
+>#header {
+1 source.css.less meta.selector.less entity.other.attribute-name.id.less punctuation.definition.entity.less
+7 source.css.less meta.selector.less entity.other.attribute-name.id.less
+8 source.css.less meta.selector.less
+9 source.css.less meta.property-list.less punctuation.definition.block.begin.less
+>	color: (@base-color * 3);
+1 source.css.less meta.property-list.less
+6 source.css.less meta.property-list.less support.type.property-name.less
+7 source.css.less meta.property-list.less punctuation.separator.key-value.less
+8 source.css.less meta.property-list.less meta.property-value.less
+9 source.css.less meta.property-list.less meta.property-value.less meta.group.less punctuation.definition.group.begin.less
+10 source.css.less meta.property-list.less meta.property-value.less meta.group.less variable.other.readwrite.less punctuation.definition.variable.less
+20 source.css.less meta.property-list.less meta.property-value.less meta.group.less variable.other.readwrite.less support.other.variable.less
+21 source.css.less meta.property-list.less meta.property-value.less meta.group.less
+22 source.css.less meta.property-list.less meta.property-value.less meta.group.less keyword.operator.arithmetic.less
+23 source.css.less meta.property-list.less meta.property-value.less meta.group.less
+24 source.css.less meta.property-list.less meta.property-value.less meta.group.less constant.numeric.less
+25 source.css.less meta.property-list.less meta.property-value.less meta.group.less punctuation.definition.group.end.less
+26 source.css.less meta.property-list.less punctuation.terminator.rule.less
+>	border-left: @the-border;
+1 source.css.less meta.property-list.less
+12 source.css.less meta.property-list.less support.type.property-name.less
+13 source.css.less meta.property-list.less punctuation.separator.key-value.less
+14 source.css.less meta.property-list.less meta.property-value.less
+15 source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less punctuation.definition.variable.less
+25 source.css.less meta.property-list.less meta.property-value.less variable.other.readwrite.less support.other.variable.less
+26 source.css.less meta.property-list.less punctuation.terminator.rule.less
+>	border-right: (@the-border * 2);
+1 source.css.less meta.property-list.less
+13 source.css.less meta.property-list.less support.type.property-name.less
+14 source.css.less meta.property-list.less punctuation.separator.key-value.less
+15 source.css.less meta.property-list.less meta.property-value.less
+16 source.css.less meta.property-list.less meta.property-value.less meta.group.less punctuation.definition.group.begin.less
+17 source.css.less meta.property-list.less meta.property-value.less meta.group.less variable.other.readwrite.less punctuation.definition.variable.less
+27 source.css.less meta.property-list.less meta.property-value.less meta.group.less variable.other.readwrite.less support.other.variable.less
+28 source.css.less meta.property-list.less meta.property-value.less meta.group.less
+29 source.css.less meta.property-list.less meta.property-value.less meta.group.less keyword.operator.arithmetic.less
+30 source.css.less meta.property-list.less meta.property-value.less meta.group.less
+31 source.css.less meta.property-list.less meta.property-value.less meta.group.less constant.numeric.less
+32 source.css.less meta.property-list.less meta.property-value.less meta.group.less punctuation.definition.group.end.less
+33 source.css.less meta.property-list.less punctuation.terminator.rule.less
+>}
+1 source.css.less punctuation.definition.block.end.less
+>
+0 source.css.less
+>#footer {
+1 source.css.less meta.selector.less entity.other.attribute-name.id.less punctuation.definition.entity.less
+7 source.css.less meta.selector.less entity.other.attribute-name.id.less
+8 source.css.less meta.selector.less
+9 source.css.less meta.property-list.less punctuation.definition.block.begin.less
+>	color: (@base-color + #003300);
+1 source.css.less meta.property-list.less
+6 source.css.less meta.property-list.less support.type.property-name.less
+7 source.css.less meta.property-list.less punctuation.separator.key-value.less
+8 source.css.less meta.property-list.less meta.property-value.less
+9 source.css.less meta.property-list.less meta.property-value.less meta.group.less punctuation.definition.group.begin.less
+10 source.css.less meta.property-list.less meta.property-value.less meta.group.less variable.other.readwrite.less punctuation.definition.variable.less
+20 source.css.less meta.property-list.less meta.property-value.less meta.group.less variable.other.readwrite.less support.other.variable.less
+21 source.css.less meta.property-list.less meta.property-value.less meta.group.less
+22 source.css.less meta.property-list.less meta.property-value.less meta.group.less keyword.operator.arithmetic.less
+24 source.css.less meta.property-list.less meta.property-value.less meta.group.less
+30 source.css.less meta.property-list.less meta.property-value.less meta.group.less constant.numeric.less
+31 source.css.less meta.property-list.less meta.property-value.less meta.group.less punctuation.definition.group.end.less
+32 source.css.less meta.property-list.less punctuation.terminator.rule.less
+>	border-color: desaturate(@red, 10%);
+1 source.css.less meta.property-list.less
+13 source.css.less meta.property-list.less support.type.property-name.less
+14 source.css.less meta.property-list.less punctuation.separator.key-value.less
+15 source.css.less meta.property-list.less meta.property-value.less
+25 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less support.function.color-operation.less
+26 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.definition.group.begin.less
+27 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less variable.other.readwrite.less punctuation.definition.variable.less
+30 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less variable.other.readwrite.less support.other.variable.less
+31 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.separator.less
+32 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less
+34 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less constant.numeric.less
+35 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less constant.numeric.less keyword.other.unit.less
+36 source.css.less meta.property-list.less meta.property-value.less meta.function-call.less punctuation.definition.group.end.less
+37 source.css.less meta.property-list.less punctuation.terminator.rule.less
+>}
+1 source.css.less punctuation.definition.block.end.less

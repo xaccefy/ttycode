@@ -1,0 +1,45 @@
+>FROM mcr.microsoft.com/devcontainers/base:ubuntu
+4 source.dockerfile keyword.other.special-method.dockerfile
+48 source.dockerfile
+>MAINTAINER Microsoft
+10 source.dockerfile keyword.other.special-method.dockerfile
+20 source.dockerfile
+>
+0 source.dockerfile
+>RUN apt-get install -y software-properties-common python
+3 source.dockerfile keyword.other.special-method.dockerfile
+56 source.dockerfile
+>RUN add-apt-repository ppa:chris-lea/node.js
+3 source.dockerfile keyword.other.special-method.dockerfile
+44 source.dockerfile
+>RUN echo "deb http://us.archive.ubuntu.com/ubuntu/ precise universe" >> /etc/apt/sources.list
+3 source.dockerfile keyword.other.special-method.dockerfile
+9 source.dockerfile
+68 source.dockerfile string.quoted.double.dockerfile
+93 source.dockerfile
+>RUN apt-get update
+3 source.dockerfile keyword.other.special-method.dockerfile
+18 source.dockerfile
+>RUN apt-get install -y nodejs
+3 source.dockerfile keyword.other.special-method.dockerfile
+29 source.dockerfile
+>#RUN apt-get install -y nodejs=0.6.12~dfsg1-1ubuntu1
+1 source.dockerfile comment.line.number-sign.dockerfile punctuation.definition.comment.dockerfile
+52 source.dockerfile comment.line.number-sign.dockerfile
+>RUN mkdir /var/www
+3 source.dockerfile keyword.other.special-method.dockerfile
+18 source.dockerfile
+>
+0 source.dockerfile
+>ADD app.js /var/www/app.js
+3 source.dockerfile keyword.other.special-method.dockerfile
+26 source.dockerfile
+>
+0 source.dockerfile
+>CMD ["/usr/bin/node", "/var/www/app.js"]
+3 source.dockerfile keyword.other.special-method.dockerfile
+5 source.dockerfile
+20 source.dockerfile string.quoted.double.dockerfile
+22 source.dockerfile
+39 source.dockerfile string.quoted.double.dockerfile
+40 source.dockerfile

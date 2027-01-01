@@ -1,0 +1,354 @@
+>.PHONY: all
+6 source.makefile meta.scope.target.makefile support.function.target.PHONY.makefile
+7 source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile
+11 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+>all: echo hello
+3 source.makefile meta.scope.target.makefile entity.name.function.target.makefile
+4 source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile
+15 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+>
+0 source.makefile
+>.PHONY: hello
+6 source.makefile meta.scope.target.makefile support.function.target.PHONY.makefile
+7 source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile
+13 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+>hello: main.o factorial.o \
+5 source.makefile meta.scope.target.makefile entity.name.function.target.makefile
+6 source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile
+26 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+27 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile constant.character.escape.continuation.makefile
+>       hello.o $(first) $($(filter second,second)) \
+15 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+17 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+22 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile variable.other.makefile
+23 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+24 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+26 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+28 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+34 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.filter.makefile
+41 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile string.interpolated.makefile meta.scope.function-call.makefile
+42 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile string.interpolated.makefile meta.scope.function-call.makefile punctuation.separator.delimeter.comma.makefile
+48 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile string.interpolated.makefile meta.scope.function-call.makefile
+49 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+50 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+51 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+52 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile constant.character.escape.continuation.makefile
+>       # This is a long \
+7 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile punctuation.whitespace.comment.leading.makefile
+8 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile comment.line.number-sign.makefile punctuation.definition.comment.makefile
+24 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile comment.line.number-sign.makefile
+25 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile comment.line.number-sign.makefile constant.character.escape.continuation.makefile
+>         comment inside prerequisites.
+38 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile comment.line.number-sign.makefile
+>	g++ main.o factorial.o hello.o -o hello
+40 source.makefile meta.scope.recipe.makefile
+>
+0 source.makefile
+># There are a building steps \
+1 source.makefile comment.line.number-sign.makefile punctuation.definition.comment.makefile
+29 source.makefile comment.line.number-sign.makefile
+30 source.makefile comment.line.number-sign.makefile constant.character.escape.continuation.makefile
+>	below. And the tab is at the beginning of this line.
+53 source.makefile comment.line.number-sign.makefile
+>
+0 source.makefile
+>main.o: main.cpp
+6 source.makefile meta.scope.target.makefile entity.name.function.target.makefile
+7 source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile
+16 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+>	g++ -c main.cpp
+16 source.makefile meta.scope.recipe.makefile
+>
+0 source.makefile
+>factorial.o: factorial.cpp
+11 source.makefile meta.scope.target.makefile entity.name.function.target.makefile
+12 source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile
+26 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+>	g++ -c factorial.cpp $(fake_variable)
+22 source.makefile meta.scope.recipe.makefile
+24 source.makefile meta.scope.recipe.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+37 source.makefile meta.scope.recipe.makefile string.interpolated.makefile variable.other.makefile
+38 source.makefile meta.scope.recipe.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+>
+0 source.makefile
+>hello.o: hello.cpp \
+7 source.makefile meta.scope.target.makefile entity.name.function.target.makefile
+8 source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile
+19 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+20 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile constant.character.escape.continuation.makefile
+>					$(Colorizing with tabs at the beginning of the second line of prerequisites)
+5 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+7 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+80 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile variable.other.makefile
+81 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+>	g++ -c hello.cpp -o $@
+21 source.makefile meta.scope.recipe.makefile
+23 source.makefile meta.scope.recipe.makefile variable.language.makefile
+>
+0 source.makefile
+>.PHONY: clean
+6 source.makefile meta.scope.target.makefile support.function.target.PHONY.makefile
+7 source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile
+13 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+>clean:
+5 source.makefile meta.scope.target.makefile entity.name.function.target.makefile
+6 source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile
+>	rm *o hello
+12 source.makefile meta.scope.recipe.makefile
+>
+0 source.makefile
+>.PHONY: var
+6 source.makefile meta.scope.target.makefile support.function.target.PHONY.makefile
+7 source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile
+11 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+>var:
+3 source.makefile meta.scope.target.makefile entity.name.function.target.makefile
+4 source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile
+>	# "$$" in a shell means to escape makefile's variable substitution.
+4 source.makefile meta.scope.recipe.makefile
+6 source.makefile meta.scope.recipe.makefile variable.language.makefile
+68 source.makefile meta.scope.recipe.makefile
+>	some_shell_var=$$(sed -nre 's/some regex with (group)/\1/p')
+16 source.makefile meta.scope.recipe.makefile
+18 source.makefile meta.scope.recipe.makefile variable.language.makefile
+61 source.makefile meta.scope.recipe.makefile
+>
+0 source.makefile
+>.PHONY: echo
+6 source.makefile meta.scope.target.makefile support.function.target.PHONY.makefile
+7 source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile
+12 source.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+>echo:
+4 source.makefile meta.scope.target.makefile entity.name.function.target.makefile
+5 source.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile
+>	echo "#" and '#' in quotes are not comments \
+45 source.makefile meta.scope.recipe.makefile
+46 source.makefile meta.scope.recipe.makefile constant.character.escape.continuation.makefile
+>		and '\' will be continued
+27 source.makefile meta.scope.recipe.makefile
+>	@echo Shell is not printed out, just a message.
+1 source.makefile meta.scope.recipe.makefile
+2 source.makefile meta.scope.recipe.makefile keyword.control.@.makefile
+48 source.makefile meta.scope.recipe.makefile
+>	@-+-+echo Error will be ignored here; invalidcommand
+1 source.makefile meta.scope.recipe.makefile
+6 source.makefile meta.scope.recipe.makefile keyword.control.@-+-+.makefile
+53 source.makefile meta.scope.recipe.makefile
+>	# And we can see variables are highlited as supposed to be:
+60 source.makefile meta.scope.recipe.makefile
+>	@echo '$(CC) $(shell echo "123") -o $@'
+1 source.makefile meta.scope.recipe.makefile
+2 source.makefile meta.scope.recipe.makefile keyword.control.@.makefile
+8 source.makefile meta.scope.recipe.makefile
+10 source.makefile meta.scope.recipe.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+12 source.makefile meta.scope.recipe.makefile string.interpolated.makefile variable.other.makefile
+13 source.makefile meta.scope.recipe.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+14 source.makefile meta.scope.recipe.makefile
+16 source.makefile meta.scope.recipe.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+21 source.makefile meta.scope.recipe.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.shell.makefile
+32 source.makefile meta.scope.recipe.makefile string.interpolated.makefile meta.scope.function-call.makefile
+33 source.makefile meta.scope.recipe.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+37 source.makefile meta.scope.recipe.makefile
+39 source.makefile meta.scope.recipe.makefile variable.language.makefile
+40 source.makefile meta.scope.recipe.makefile
+>	@-./point-and-slash-should-not-be-highlighted
+1 source.makefile meta.scope.recipe.makefile
+3 source.makefile meta.scope.recipe.makefile keyword.control.@-.makefile
+46 source.makefile meta.scope.recipe.makefile
+>
+0 source.makefile
+>define defined
+6 source.makefile meta.scope.conditional.makefile keyword.control.define.makefile
+7 source.makefile meta.scope.conditional.makefile
+14 source.makefile meta.scope.conditional.makefile variable.other.makefile
+>  $(info Checking existence of $(1) $(flavor $(1)))
+2 source.makefile meta.scope.conditional.makefile
+4 source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+8 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.info.makefile
+31 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile
+33 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+34 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile variable.other.makefile
+35 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+36 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile
+38 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+44 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.flavor.makefile
+45 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile
+47 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile variable.other.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+48 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile variable.other.makefile string.interpolated.makefile variable.other.makefile
+49 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile variable.other.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+50 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+51 source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+>  $(if $(filter undefined,$(flavor $(1))),0,1)
+2 source.makefile meta.scope.conditional.makefile
+4 source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+6 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.if.makefile
+7 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile
+9 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+15 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.filter.makefile
+25 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile
+26 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile punctuation.separator.delimeter.comma.makefile
+28 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+34 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.flavor.makefile
+35 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile
+37 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile variable.other.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+38 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile variable.other.makefile string.interpolated.makefile variable.other.makefile
+39 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile variable.other.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+40 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+41 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+42 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile punctuation.separator.delimeter.comma.makefile
+43 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile
+44 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile punctuation.separator.delimeter.comma.makefile
+45 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile
+46 source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+>endef
+5 source.makefile meta.scope.conditional.makefile keyword.control.override.makefile
+>
+0 source.makefile
+>ifeq ($(strip $(call defined,TOP_DIR)),0)
+4 source.makefile meta.scope.conditional.makefile keyword.control.ifeq.makefile
+6 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile
+8 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+13 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.strip.makefile
+14 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile
+16 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+20 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.call.makefile
+28 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile
+29 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile punctuation.separator.delimeter.comma.makefile
+36 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile
+37 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+38 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+39 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile punctuation.separator.delimeter.comma.makefile
+41 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile
+>  $(info TOP_DIR must be set before including paths.mk)
+2 source.makefile meta.scope.conditional.makefile
+4 source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+8 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.info.makefile
+54 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile
+55 source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+>endif
+5 source.makefile meta.scope.conditional.makefile keyword.control.endif.makefile
+>
+0 source.makefile
+>-include $(TOP_DIR)3rdparty.mk
+8 source.makefile keyword.control.include.makefile
+9 source.makefile
+11 source.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+18 source.makefile string.interpolated.makefile variable.other.makefile
+19 source.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+30 source.makefile
+>
+0 source.makefile
+>ifeq ($(strip $(call defined,CODIT_DIR)),0)
+4 source.makefile meta.scope.conditional.makefile keyword.control.ifeq.makefile
+6 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile
+8 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+13 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.strip.makefile
+14 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile
+16 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+20 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.call.makefile
+28 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile
+29 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile punctuation.separator.delimeter.comma.makefile
+38 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile meta.scope.function-call.makefile
+39 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+40 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+41 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile punctuation.separator.delimeter.comma.makefile
+43 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile
+>  $(info CODIT_DIR must be set in $(TOP_DIR)3rdparty.mk)
+2 source.makefile meta.scope.conditional.makefile
+4 source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+8 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.info.makefile
+34 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile
+36 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+43 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile variable.other.makefile
+44 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+55 source.makefile meta.scope.conditional.makefile string.interpolated.makefile meta.scope.function-call.makefile
+56 source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+>endif
+5 source.makefile meta.scope.conditional.makefile keyword.control.endif.makefile
+>
+0 source.makefile
+>CXXVER_GE480 := $(shell expr `$(CXX) -dumpversion | sed -e 's/\.\([0-9][0-9]\)/\1/g' -e 's/\.\([0-9]\)/0\1/g' -e 's/^[0-9]\{3,4\}$$/&00/'` \>= 40800)
+12 source.makefile variable.other.makefile
+13 source.makefile
+15 source.makefile punctuation.separator.key-value.makefile
+16 source.makefile
+18 source.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+23 source.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.shell.makefile
+30 source.makefile string.interpolated.makefile meta.scope.function-call.makefile
+32 source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+35 source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile variable.other.makefile
+36 source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+129 source.makefile string.interpolated.makefile meta.scope.function-call.makefile
+131 source.makefile string.interpolated.makefile meta.scope.function-call.makefile variable.language.makefile
+148 source.makefile string.interpolated.makefile meta.scope.function-call.makefile
+149 source.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+>
+0 source.makefile
+>ok := ok
+2 source.makefile variable.other.makefile
+3 source.makefile
+5 source.makefile punctuation.separator.key-value.makefile
+8 source.makefile
+>$(info Braces {} in parentheses ({}): ${ok})
+2 source.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+6 source.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.info.makefile
+38 source.makefile string.interpolated.makefile meta.scope.function-call.makefile
+40 source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+42 source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile variable.other.makefile
+43 source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+44 source.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+>${info Parentheses () in braces {()}: $(ok)}
+2 source.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+6 source.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.info.makefile
+38 source.makefile string.interpolated.makefile meta.scope.function-call.makefile
+40 source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+42 source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile variable.other.makefile
+43 source.makefile string.interpolated.makefile meta.scope.function-call.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+44 source.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+>
+0 source.makefile
+>ifeq ("${ok}", "skip")
+4 source.makefile meta.scope.conditional.makefile keyword.control.ifeq.makefile
+7 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile
+9 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+11 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile variable.other.makefile
+12 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+13 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile
+14 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile punctuation.separator.delimeter.comma.makefile
+22 source.makefile meta.scope.conditional.makefile meta.scope.condition.makefile
+>  $(ok))}
+2 source.makefile meta.scope.conditional.makefile
+4 source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+6 source.makefile meta.scope.conditional.makefile string.interpolated.makefile variable.other.makefile
+7 source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+9 source.makefile meta.scope.conditional.makefile
+>else ifeq ("${ok}", "skip")
+9 source.makefile meta.scope.conditional.makefile keyword.control.else.makefile
+12 source.makefile meta.scope.conditional.makefile
+14 source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+16 source.makefile meta.scope.conditional.makefile string.interpolated.makefile variable.other.makefile
+17 source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+18 source.makefile meta.scope.conditional.makefile
+19 source.makefile meta.scope.conditional.makefile punctuation.separator.delimeter.comma.makefile
+27 source.makefile meta.scope.conditional.makefile
+>  ${ok}})
+2 source.makefile meta.scope.conditional.makefile
+4 source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+6 source.makefile meta.scope.conditional.makefile string.interpolated.makefile variable.other.makefile
+7 source.makefile meta.scope.conditional.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+9 source.makefile meta.scope.conditional.makefile
+>else
+4 source.makefile meta.scope.conditional.makefile keyword.control.else.makefile
+>  $(info Else: ${ok})
+2 source.makefile meta.scope.conditional.makefile meta.scope.target.makefile
+4 source.makefile meta.scope.conditional.makefile meta.scope.target.makefile entity.name.function.target.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+8 source.makefile meta.scope.conditional.makefile meta.scope.target.makefile entity.name.function.target.makefile string.interpolated.makefile meta.scope.function-call.makefile support.function.info.makefile
+13 source.makefile meta.scope.conditional.makefile meta.scope.target.makefile entity.name.function.target.makefile string.interpolated.makefile meta.scope.function-call.makefile
+14 source.makefile meta.scope.conditional.makefile meta.scope.target.makefile punctuation.separator.key-value.makefile
+15 source.makefile meta.scope.conditional.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+17 source.makefile meta.scope.conditional.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+19 source.makefile meta.scope.conditional.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile variable.other.makefile
+20 source.makefile meta.scope.conditional.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile string.interpolated.makefile punctuation.definition.variable.makefile
+21 source.makefile meta.scope.conditional.makefile meta.scope.target.makefile meta.scope.prerequisites.makefile
+>endif
+5 source.makefile meta.scope.conditional.makefile keyword.control.endif.makefile

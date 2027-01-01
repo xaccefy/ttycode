@@ -1,0 +1,285 @@
+>/* C Program to find roots of a quadratic equation when coefficients are entered by user. */
+2 source.c comment.block.c punctuation.definition.comment.begin.c
+90 source.c comment.block.c
+92 source.c comment.block.c punctuation.definition.comment.end.c
+>/* Library function sqrt() computes the square root. */
+2 source.c comment.block.c punctuation.definition.comment.begin.c
+53 source.c comment.block.c
+55 source.c comment.block.c punctuation.definition.comment.end.c
+>
+0 source.c
+>#include <stdio.h>
+1 source.c meta.preprocessor.include.c keyword.control.directive.include.c punctuation.definition.directive.c
+8 source.c meta.preprocessor.include.c keyword.control.directive.include.c
+9 source.c meta.preprocessor.include.c
+10 source.c meta.preprocessor.include.c string.quoted.other.lt-gt.include.c punctuation.definition.string.begin.c
+17 source.c meta.preprocessor.include.c string.quoted.other.lt-gt.include.c
+18 source.c meta.preprocessor.include.c string.quoted.other.lt-gt.include.c punctuation.definition.string.end.c
+>#include <math.h> /* This is needed to use sqrt() function.*/
+1 source.c meta.preprocessor.include.c keyword.control.directive.include.c punctuation.definition.directive.c
+8 source.c meta.preprocessor.include.c keyword.control.directive.include.c
+9 source.c meta.preprocessor.include.c
+10 source.c meta.preprocessor.include.c string.quoted.other.lt-gt.include.c punctuation.definition.string.begin.c
+16 source.c meta.preprocessor.include.c string.quoted.other.lt-gt.include.c
+17 source.c meta.preprocessor.include.c string.quoted.other.lt-gt.include.c punctuation.definition.string.end.c
+18 source.c meta.preprocessor.include.c
+20 source.c comment.block.c punctuation.definition.comment.begin.c
+59 source.c comment.block.c
+61 source.c comment.block.c punctuation.definition.comment.end.c
+>int main()
+3 source.c storage.type.built-in.primitive.c
+4 source.c
+8 source.c meta.function.c meta.function.definition.parameters.c entity.name.function.c
+9 source.c meta.function.c meta.function.definition.parameters.c punctuation.section.parameters.begin.bracket.round.c
+10 source.c meta.function.c meta.function.definition.parameters.c punctuation.section.parameters.end.bracket.round.c
+>{
+1 source.c meta.block.c punctuation.section.block.begin.bracket.curly.c
+>  float a, b, c, determinant, r1,r2, real, imag;
+2 source.c meta.block.c
+7 source.c meta.block.c storage.type.built-in.primitive.c
+9 source.c meta.block.c
+10 source.c meta.block.c punctuation.separator.delimiter.c
+12 source.c meta.block.c
+13 source.c meta.block.c punctuation.separator.delimiter.c
+15 source.c meta.block.c
+16 source.c meta.block.c punctuation.separator.delimiter.c
+28 source.c meta.block.c
+29 source.c meta.block.c punctuation.separator.delimiter.c
+32 source.c meta.block.c
+33 source.c meta.block.c punctuation.separator.delimiter.c
+35 source.c meta.block.c
+36 source.c meta.block.c punctuation.separator.delimiter.c
+41 source.c meta.block.c
+42 source.c meta.block.c punctuation.separator.delimiter.c
+47 source.c meta.block.c
+48 source.c meta.block.c punctuation.terminator.statement.c
+>  printf("Enter coefficients a, b and c: ");
+2 source.c meta.block.c
+8 source.c meta.block.c meta.function-call.c entity.name.function.c
+9 source.c meta.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c
+10 source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.begin.c
+41 source.c meta.block.c meta.function-call.c string.quoted.double.c
+42 source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.end.c
+43 source.c meta.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c
+44 source.c meta.block.c punctuation.terminator.statement.c
+>  scanf("%f%f%f",&a,&b,&c);
+2 source.c meta.block.c
+7 source.c meta.block.c meta.function-call.c entity.name.function.c
+8 source.c meta.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c
+9 source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.begin.c
+15 source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c
+16 source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.end.c
+17 source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c
+18 source.c meta.block.c meta.function-call.c keyword.operator.c
+19 source.c meta.block.c meta.function-call.c
+20 source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c
+21 source.c meta.block.c meta.function-call.c keyword.operator.c
+22 source.c meta.block.c meta.function-call.c
+23 source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c
+24 source.c meta.block.c meta.function-call.c keyword.operator.c
+25 source.c meta.block.c meta.function-call.c
+26 source.c meta.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c
+27 source.c meta.block.c punctuation.terminator.statement.c
+>  determinant=b*b-4*a*c;
+13 source.c meta.block.c
+14 source.c meta.block.c keyword.operator.assignment.c
+15 source.c meta.block.c
+16 source.c meta.block.c keyword.operator.c
+17 source.c meta.block.c
+18 source.c meta.block.c keyword.operator.c
+19 source.c meta.block.c constant.numeric.decimal.c
+20 source.c meta.block.c keyword.operator.c
+21 source.c meta.block.c
+22 source.c meta.block.c keyword.operator.c
+23 source.c meta.block.c
+24 source.c meta.block.c punctuation.terminator.statement.c
+>  if (determinant>0)
+2 source.c meta.block.c
+4 source.c meta.block.c keyword.control.c
+5 source.c meta.block.c
+6 source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c
+17 source.c meta.block.c meta.parens.block.c
+18 source.c meta.block.c meta.parens.block.c keyword.operator.comparison.c
+19 source.c meta.block.c meta.parens.block.c constant.numeric.decimal.c
+20 source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c
+>  {
+2 source.c meta.block.c
+3 source.c meta.block.c punctuation.section.block.begin.bracket.curly.c
+>      r1= (-b+sqrt(determinant))/(2*a);
+8 source.c meta.block.c
+9 source.c meta.block.c keyword.operator.assignment.c
+10 source.c meta.block.c
+11 source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c
+12 source.c meta.block.c meta.parens.block.c keyword.operator.c
+13 source.c meta.block.c meta.parens.block.c
+14 source.c meta.block.c meta.parens.block.c keyword.operator.c
+18 source.c meta.block.c meta.parens.block.c meta.function-call.c entity.name.function.c
+19 source.c meta.block.c meta.parens.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c
+30 source.c meta.block.c meta.parens.block.c meta.function-call.c
+31 source.c meta.block.c meta.parens.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c
+32 source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c
+33 source.c meta.block.c keyword.operator.c
+34 source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c
+35 source.c meta.block.c meta.parens.block.c constant.numeric.decimal.c
+36 source.c meta.block.c meta.parens.block.c keyword.operator.c
+37 source.c meta.block.c meta.parens.block.c
+38 source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c
+39 source.c meta.block.c punctuation.terminator.statement.c
+>      r2= (-b-sqrt(determinant))/(2*a);
+8 source.c meta.block.c
+9 source.c meta.block.c keyword.operator.assignment.c
+10 source.c meta.block.c
+11 source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c
+12 source.c meta.block.c meta.parens.block.c keyword.operator.c
+13 source.c meta.block.c meta.parens.block.c
+14 source.c meta.block.c meta.parens.block.c keyword.operator.c
+18 source.c meta.block.c meta.parens.block.c meta.function-call.c entity.name.function.c
+19 source.c meta.block.c meta.parens.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c
+30 source.c meta.block.c meta.parens.block.c meta.function-call.c
+31 source.c meta.block.c meta.parens.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c
+32 source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c
+33 source.c meta.block.c keyword.operator.c
+34 source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c
+35 source.c meta.block.c meta.parens.block.c constant.numeric.decimal.c
+36 source.c meta.block.c meta.parens.block.c keyword.operator.c
+37 source.c meta.block.c meta.parens.block.c
+38 source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c
+39 source.c meta.block.c punctuation.terminator.statement.c
+>      printf("Roots are: %.2f and %.2f",r1 , r2);
+6 source.c meta.block.c
+12 source.c meta.block.c meta.function-call.c entity.name.function.c
+13 source.c meta.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c
+14 source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.begin.c
+25 source.c meta.block.c meta.function-call.c string.quoted.double.c
+29 source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c
+34 source.c meta.block.c meta.function-call.c string.quoted.double.c
+38 source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c
+39 source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.end.c
+40 source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c
+43 source.c meta.block.c meta.function-call.c
+44 source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c
+47 source.c meta.block.c meta.function-call.c
+48 source.c meta.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c
+49 source.c meta.block.c punctuation.terminator.statement.c
+>  }
+2 source.c meta.block.c
+3 source.c meta.block.c punctuation.section.block.end.bracket.curly.c
+>  else if (determinant==0)
+2 source.c meta.block.c
+6 source.c meta.block.c keyword.control.c
+7 source.c meta.block.c
+9 source.c meta.block.c keyword.control.c
+10 source.c meta.block.c
+11 source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c
+22 source.c meta.block.c meta.parens.block.c
+24 source.c meta.block.c meta.parens.block.c keyword.operator.comparison.c
+25 source.c meta.block.c meta.parens.block.c constant.numeric.decimal.c
+26 source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c
+>  {
+2 source.c meta.block.c
+3 source.c meta.block.c punctuation.section.block.begin.bracket.curly.c
+>    r1 = r2 = -b/(2*a);
+7 source.c meta.block.c
+8 source.c meta.block.c keyword.operator.assignment.c
+12 source.c meta.block.c
+13 source.c meta.block.c keyword.operator.assignment.c
+14 source.c meta.block.c
+15 source.c meta.block.c keyword.operator.c
+16 source.c meta.block.c
+17 source.c meta.block.c keyword.operator.c
+18 source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c
+19 source.c meta.block.c meta.parens.block.c constant.numeric.decimal.c
+20 source.c meta.block.c meta.parens.block.c keyword.operator.c
+21 source.c meta.block.c meta.parens.block.c
+22 source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c
+23 source.c meta.block.c punctuation.terminator.statement.c
+>    printf("Roots are: %.2f and %.2f", r1, r2);
+4 source.c meta.block.c
+10 source.c meta.block.c meta.function-call.c entity.name.function.c
+11 source.c meta.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c
+12 source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.begin.c
+23 source.c meta.block.c meta.function-call.c string.quoted.double.c
+27 source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c
+32 source.c meta.block.c meta.function-call.c string.quoted.double.c
+36 source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c
+37 source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.end.c
+38 source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c
+41 source.c meta.block.c meta.function-call.c
+42 source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c
+45 source.c meta.block.c meta.function-call.c
+46 source.c meta.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c
+47 source.c meta.block.c punctuation.terminator.statement.c
+>  }
+2 source.c meta.block.c
+3 source.c meta.block.c punctuation.section.block.end.bracket.curly.c
+>  else
+2 source.c meta.block.c
+6 source.c meta.block.c keyword.control.c
+>  {
+2 source.c meta.block.c
+3 source.c meta.block.c punctuation.section.block.begin.bracket.curly.c
+>    real= -b/(2*a);
+8 source.c meta.block.c
+9 source.c meta.block.c keyword.operator.assignment.c
+10 source.c meta.block.c
+11 source.c meta.block.c keyword.operator.c
+12 source.c meta.block.c
+13 source.c meta.block.c keyword.operator.c
+14 source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c
+15 source.c meta.block.c meta.parens.block.c constant.numeric.decimal.c
+16 source.c meta.block.c meta.parens.block.c keyword.operator.c
+17 source.c meta.block.c meta.parens.block.c
+18 source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c
+19 source.c meta.block.c punctuation.terminator.statement.c
+>    imag = sqrt(-determinant)/(2*a);
+9 source.c meta.block.c
+10 source.c meta.block.c keyword.operator.assignment.c
+11 source.c meta.block.c
+15 source.c meta.block.c meta.function-call.c entity.name.function.c
+16 source.c meta.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c
+17 source.c meta.block.c meta.function-call.c keyword.operator.c
+28 source.c meta.block.c meta.function-call.c
+29 source.c meta.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c
+30 source.c meta.block.c keyword.operator.c
+31 source.c meta.block.c meta.parens.block.c punctuation.section.parens.begin.bracket.round.c
+32 source.c meta.block.c meta.parens.block.c constant.numeric.decimal.c
+33 source.c meta.block.c meta.parens.block.c keyword.operator.c
+34 source.c meta.block.c meta.parens.block.c
+35 source.c meta.block.c meta.parens.block.c punctuation.section.parens.end.bracket.round.c
+36 source.c meta.block.c punctuation.terminator.statement.c
+>    printf("Roots are: %.2f+%.2fi and %.2f-%.2fi", real, imag, real, imag);
+4 source.c meta.block.c
+10 source.c meta.block.c meta.function-call.c entity.name.function.c
+11 source.c meta.block.c meta.function-call.c punctuation.section.arguments.begin.bracket.round.c
+12 source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.begin.c
+23 source.c meta.block.c meta.function-call.c string.quoted.double.c
+27 source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c
+28 source.c meta.block.c meta.function-call.c string.quoted.double.c
+32 source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c
+38 source.c meta.block.c meta.function-call.c string.quoted.double.c
+42 source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c
+43 source.c meta.block.c meta.function-call.c string.quoted.double.c
+47 source.c meta.block.c meta.function-call.c string.quoted.double.c constant.other.placeholder.c
+48 source.c meta.block.c meta.function-call.c string.quoted.double.c
+49 source.c meta.block.c meta.function-call.c string.quoted.double.c punctuation.definition.string.end.c
+50 source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c
+55 source.c meta.block.c meta.function-call.c
+56 source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c
+61 source.c meta.block.c meta.function-call.c
+62 source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c
+67 source.c meta.block.c meta.function-call.c
+68 source.c meta.block.c meta.function-call.c punctuation.separator.delimiter.c
+73 source.c meta.block.c meta.function-call.c
+74 source.c meta.block.c meta.function-call.c punctuation.section.arguments.end.bracket.round.c
+75 source.c meta.block.c punctuation.terminator.statement.c
+>  }
+2 source.c meta.block.c
+3 source.c meta.block.c punctuation.section.block.end.bracket.curly.c
+>  return 0;
+2 source.c meta.block.c
+8 source.c meta.block.c keyword.control.c
+9 source.c meta.block.c
+10 source.c meta.block.c constant.numeric.decimal.c
+11 source.c meta.block.c punctuation.terminator.statement.c
+>}
+1 source.c meta.block.c punctuation.section.block.end.bracket.curly.c

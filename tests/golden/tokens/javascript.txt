@@ -1,0 +1,395 @@
+>/*---------------------------------------------------------------------------------------------
+2 source.js comment.block.js punctuation.definition.comment.js
+95 source.js comment.block.js
+> *  Copyright (c) Microsoft Corporation. All rights reserved.
+61 source.js comment.block.js
+> *  Licensed under the MIT License. See License.txt in the project root for license information.
+96 source.js comment.block.js
+> *--------------------------------------------------------------------------------------------*/
+94 source.js comment.block.js
+96 source.js comment.block.js punctuation.definition.comment.js
+>
+0 source.js
+>var gulp = require('gulp');
+3 source.js meta.var.expr.js storage.type.js
+4 source.js meta.var.expr.js
+8 source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js
+9 source.js meta.var.expr.js meta.var-single-variable.expr.js
+10 source.js meta.var.expr.js keyword.operator.assignment.js
+11 source.js meta.var.expr.js
+18 source.js meta.var.expr.js meta.function-call.js entity.name.function.js
+19 source.js meta.var.expr.js meta.brace.round.js
+20 source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.begin.js
+24 source.js meta.var.expr.js string.quoted.single.js
+25 source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.end.js
+26 source.js meta.var.expr.js meta.brace.round.js
+27 source.js punctuation.terminator.statement.js
+>var tsb = require('../../../../build/lib/tsb');
+3 source.js meta.var.expr.js storage.type.js
+4 source.js meta.var.expr.js
+7 source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js
+8 source.js meta.var.expr.js meta.var-single-variable.expr.js
+9 source.js meta.var.expr.js keyword.operator.assignment.js
+10 source.js meta.var.expr.js
+17 source.js meta.var.expr.js meta.function-call.js entity.name.function.js
+18 source.js meta.var.expr.js meta.brace.round.js
+19 source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.begin.js
+44 source.js meta.var.expr.js string.quoted.single.js
+45 source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.end.js
+46 source.js meta.var.expr.js meta.brace.round.js
+47 source.js punctuation.terminator.statement.js
+>var util = require('./lib/util');
+3 source.js meta.var.expr.js storage.type.js
+4 source.js meta.var.expr.js
+8 source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js
+9 source.js meta.var.expr.js meta.var-single-variable.expr.js
+10 source.js meta.var.expr.js keyword.operator.assignment.js
+11 source.js meta.var.expr.js
+18 source.js meta.var.expr.js meta.function-call.js entity.name.function.js
+19 source.js meta.var.expr.js meta.brace.round.js
+20 source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.begin.js
+30 source.js meta.var.expr.js string.quoted.single.js
+31 source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.end.js
+32 source.js meta.var.expr.js meta.brace.round.js
+33 source.js punctuation.terminator.statement.js
+>var watcher = require('./lib/watch');
+3 source.js meta.var.expr.js storage.type.js
+4 source.js meta.var.expr.js
+11 source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js
+12 source.js meta.var.expr.js meta.var-single-variable.expr.js
+13 source.js meta.var.expr.js keyword.operator.assignment.js
+14 source.js meta.var.expr.js
+21 source.js meta.var.expr.js meta.function-call.js entity.name.function.js
+22 source.js meta.var.expr.js meta.brace.round.js
+23 source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.begin.js
+34 source.js meta.var.expr.js string.quoted.single.js
+35 source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.end.js
+36 source.js meta.var.expr.js meta.brace.round.js
+37 source.js punctuation.terminator.statement.js
+>var assign = require('object-assign');
+3 source.js meta.var.expr.js storage.type.js
+4 source.js meta.var.expr.js
+10 source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js
+11 source.js meta.var.expr.js meta.var-single-variable.expr.js
+12 source.js meta.var.expr.js keyword.operator.assignment.js
+13 source.js meta.var.expr.js
+20 source.js meta.var.expr.js meta.function-call.js entity.name.function.js
+21 source.js meta.var.expr.js meta.brace.round.js
+22 source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.begin.js
+35 source.js meta.var.expr.js string.quoted.single.js
+36 source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.end.js
+37 source.js meta.var.expr.js meta.brace.round.js
+38 source.js punctuation.terminator.statement.js
+>
+0 source.js
+>var compilation = tsb.create(assign({ verbose: true }, require('./tsconfig.json').compilerOptions));
+3 source.js meta.var.expr.js storage.type.js
+4 source.js meta.var.expr.js
+15 source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js
+16 source.js meta.var.expr.js meta.var-single-variable.expr.js
+17 source.js meta.var.expr.js keyword.operator.assignment.js
+18 source.js meta.var.expr.js
+21 source.js meta.var.expr.js meta.function-call.js variable.other.object.js
+22 source.js meta.var.expr.js meta.function-call.js punctuation.accessor.js
+28 source.js meta.var.expr.js meta.function-call.js entity.name.function.js
+29 source.js meta.var.expr.js meta.brace.round.js
+35 source.js meta.var.expr.js meta.function-call.js entity.name.function.js
+36 source.js meta.var.expr.js meta.brace.round.js
+37 source.js meta.var.expr.js meta.objectliteral.js punctuation.definition.block.js
+38 source.js meta.var.expr.js meta.objectliteral.js
+45 source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js
+46 source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js punctuation.separator.key-value.js
+47 source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js
+51 source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js constant.language.boolean.true.js
+52 source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js
+53 source.js meta.var.expr.js meta.objectliteral.js punctuation.definition.block.js
+54 source.js meta.var.expr.js punctuation.separator.comma.js
+55 source.js meta.var.expr.js
+62 source.js meta.var.expr.js meta.function-call.js entity.name.function.js
+63 source.js meta.var.expr.js meta.brace.round.js
+64 source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.begin.js
+79 source.js meta.var.expr.js string.quoted.single.js
+80 source.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.end.js
+81 source.js meta.var.expr.js meta.brace.round.js
+82 source.js meta.var.expr.js punctuation.accessor.js
+97 source.js meta.var.expr.js variable.other.property.js
+99 source.js meta.var.expr.js meta.brace.round.js
+100 source.js punctuation.terminator.statement.js
+>
+0 source.js
+>gulp.task('compile', function () {
+4 source.js meta.function-call.js variable.other.object.js
+5 source.js meta.function-call.js punctuation.accessor.js
+9 source.js meta.function-call.js entity.name.function.js
+10 source.js meta.brace.round.js
+11 source.js string.quoted.single.js punctuation.definition.string.begin.js
+18 source.js string.quoted.single.js
+19 source.js string.quoted.single.js punctuation.definition.string.end.js
+20 source.js punctuation.separator.comma.js
+21 source.js
+29 source.js meta.function.expression.js storage.type.function.js
+30 source.js meta.function.expression.js
+31 source.js meta.function.expression.js meta.parameters.js punctuation.definition.parameters.begin.js
+32 source.js meta.function.expression.js meta.parameters.js punctuation.definition.parameters.end.js
+33 source.js meta.function.expression.js
+34 source.js meta.function.expression.js meta.block.js punctuation.definition.block.js
+>	return gulp.src('**/*.ts', { base: '.' })
+1 source.js meta.function.expression.js meta.block.js
+7 source.js meta.function.expression.js meta.block.js keyword.control.flow.js
+8 source.js meta.function.expression.js meta.block.js
+12 source.js meta.function.expression.js meta.block.js meta.function-call.js variable.other.object.js
+13 source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js
+16 source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js
+17 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+18 source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.begin.js
+25 source.js meta.function.expression.js meta.block.js string.quoted.single.js
+26 source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.end.js
+27 source.js meta.function.expression.js meta.block.js punctuation.separator.comma.js
+28 source.js meta.function.expression.js meta.block.js
+29 source.js meta.function.expression.js meta.block.js meta.objectliteral.js punctuation.definition.block.js
+30 source.js meta.function.expression.js meta.block.js meta.objectliteral.js
+34 source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js
+35 source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js punctuation.separator.key-value.js
+36 source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js
+37 source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.begin.js
+38 source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js string.quoted.single.js
+39 source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.end.js
+40 source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js
+41 source.js meta.function.expression.js meta.block.js meta.objectliteral.js punctuation.definition.block.js
+42 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+>		.pipe(compilation())
+2 source.js meta.function.expression.js meta.block.js
+3 source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js
+7 source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js
+8 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+19 source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js
+22 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+>		.pipe(gulp.dest(''));
+2 source.js meta.function.expression.js meta.block.js
+3 source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js
+7 source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js
+8 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+12 source.js meta.function.expression.js meta.block.js meta.function-call.js variable.other.object.js
+13 source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js
+17 source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js
+18 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+19 source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.begin.js
+20 source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.end.js
+22 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+23 source.js meta.function.expression.js meta.block.js punctuation.terminator.statement.js
+>});
+1 source.js meta.function.expression.js meta.block.js punctuation.definition.block.js
+2 source.js meta.brace.round.js
+3 source.js punctuation.terminator.statement.js
+>
+0 source.js
+>gulp.task('watch', function () {
+4 source.js meta.function-call.js variable.other.object.js
+5 source.js meta.function-call.js punctuation.accessor.js
+9 source.js meta.function-call.js entity.name.function.js
+10 source.js meta.brace.round.js
+11 source.js string.quoted.single.js punctuation.definition.string.begin.js
+16 source.js string.quoted.single.js
+17 source.js string.quoted.single.js punctuation.definition.string.end.js
+18 source.js punctuation.separator.comma.js
+19 source.js
+27 source.js meta.function.expression.js storage.type.function.js
+28 source.js meta.function.expression.js
+29 source.js meta.function.expression.js meta.parameters.js punctuation.definition.parameters.begin.js
+30 source.js meta.function.expression.js meta.parameters.js punctuation.definition.parameters.end.js
+31 source.js meta.function.expression.js
+32 source.js meta.function.expression.js meta.block.js punctuation.definition.block.js
+>	var src = gulp.src('**/*.ts', { base: '.' });
+1 source.js meta.function.expression.js meta.block.js
+4 source.js meta.function.expression.js meta.block.js meta.var.expr.js storage.type.js
+5 source.js meta.function.expression.js meta.block.js meta.var.expr.js
+8 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js
+9 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js
+10 source.js meta.function.expression.js meta.block.js meta.var.expr.js keyword.operator.assignment.js
+11 source.js meta.function.expression.js meta.block.js meta.var.expr.js
+15 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.function-call.js variable.other.object.js
+16 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.function-call.js punctuation.accessor.js
+19 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.function-call.js entity.name.function.js
+20 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.brace.round.js
+21 source.js meta.function.expression.js meta.block.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.begin.js
+28 source.js meta.function.expression.js meta.block.js meta.var.expr.js string.quoted.single.js
+29 source.js meta.function.expression.js meta.block.js meta.var.expr.js string.quoted.single.js punctuation.definition.string.end.js
+30 source.js meta.function.expression.js meta.block.js meta.var.expr.js punctuation.separator.comma.js
+31 source.js meta.function.expression.js meta.block.js meta.var.expr.js
+32 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js punctuation.definition.block.js
+33 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js
+37 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js
+38 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js punctuation.separator.key-value.js
+39 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js meta.object.member.js
+40 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.begin.js
+41 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js meta.object.member.js string.quoted.single.js
+42 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.end.js
+43 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js meta.object.member.js
+44 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.objectliteral.js punctuation.definition.block.js
+45 source.js meta.function.expression.js meta.block.js meta.var.expr.js meta.brace.round.js
+46 source.js meta.function.expression.js meta.block.js punctuation.terminator.statement.js
+>
+0 source.js meta.function.expression.js meta.block.js
+>	return watcher('**/*.ts', { base: '.' })
+1 source.js meta.function.expression.js meta.block.js
+7 source.js meta.function.expression.js meta.block.js keyword.control.flow.js
+8 source.js meta.function.expression.js meta.block.js
+15 source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js
+16 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+17 source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.begin.js
+24 source.js meta.function.expression.js meta.block.js string.quoted.single.js
+25 source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.end.js
+26 source.js meta.function.expression.js meta.block.js punctuation.separator.comma.js
+27 source.js meta.function.expression.js meta.block.js
+28 source.js meta.function.expression.js meta.block.js meta.objectliteral.js punctuation.definition.block.js
+29 source.js meta.function.expression.js meta.block.js meta.objectliteral.js
+33 source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js
+34 source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js punctuation.separator.key-value.js
+35 source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js
+36 source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.begin.js
+37 source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js string.quoted.single.js
+38 source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.end.js
+39 source.js meta.function.expression.js meta.block.js meta.objectliteral.js meta.object.member.js
+40 source.js meta.function.expression.js meta.block.js meta.objectliteral.js punctuation.definition.block.js
+41 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+>		.pipe(util.incremental(compilation, src))
+2 source.js meta.function.expression.js meta.block.js
+3 source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js
+7 source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js
+8 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+12 source.js meta.function.expression.js meta.block.js meta.function-call.js variable.other.object.js
+13 source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js
+24 source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js
+25 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+36 source.js meta.function.expression.js meta.block.js variable.other.readwrite.js
+37 source.js meta.function.expression.js meta.block.js punctuation.separator.comma.js
+38 source.js meta.function.expression.js meta.block.js
+41 source.js meta.function.expression.js meta.block.js variable.other.readwrite.js
+43 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+>		.pipe(gulp.dest(''));
+2 source.js meta.function.expression.js meta.block.js
+3 source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js
+7 source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js
+8 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+12 source.js meta.function.expression.js meta.block.js meta.function-call.js variable.other.object.js
+13 source.js meta.function.expression.js meta.block.js meta.function-call.js punctuation.accessor.js
+17 source.js meta.function.expression.js meta.block.js meta.function-call.js entity.name.function.js
+18 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+19 source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.begin.js
+20 source.js meta.function.expression.js meta.block.js string.quoted.single.js punctuation.definition.string.end.js
+22 source.js meta.function.expression.js meta.block.js meta.brace.round.js
+23 source.js meta.function.expression.js meta.block.js punctuation.terminator.statement.js
+>});
+1 source.js meta.function.expression.js meta.block.js punctuation.definition.block.js
+2 source.js meta.brace.round.js
+3 source.js punctuation.terminator.statement.js
+>
+0 source.js
+>gulp.task('default', ['compile']);
+4 source.js meta.function-call.js variable.other.object.js
+5 source.js meta.function-call.js punctuation.accessor.js
+9 source.js meta.function-call.js entity.name.function.js
+10 source.js meta.brace.round.js
+11 source.js string.quoted.single.js punctuation.definition.string.begin.js
+18 source.js string.quoted.single.js
+19 source.js string.quoted.single.js punctuation.definition.string.end.js
+20 source.js punctuation.separator.comma.js
+21 source.js meta.array.literal.js
+22 source.js meta.array.literal.js meta.brace.square.js
+23 source.js meta.array.literal.js string.quoted.single.js punctuation.definition.string.begin.js
+30 source.js meta.array.literal.js string.quoted.single.js
+31 source.js meta.array.literal.js string.quoted.single.js punctuation.definition.string.end.js
+32 source.js meta.array.literal.js meta.brace.square.js
+33 source.js meta.brace.round.js
+34 source.js punctuation.terminator.statement.js
+>
+0 source.js
+>function cloneArray(arr) {
+8 source.js meta.function.js storage.type.function.js
+9 source.js meta.function.js
+19 source.js meta.function.js meta.definition.function.js entity.name.function.js
+20 source.js meta.function.js meta.parameters.js punctuation.definition.parameters.begin.js
+23 source.js meta.function.js meta.parameters.js variable.parameter.js
+24 source.js meta.function.js meta.parameters.js punctuation.definition.parameters.end.js
+25 source.js meta.function.js
+26 source.js meta.function.js meta.block.js punctuation.definition.block.js
+>	_.foo();
+1 source.js meta.function.js meta.block.js
+2 source.js meta.function.js meta.block.js meta.function-call.js variable.other.object.js
+3 source.js meta.function.js meta.block.js meta.function-call.js punctuation.accessor.js
+6 source.js meta.function.js meta.block.js meta.function-call.js entity.name.function.js
+8 source.js meta.function.js meta.block.js meta.brace.round.js
+9 source.js meta.function.js meta.block.js punctuation.terminator.statement.js
+>	var r = [];
+1 source.js meta.function.js meta.block.js
+4 source.js meta.function.js meta.block.js meta.var.expr.js storage.type.js
+5 source.js meta.function.js meta.block.js meta.var.expr.js
+6 source.js meta.function.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js
+7 source.js meta.function.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js
+8 source.js meta.function.js meta.block.js meta.var.expr.js keyword.operator.assignment.js
+9 source.js meta.function.js meta.block.js meta.var.expr.js meta.array.literal.js
+11 source.js meta.function.js meta.block.js meta.var.expr.js meta.array.literal.js meta.brace.square.js
+12 source.js meta.function.js meta.block.js punctuation.terminator.statement.js
+>	for (var i = 0, len = arr.length; i < len; i++) {
+1 source.js meta.function.js meta.block.js
+4 source.js meta.function.js meta.block.js keyword.control.loop.js
+5 source.js meta.function.js meta.block.js
+6 source.js meta.function.js meta.block.js meta.brace.round.js
+9 source.js meta.function.js meta.block.js meta.var.expr.js storage.type.js
+10 source.js meta.function.js meta.block.js meta.var.expr.js
+11 source.js meta.function.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js
+12 source.js meta.function.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js
+13 source.js meta.function.js meta.block.js meta.var.expr.js keyword.operator.assignment.js
+14 source.js meta.function.js meta.block.js meta.var.expr.js
+15 source.js meta.function.js meta.block.js meta.var.expr.js constant.numeric.decimal.js
+16 source.js meta.function.js meta.block.js meta.var.expr.js punctuation.separator.comma.js
+17 source.js meta.function.js meta.block.js meta.var.expr.js
+20 source.js meta.function.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js
+21 source.js meta.function.js meta.block.js meta.var.expr.js meta.var-single-variable.expr.js
+22 source.js meta.function.js meta.block.js meta.var.expr.js keyword.operator.assignment.js
+23 source.js meta.function.js meta.block.js meta.var.expr.js
+26 source.js meta.function.js meta.block.js meta.var.expr.js variable.other.object.js
+27 source.js meta.function.js meta.block.js meta.var.expr.js punctuation.accessor.js
+33 source.js meta.function.js meta.block.js meta.var.expr.js support.variable.property.js
+34 source.js meta.function.js meta.block.js punctuation.terminator.statement.js
+35 source.js meta.function.js meta.block.js
+36 source.js meta.function.js meta.block.js variable.other.readwrite.js
+37 source.js meta.function.js meta.block.js
+38 source.js meta.function.js meta.block.js keyword.operator.relational.js
+39 source.js meta.function.js meta.block.js
+42 source.js meta.function.js meta.block.js variable.other.readwrite.js
+43 source.js meta.function.js meta.block.js punctuation.terminator.statement.js
+44 source.js meta.function.js meta.block.js
+45 source.js meta.function.js meta.block.js variable.other.readwrite.js
+47 source.js meta.function.js meta.block.js keyword.operator.increment.js
+48 source.js meta.function.js meta.block.js meta.brace.round.js
+49 source.js meta.function.js meta.block.js
+50 source.js meta.function.js meta.block.js meta.block.js punctuation.definition.block.js
+>		r[i] = doClone(arr[i]);
+2 source.js meta.function.js meta.block.js meta.block.js
+3 source.js meta.function.js meta.block.js meta.block.js variable.other.readwrite.js
+4 source.js meta.function.js meta.block.js meta.block.js meta.array.literal.js meta.brace.square.js
+5 source.js meta.function.js meta.block.js meta.block.js meta.array.literal.js variable.other.readwrite.js
+6 source.js meta.function.js meta.block.js meta.block.js meta.array.literal.js meta.brace.square.js
+7 source.js meta.function.js meta.block.js meta.block.js
+8 source.js meta.function.js meta.block.js meta.block.js keyword.operator.assignment.js
+9 source.js meta.function.js meta.block.js meta.block.js
+16 source.js meta.function.js meta.block.js meta.block.js meta.function-call.js entity.name.function.js
+17 source.js meta.function.js meta.block.js meta.block.js meta.brace.round.js
+20 source.js meta.function.js meta.block.js meta.block.js variable.other.readwrite.js
+21 source.js meta.function.js meta.block.js meta.block.js meta.array.literal.js meta.brace.square.js
+22 source.js meta.function.js meta.block.js meta.block.js meta.array.literal.js variable.other.readwrite.js
+23 source.js meta.function.js meta.block.js meta.block.js meta.array.literal.js meta.brace.square.js
+24 source.js meta.function.js meta.block.js meta.block.js meta.brace.round.js
+25 source.js meta.function.js meta.block.js meta.block.js punctuation.terminator.statement.js
+>	}
+1 source.js meta.function.js meta.block.js meta.block.js
+2 source.js meta.function.js meta.block.js meta.block.js punctuation.definition.block.js
+>	return r;
+1 source.js meta.function.js meta.block.js
+7 source.js meta.function.js meta.block.js keyword.control.flow.js
+8 source.js meta.function.js meta.block.js
+9 source.js meta.function.js meta.block.js variable.other.readwrite.js
+10 source.js meta.function.js meta.block.js punctuation.terminator.statement.js
+>}
+1 source.js meta.function.js meta.block.js punctuation.definition.block.js

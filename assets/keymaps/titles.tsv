@@ -1,0 +1,295 @@
+actions.findWithSelection	Find with Selection
+agentSession.exitAgentSessionProjection	Chat: Exit Agent Session Projection
+agentsVoice.disconnect	Disconnect Voice Mode
+agentsVoice.pushToTalk	Voice Mode: Push to Talk
+chatEditor.action.accept	Chat: Keep Chat Edits
+chatEditor.action.acceptAllEdits	Chat: Keep All Chat Edits
+chatEditor.action.acceptHunk	Chat: Keep this Change
+chatEditor.action.navigateNext	Chat: Go to Next Chat Edit
+chatEditor.action.navigatePrevious	Chat: Go to Previous Chat Edit
+chatEditor.action.reject	Chat: Undo Chat Edits
+chatEditor.action.showAccessibleDiffView	Chat: Show Accessible Diff View for Chat Edits
+chatEditor.action.undoHunk	Chat: Undo this Change
+copyFilePath	File: Copy Path of Active File
+decreaseSearchEditorContextLines	Search Editor: Decrease Context Lines
+deleteAllLeft	Delete All Left
+deleteAllRight	Delete All Right
+editor.action.accessibilityHelp	Open Accessibility Help
+editor.action.accessibleDiffViewer.next	Accessible Diff Viewer: Go to Next Difference
+editor.action.accessibleDiffViewer.prev	Accessible Diff Viewer: Go to Previous Difference
+editor.action.accessibleView	Open Accessible View
+editor.action.accessibleViewAcceptInlineCompletion	Accept Inline Completion
+editor.action.accessibleViewDisableHint	Disable Accessible View Hint
+editor.action.accessibleViewGoToSymbol	Go To Symbol in Accessible View
+editor.action.accessibleViewNext	Show Next in Accessible View
+editor.action.accessibleViewPrevious	Show Previous in Accessible View
+editor.action.announceCursorPosition	Announce Cursor Position
+editor.action.autoFix	Auto Fix...
+editor.action.cancelSelectionAnchor	Cancel Selection Anchor
+editor.action.defineKeybinding	Define Keybinding
+editor.action.formatDocument.none	Format Document
+editor.action.goToBottomHover	Go To Bottom Hover
+editor.action.goToTopHover	Go To Top Hover
+editor.action.hideColorPicker	Hide the Color Picker
+editor.action.inPlaceReplace.down	Replace with Next Value
+editor.action.inPlaceReplace.up	Replace with Previous Value
+editor.action.inlineSuggest.acceptNextWord	Accept Next Word Of Inline Suggestion
+editor.action.inlineSuggest.commit	Accept Inline Suggestion
+editor.action.inlineSuggest.commitAlternativeAction	Accept Inline Suggestion Alternative Action
+editor.action.inlineSuggest.hide	Hide Inline Suggestion
+editor.action.inlineSuggest.jump	Jump to next inline edit
+editor.action.inlineSuggest.showNext	Show Next Inline Suggestion
+editor.action.inlineSuggest.showPrevious	Show Previous Inline Suggestion
+editor.action.insertColorWithStandaloneColorPicker	Insert Color with Standalone Color Picker
+editor.action.linkedEditing	Start Linked Editing
+editor.action.nextCommentedRangeAction	Comments: Go to Next Commented Range
+editor.action.nextCommentingRange	Comments: Go to Next Commenting Range
+editor.action.nextSelectionMatchFindAction	Find Next Selection
+editor.action.pageDownHover	Page Down Hover
+editor.action.pageUpHover	Page Up Hover
+editor.action.previousCommentedRangeAction	Comments: Go to Previous Commented Range
+editor.action.previousCommentingRange	Comments: Go to Previous Commenting Range
+editor.action.previousSelectionMatchFindAction	Find Previous Selection
+editor.action.scrollDownHover	Scroll Down Hover
+editor.action.scrollLeftHover	Scroll Left Hover
+editor.action.scrollRightHover	Scroll Right Hover
+editor.action.scrollUpHover	Scroll Up Hover
+editor.action.toggleScreenReaderAccessibilityMode	Toggle Screen Reader Accessibility Mode
+editor.action.toggleTabFocusMode	Toggle Tab Key Moves Focus
+editor.debug.action.closeExceptionWidget	Close Exception Widget
+editor.debug.action.showDebugHover	Debug: Show Hover
+editor.debug.action.toggleBreakpoint	Debug: Toggle Breakpoint
+editor.debug.action.toggleInlineBreakpoint	Debug: Inline Breakpoint
+editor.detectLanguage	Detect Language from Content
+editor.showCallHierarchy	Peek Call Hierarchy
+editor.toggleFoldRecursively	Toggle Fold Recursively
+expandLineSelection	Expand Line Selection
+extension.node-debug.startWithStopOnEntry	Debug: Start Debugging and Stop on Entry
+git.unstageSelectedRanges	Git: Unstage Selected Ranges
+increaseSearchEditorContextLines	Search Editor: Increase Context Lines
+inlayHints.stopReadingLineWithHint	Stop Inlay Hints Reading
+inlineChat.askInChat	Inline Chat: Ask in Chat
+inlineChat.focus	Inline Chat: Focus Input
+inlineChat.start	Inline Chat: Open Inline Chat
+inlineChat2.close	Inline Chat: Close
+inlineChat2.keep	Inline Chat: Keep
+interactive.history.focus	Interactive Window: Focus History
+markdown.togglePreview	Markdown: Toggle Preview
+mergeEditor.acceptMerge	Merge Editor: Complete Merge
+mergeEditor.toggleBetweenInputs	Merge Editor: Toggle Between Merge Editor Inputs
+multiDiffEditor.goToNextChange	Go to Next Change
+multiDiffEditor.goToPreviousChange	Go to Previous Change
+noteMultiCursor.deleteLeft	Notebook: Delete Left
+noteMultiCursor.deleteRight	Notebook: Delete Right
+noteMultiCursor.exit	Notebook: Exit Multi Cursor Mode
+notebook.addFindMatchToSelection	Notebook: Add Selection to Next Find Match
+notebook.cell.changeLanguage	Notebook: Change Cell Language
+notebook.cell.changeToCode	Notebook: Change Cell to Code
+notebook.cell.changeToMarkdown	Notebook: Change Cell to Markdown
+notebook.cell.clearOutputs	Notebook: Clear Cell Outputs
+notebook.cell.collapseCellInput	Notebook: Collapse Cell Input
+notebook.cell.collapseCellOutput	Notebook: Collapse Cell Output
+notebook.cell.copy	Notebook: Copy Cell
+notebook.cell.copyDown	Notebook: Copy Cell Down
+notebook.cell.copyUp	Notebook: Copy Cell Up
+notebook.cell.cursorPageDown	Notebook: Cell Cursor Page Down
+notebook.cell.cursorPageDownSelect	Notebook: Cell Cursor Page Down Select
+notebook.cell.cursorPageUp	Notebook: Cell Cursor Page Up
+notebook.cell.cursorPageUpSelect	Notebook: Cell Cursor Page Up Select
+notebook.cell.cut	Notebook: Cut Cell
+notebook.cell.delete	Notebook: Delete Cell
+notebook.cell.detectLanguage	Notebook: Accept Detected Language for Cell
+notebook.cell.edit	Notebook: Edit Cell
+notebook.cell.execute	Notebook: Execute Cell
+notebook.cell.executeAndInsertBelow	Notebook: Execute Notebook Cell and Insert Below
+notebook.cell.executeAndSelectBelow	Notebook: Execute Notebook Cell and Select Below
+notebook.cell.expandCellInput	Notebook: Expand Cell Input
+notebook.cell.expandCellOutput	Notebook: Expand Cell Output
+notebook.cell.focusInOutput	Notebook: Focus In Active Cell Output
+notebook.cell.focusOutOutput	Notebook: Focus Out Active Cell Output
+notebook.cell.insertCodeCellAbove	Notebook: Insert Code Cell Above
+notebook.cell.insertCodeCellBelow	Notebook: Insert Code Cell Below
+notebook.cell.joinAbove	Notebook: Join With Previous Cell
+notebook.cell.joinBelow	Notebook: Join With Next Cell
+notebook.cell.moveDown	Notebook: Move Cell Down
+notebook.cell.moveUp	Notebook: Move Cell Up
+notebook.cell.openFailureActions	Notebook: Show Cell Failure Actions
+notebook.cell.output.selectAll	Notebook: Select All
+notebook.cell.paste	Notebook: Paste Cell
+notebook.cell.pasteAbove	Notebook: Paste Cell Above
+notebook.cell.quitEdit	Notebook: Stop Editing Cell
+notebook.cell.split	Notebook: Split Cell
+notebook.cell.toggleOutputScrolling	Notebook: Toggle Scroll Cell Output
+notebook.centerActiveCell	Notebook: Center Active Cell
+notebook.commentSelectedCells	Notebook: Comment Selected Cells
+notebook.find	Notebook: Find in Notebook
+notebook.focusBottom	Notebook: Focus Last Cell
+notebook.focusNextEditor	Notebook: Focus Next Cell Editor
+notebook.focusPreviousEditor	Notebook: Focus Previous Cell Editor
+notebook.focusTop	Notebook: Focus First Cell
+notebook.fold	Notebook: Fold Cell
+notebook.format	Notebook: Format Notebook
+notebook.formatCell	Format Cell
+notebook.selectAllFindMatches	Notebook: Select All Occurrences of Find Match
+notebook.unfold	Notebook: Unfold Cell
+notification.acceptPrimaryAction	Notifications: Accept Notification Primary Action
+notifications.hideList	Notifications: Hide Notifications
+references-view.findReferences	References: Find All References
+references-view.next	Go to Next Reference
+references-view.prev	Go to Previous Reference
+references-view.showCallHierarchy	Calls: Show Call Hierarchy
+repl.action.acceptInput	Debug Console: Accept Input
+repl.focusLastItemExecuted	REPL: Focus Most Recent REPL Execution
+repl.input.focus	REPL: Focus Input Editor
+rerunSearchEditorSearch	Search Editor: Search Again
+search.action.cancel	Search: Cancel Search
+search.action.focusQueryEditorWidget	Search Editor: Focus Search Editor Input
+search.action.openInEditor	Search Editor: Open Results in Editor
+search.action.searchWithAI	Search: Search with AI
+search.searchEditor.action.deleteFileResults	Search Editor: Delete File Results
+selectAllSearchEditorMatches	Search Editor: Select All Matches
+settings.action.clearSearchResults	Preferences: Clear Settings Search Results
+settings.action.focusLevelUp	Preferences: Move Focus Up One Level
+settings.action.focusTOC	Preferences: Focus Settings Table of Contents
+settings.action.search	Preferences: Focus Settings Search
+settings.action.showContextMenu	Preferences: Show Setting Context Menu
+settings.action.toggleAiSearch	Preferences: Toggle AI Settings Search
+testing.cancelRun	Test: Cancel Test Run
+testing.coverage.goToNextMissedLine	Test: Go to Next Uncovered Line
+testing.coverage.goToPreviousMissedLine	Test: Go to Previous Uncovered Line
+testing.coverageAll	Test: Run All Tests with Coverage
+testing.coverageAtCursor	Test: Run Test at Cursor with Coverage
+testing.coverageCurrentFile	Test: Run Tests with Coverage in Current File
+testing.coverageLastRun	Test: Rerun Last Run with Coverage
+testing.debugAll	Test: Debug All Tests
+testing.debugAtCursor	Test: Debug Test at Cursor
+testing.debugCurrentFile	Test: Debug Tests in Current File
+testing.debugFailTests	Test: Debug Failed Tests
+testing.debugLastRun	Test: Debug Last Run
+testing.goToNextMessage	Test: Go to Next Test Failure
+testing.goToPreviousMessage	Test: Go to Previous Test Failure
+testing.openOutputPeek	Test: Peek Output
+testing.reRunFailTests	Test: Rerun Failed Tests
+testing.reRunLastRun	Test: Rerun Last Run
+testing.refreshTests	Test: Refresh Tests
+testing.runAll	Test: Run All Tests
+testing.runAtCursor	Test: Run Test at Cursor
+testing.runCurrentFile	Test: Run Tests in Current File
+testing.showMostRecentOutput	Test: Show Output
+testing.toggleInlineCoverage	Test: Toggle Inline Coverage
+testing.toggleInlineTestOutput	Test: Toggle Inline Test Output
+testing.toggleTestingPeekHistory	Test: Toggle Test History in Peek
+toggleSearchEditorCaseSensitive	Search Editor: Toggle Match Case
+toggleSearchEditorContextLines	Search Editor: Toggle Context Lines
+toggleSearchEditorRegex	Search Editor: Toggle Use Regular Expression
+toggleSearchEditorWholeWord	Search Editor: Toggle Match Whole Word
+welcome.goBack	Welcome: Go Back
+welcome.showNewFileEntries	Create: New File...
+workbench.action.addComment	Comments: Add Comment on Current Selection
+workbench.action.chat.focusConfirmation	Chat: Focus Chat Confirmation
+workbench.action.chat.focusQuestionCarousel	Chat: Chat: Toggle Focus Between Question and Input
+workbench.action.chat.focusQuestionCarouselTerminal	Chat: Chat: Focus Terminal from Question Carousel
+workbench.action.chat.focusTip	Chat: Chat: Toggle Focus Between Tip and Input
+workbench.action.chat.focusTodosView	Chat: Toggle Focus Between TODOs and Input
+workbench.action.chat.insertCodeBlock	Chat: Insert At Cursor
+workbench.action.chat.newChat	Chat: New Chat
+workbench.action.chat.nextCodeBlock	Chat: Next Code Block
+workbench.action.chat.nextFileTree	Chat: Next File Tree
+workbench.action.chat.nextQuestion	Chat: Chat: Next Question
+workbench.action.chat.nextUserPrompt	Chat: Next User Prompt
+workbench.action.chat.open	Chat: Open Chat
+workbench.action.chat.openagent	Chat: Open Chat (Agent)
+workbench.action.chat.previousCodeBlock	Chat: Previous Code Block
+workbench.action.chat.previousFileTree	Chat: Previous File Tree
+workbench.action.chat.previousQuestion	Chat: Chat: Previous Question
+workbench.action.chat.previousUserPrompt	Chat: Previous User Prompt
+workbench.action.chat.run.prompt	Chat: Run Prompt...
+workbench.action.chat.runInTerminal	Chat: Insert into Terminal
+workbench.action.chat.toggleThinkingContentAccessibleView	Chat: Toggle Thinking Content in Accessible View
+workbench.action.closeModalEditor	View: Close Modal Editor
+workbench.action.compareEditor.openSide	Open Active Diff Side
+workbench.action.copyEditorToNewWindow	View: Copy Editor into New Window
+workbench.action.debug.continue	Debug: Continue
+workbench.action.debug.disconnect	Debug: Disconnect
+workbench.action.debug.nextConsole	Debug: Focus Next Debug Console
+workbench.action.debug.pause	Debug: Pause
+workbench.action.debug.prevConsole	Debug: Focus Previous Debug Console
+workbench.action.debug.restart	Debug: Restart
+workbench.action.debug.run	Debug: Start Without Debugging
+workbench.action.debug.start	Debug: Start Debugging
+workbench.action.debug.stepInto	Debug: Step Into
+workbench.action.debug.stepIntoTarget	Debug: Step Into Target
+workbench.action.debug.stepOut	Debug: Step Out
+workbench.action.debug.stepOver	Debug: Step Over
+workbench.action.debug.stop	Debug: Stop
+workbench.action.editor.nextChange	Go to Next Change
+workbench.action.editor.previousChange	Go to Previous Change
+workbench.action.editorDictation.start	Voice: Start Dictation in Editor
+workbench.action.files.openFileFolder	File: Open...
+workbench.action.files.openFolderViaWorkspace	File: Open Folder...
+workbench.action.focusSideBar	View: Focus into Primary Side Bar
+workbench.action.joinEditorInGroup	View: Join Editor in Group
+workbench.action.keybindingsReference	Help: Keyboard Shortcuts Reference
+workbench.action.lastEditorInGroup	View: Open Last Editor in Group
+workbench.action.moveEditorLeftInGroup	View: Move Editor Left
+workbench.action.moveEditorRightInGroup	View: Move Editor Right
+workbench.action.newWindow	New Window
+workbench.action.nextEditorInGroup	View: Open Next Editor in Group
+workbench.action.openChat	Chat: New Chat Editor
+workbench.action.previousEditorInGroup	View: Open Previous Editor in Group
+workbench.action.quickOpenLeastRecentlyUsedEditorInGroup	View: Quick Open Least Recently Used Editor in Group
+workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup	View: Quick Open Previous Recently Used Editor in Group
+workbench.action.quickOpenSelectNext	Select Next in Quick Open
+workbench.action.quickOpenSelectPrevious	Select Previous in Quick Open
+workbench.action.remote.showMenu	Remote: Show Remote Menu
+workbench.action.restoreAuxiliaryBar	View: Restore Secondary Side Bar
+workbench.action.splitEditorInGroup	View: Split Editor in Group
+workbench.action.splitEditorOrthogonal	View: Split Editor Orthogonal
+workbench.action.terminal.accessibleBufferGoToNextCommand	Terminal: Accessible Buffer Go to Next Command
+workbench.action.terminal.accessibleBufferGoToPreviousCommand	Terminal: Accessible Buffer Go to Previous Command
+workbench.action.terminal.chat.close	Inline Chat: Close
+workbench.action.terminal.chat.focusMostRecentChatTerminalOutput	Chat: Focus Most Recent Terminal Output
+workbench.action.terminal.chat.insertCommand	Inline Chat: Insert Chat Command
+workbench.action.terminal.chat.insertFirstCommand	Inline Chat: Insert First Chat Command
+workbench.action.terminal.chat.runCommand	Inline Chat: Run Chat Command
+workbench.action.terminal.chat.runFirstCommand	Inline Chat: Run First Chat Command
+workbench.action.terminal.chat.start	Terminal: Open Inline Chat
+workbench.action.terminal.clearSelection	Terminal: Clear Selection
+workbench.action.terminal.copySelection	Terminal: Copy Selection
+workbench.action.terminal.findNext	Terminal: Find Next
+workbench.action.terminal.findPrevious	Terminal: Find Previous
+workbench.action.terminal.focusHover	Terminal: Focus Hover
+workbench.action.terminal.focusNextPane	Terminal: Focus Next Terminal in Terminal Group
+workbench.action.terminal.focusPreviousPane	Terminal: Focus Previous Terminal in Terminal Group
+workbench.action.terminal.focusTabs	Terminal: Focus Terminal Tabs View
+workbench.action.terminal.hideFind	Terminal: Hide Find
+workbench.action.terminal.killEditor	Terminal: Kill the Active Terminal in Editor Area
+workbench.action.terminal.newInNewWindow	Terminal: New Terminal Window
+workbench.action.terminal.paste	Terminal: Paste into Active Terminal
+workbench.action.terminal.pasteSelection	Terminal: Paste Selection into Active Terminal
+workbench.action.terminal.resizePaneDown	Terminal: Resize Terminal Down
+workbench.action.terminal.resizePaneUp	Terminal: Resize Terminal Up
+workbench.action.terminal.scrollDown	Terminal: Scroll Down (Line)
+workbench.action.terminal.scrollDownPage	Terminal: Scroll Down (Page)
+workbench.action.terminal.scrollToBottom	Terminal: Scroll to Bottom
+workbench.action.terminal.scrollToBottomAccessibleView	Terminal: Scroll to Accessible View Bottom
+workbench.action.terminal.scrollToTop	Terminal: Scroll to Top
+workbench.action.terminal.scrollToTopAccessibleView	Terminal: Scroll to Accessible View Top
+workbench.action.terminal.scrollUp	Terminal: Scroll Up (Line)
+workbench.action.terminal.scrollUpPage	Terminal: Scroll Up (Page)
+workbench.action.terminal.searchWorkspace	Terminal: Search Workspace
+workbench.action.terminal.selectAll	Terminal: Select All
+workbench.action.terminal.sendSequence	Terminal: Send Sequence
+workbench.action.terminal.showQuickFixes	Terminal: Show Terminal Quick Fixes
+workbench.action.terminal.sizeToContentWidth	Terminal: Toggle Size to Content Width
+workbench.action.terminal.toggleFindCaseSensitive	Terminal: Toggle Find Using Case Sensitive
+workbench.action.terminal.toggleFindRegex	Terminal: Toggle Find Using Regex
+workbench.action.terminal.toggleFindWholeWord	Terminal: Toggle Find Using Whole Word
+workbench.action.toggleAuxiliaryBar	View: Toggle Secondary Side Bar Visibility
+workbench.action.toggleFullScreen	View: Toggle Full Screen
+workbench.actions.menubar.focus	Focus Application Menu
+workbench.debug.action.toggleRepl	View: Toggle Debug Console
+workbench.debug.panel.action.clearReplAction	Clear Console
+workbench.files.action.focusOpenEditorsView	Explorer: Focus on Open Editors View
+workbench.panel.chat	View: Toggle Chat
+workbench.view.debug	View: Show Run and Debug

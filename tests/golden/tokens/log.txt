@@ -1,0 +1,78 @@
+>[2017-12-21 12:47:29.584] [renderer1] [trace] CommandService#executeCommand workbench.view.explorer
+1 text.log
+11 text.log comment log.date
+12 text.log
+24 text.log comment log.date
+39 text.log
+44 text.log comment log.verbose
+76 text.log
+99 text.log constant.language log.constant
+>[2017-12-21 12:47:29.614] [renderer1] [trace] CommandService#executeCommand setContext
+1 text.log
+11 text.log comment log.date
+12 text.log
+24 text.log comment log.date
+39 text.log
+44 text.log comment log.verbose
+86 text.log
+>[2017-12-21 12:47:29.632] [renderer1] [trace] SCMService#registerSCMProvider
+1 text.log
+11 text.log comment log.date
+12 text.log
+24 text.log comment log.date
+39 text.log
+44 text.log comment log.verbose
+76 text.log
+>[2017-12-21 12:47:29.636] [renderer1] [trace] CommandService#executeCommand setContext
+1 text.log
+11 text.log comment log.date
+12 text.log
+24 text.log comment log.date
+39 text.log
+44 text.log comment log.verbose
+86 text.log
+>[2017-12-21 12:47:32.164] [renderer1] [trace] CommandService#executeCommand workbench.action.showCommands
+1 text.log
+11 text.log comment log.date
+12 text.log
+24 text.log comment log.date
+39 text.log
+44 text.log comment log.verbose
+76 text.log
+105 text.log constant.language log.constant
+>[2017-12-21 12:47:33.122] [renderer1] [trace] CommandService#executeCommand workbench.action.openLogFile
+1 text.log
+11 text.log comment log.date
+12 text.log
+24 text.log comment log.date
+39 text.log
+44 text.log comment log.verbose
+76 text.log
+104 text.log constant.language log.constant
+>[2017-12-21 12:47:34.249] [renderer1] [trace] CommandService#executeCommand workbench.action.openLogViewer
+1 text.log
+11 text.log comment log.date
+12 text.log
+24 text.log comment log.date
+39 text.log
+44 text.log comment log.verbose
+76 text.log
+106 text.log constant.language log.constant
+>[2017-12-21 12:47:48.078] [renderer1] [trace] CommandService#executeCommand workbench.action.showCommands
+1 text.log
+11 text.log comment log.date
+12 text.log
+24 text.log comment log.date
+39 text.log
+44 text.log comment log.verbose
+76 text.log
+105 text.log constant.language log.constant
+>[2017-12-21 12:47:49.294] [renderer1] [trace] CommandService#executeCommand workbench.action.reloadWindow
+1 text.log
+11 text.log comment log.date
+12 text.log
+24 text.log comment log.date
+39 text.log
+44 text.log comment log.verbose
+76 text.log
+105 text.log constant.language log.constant

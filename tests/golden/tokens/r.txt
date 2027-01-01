@@ -1,0 +1,122 @@
+># © Microsoft. All rights reserved.
+1 source.r comment.line.number-sign.r punctuation.definition.comment.r
+36 source.r comment.line.number-sign.r
+>
+0 source.r
+>#' Add together two numbers.
+2 source.r comment.line.roxygen.r punctuation.definition.comment.r
+28 source.r comment.line.roxygen.r
+>#'
+2 source.r comment.line.roxygen.r punctuation.definition.comment.r
+>#' @param x A number.
+2 source.r comment.line.roxygen.r punctuation.definition.comment.r
+3 source.r comment.line.roxygen.r
+9 source.r comment.line.roxygen.r keyword.other.r
+10 source.r comment.line.roxygen.r
+11 source.r comment.line.roxygen.r variable.parameter.r
+21 source.r comment.line.roxygen.r
+>#' @param y A number.
+2 source.r comment.line.roxygen.r punctuation.definition.comment.r
+3 source.r comment.line.roxygen.r
+9 source.r comment.line.roxygen.r keyword.other.r
+10 source.r comment.line.roxygen.r
+11 source.r comment.line.roxygen.r variable.parameter.r
+21 source.r comment.line.roxygen.r
+>#' @return The sum of \code{x} and \code{y}.
+2 source.r comment.line.roxygen.r punctuation.definition.comment.r
+3 source.r comment.line.roxygen.r
+10 source.r comment.line.roxygen.r keyword.other.r
+44 source.r comment.line.roxygen.r
+>#' @examples
+2 source.r comment.line.roxygen.r punctuation.definition.comment.r
+3 source.r comment.line.roxygen.r
+12 source.r comment.line.roxygen.r keyword.other.r
+>#' add(1, 1)
+2 source.r comment.line.roxygen.r punctuation.definition.comment.r
+12 source.r comment.line.roxygen.r
+>#' add(10, 1)
+2 source.r comment.line.roxygen.r punctuation.definition.comment.r
+13 source.r comment.line.roxygen.r
+>add <- function(x, y) {
+3 source.r meta.function.r entity.name.function.r
+4 source.r meta.function.r
+6 source.r meta.function.r keyword.operator.assignment.r
+7 source.r meta.function.r
+15 source.r meta.function.r keyword.control.r
+16 source.r meta.function.r punctuation.definition.parameters.begin.r
+17 source.r meta.function.r meta.function.parameters.r variable.parameter.function.language.r
+18 source.r meta.function.r meta.function.parameters.r punctuation.separator.parameters.r
+19 source.r meta.function.r meta.function.parameters.r
+20 source.r meta.function.r meta.function.parameters.r variable.parameter.function.language.r
+21 source.r meta.function.r punctuation.definition.parameters.end.r
+22 source.r
+23 source.r punctuation.section.block.begin.bracket.curly.r
+>  x + y
+4 source.r
+5 source.r keyword.operator.arithmetic.r
+7 source.r
+>}
+1 source.r punctuation.section.block.end.bracket.curly.r
+>
+0 source.r
+>add(1, -2, 2.0)
+3 source.r meta.function-call.r
+4 source.r meta.function-call.r punctuation.definition.arguments.begin.r
+5 source.r meta.function-call.r meta.function-call.arguments.r constant.numeric.float.decimal.r
+6 source.r meta.function-call.r meta.function-call.arguments.r punctuation.separator.parameters.r
+7 source.r meta.function-call.r meta.function-call.arguments.r
+8 source.r meta.function-call.r meta.function-call.arguments.r keyword.operator.arithmetic.r
+9 source.r meta.function-call.r meta.function-call.arguments.r constant.numeric.float.decimal.r
+10 source.r meta.function-call.r meta.function-call.arguments.r punctuation.separator.parameters.r
+11 source.r meta.function-call.r meta.function-call.arguments.r
+14 source.r meta.function-call.r meta.function-call.arguments.r constant.numeric.float.decimal.r
+15 source.r meta.function-call.r punctuation.definition.arguments.end.r
+>add(1.0e10, 2.0e10)
+3 source.r meta.function-call.r
+4 source.r meta.function-call.r punctuation.definition.arguments.begin.r
+10 source.r meta.function-call.r meta.function-call.arguments.r constant.numeric.float.decimal.r
+11 source.r meta.function-call.r meta.function-call.arguments.r punctuation.separator.parameters.r
+12 source.r meta.function-call.r meta.function-call.arguments.r
+18 source.r meta.function-call.r meta.function-call.arguments.r constant.numeric.float.decimal.r
+19 source.r meta.function-call.r punctuation.definition.arguments.end.r
+>
+0 source.r
+>paste("one", NULL)
+5 source.r meta.function-call.r support.function.r
+6 source.r meta.function-call.r punctuation.definition.arguments.begin.r
+7 source.r meta.function-call.r meta.function-call.arguments.r string.quoted.double.r punctuation.definition.string.begin.r
+10 source.r meta.function-call.r meta.function-call.arguments.r string.quoted.double.r
+11 source.r meta.function-call.r meta.function-call.arguments.r string.quoted.double.r punctuation.definition.string.end.r
+12 source.r meta.function-call.r meta.function-call.arguments.r punctuation.separator.parameters.r
+13 source.r meta.function-call.r meta.function-call.arguments.r
+17 source.r meta.function-call.r meta.function-call.arguments.r constant.language.r
+18 source.r meta.function-call.r punctuation.definition.arguments.end.r
+>paste(NA, 'two')
+5 source.r meta.function-call.r support.function.r
+6 source.r meta.function-call.r punctuation.definition.arguments.begin.r
+8 source.r meta.function-call.r meta.function-call.arguments.r constant.language.r
+9 source.r meta.function-call.r meta.function-call.arguments.r punctuation.separator.parameters.r
+10 source.r meta.function-call.r meta.function-call.arguments.r
+11 source.r meta.function-call.r meta.function-call.arguments.r string.quoted.single.r punctuation.definition.string.begin.r
+14 source.r meta.function-call.r meta.function-call.arguments.r string.quoted.single.r
+15 source.r meta.function-call.r meta.function-call.arguments.r string.quoted.single.r punctuation.definition.string.end.r
+16 source.r meta.function-call.r punctuation.definition.arguments.end.r
+>
+0 source.r
+>paste("multi-
+5 source.r meta.function-call.r support.function.r
+6 source.r meta.function-call.r punctuation.definition.arguments.begin.r
+7 source.r meta.function-call.r meta.function-call.arguments.r string.quoted.double.r punctuation.definition.string.begin.r
+13 source.r meta.function-call.r meta.function-call.arguments.r string.quoted.double.r
+>      line",
+10 source.r meta.function-call.r meta.function-call.arguments.r string.quoted.double.r
+11 source.r meta.function-call.r meta.function-call.arguments.r string.quoted.double.r punctuation.definition.string.end.r
+12 source.r meta.function-call.r meta.function-call.arguments.r punctuation.separator.parameters.r
+>      'multi-
+6 source.r meta.function-call.r meta.function-call.arguments.r
+7 source.r meta.function-call.r meta.function-call.arguments.r string.quoted.single.r punctuation.definition.string.begin.r
+13 source.r meta.function-call.r meta.function-call.arguments.r string.quoted.single.r
+>      line')
+10 source.r meta.function-call.r meta.function-call.arguments.r string.quoted.single.r
+11 source.r meta.function-call.r meta.function-call.arguments.r string.quoted.single.r punctuation.definition.string.end.r
+12 source.r meta.function-call.r punctuation.definition.arguments.end.r

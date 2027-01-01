@@ -1,0 +1,182 @@
+>"""
+3 source.coffee string.quoted.double.heredoc.coffee punctuation.definition.string.begin.coffee
+>A CoffeeScript sample.
+22 source.coffee string.quoted.double.heredoc.coffee
+>"""
+3 source.coffee string.quoted.double.heredoc.coffee punctuation.definition.string.end.coffee
+>
+0 source.coffee
+>class Vehicle
+5 source.coffee meta.class.coffee storage.type.class.coffee
+6 source.coffee meta.class.coffee
+13 source.coffee meta.class.coffee entity.name.type.class.coffee
+>  constructor: (@name) =>
+2 source.coffee
+13 source.coffee meta.function.coffee entity.name.function.coffee
+14 source.coffee meta.function.coffee keyword.operator.assignment.coffee
+15 source.coffee meta.function.coffee
+16 source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.begin.bracket.round.coffee
+21 source.coffee meta.function.coffee meta.parameters.coffee variable.parameter.function.readwrite.instance.coffee
+22 source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.end.bracket.round.coffee
+23 source.coffee meta.function.coffee
+25 source.coffee meta.function.coffee storage.type.function.coffee
+>
+0 source.coffee
+>  drive: () =>
+2 source.coffee
+7 source.coffee meta.function.coffee entity.name.function.coffee
+8 source.coffee meta.function.coffee keyword.operator.assignment.coffee
+9 source.coffee meta.function.coffee
+10 source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.begin.bracket.round.coffee
+11 source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.end.bracket.round.coffee
+12 source.coffee meta.function.coffee
+14 source.coffee meta.function.coffee storage.type.function.coffee
+>    alert "Drive #{@name}"
+4 source.coffee
+9 source.coffee meta.function-call.coffee entity.name.function.coffee
+10 source.coffee meta.function-call.coffee
+11 source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee punctuation.definition.string.begin.coffee
+17 source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee
+19 source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee source.coffee.embedded.source punctuation.section.embedded.coffee
+24 source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee source.coffee.embedded.source variable.other.readwrite.instance.coffee
+25 source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee source.coffee.embedded.source punctuation.section.embedded.coffee
+26 source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee punctuation.definition.string.end.coffee
+>
+0 source.coffee
+>class Car extends Vehicle
+5 source.coffee meta.class.coffee storage.type.class.coffee
+6 source.coffee meta.class.coffee
+9 source.coffee meta.class.coffee entity.name.type.class.coffee
+10 source.coffee meta.class.coffee
+17 source.coffee meta.class.coffee keyword.control.inheritance.coffee
+18 source.coffee meta.class.coffee
+25 source.coffee meta.class.coffee entity.other.inherited-class.coffee
+>  drive: () =>
+2 source.coffee
+7 source.coffee meta.function.coffee entity.name.function.coffee
+8 source.coffee meta.function.coffee keyword.operator.assignment.coffee
+9 source.coffee meta.function.coffee
+10 source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.begin.bracket.round.coffee
+11 source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.end.bracket.round.coffee
+12 source.coffee meta.function.coffee
+14 source.coffee meta.function.coffee storage.type.function.coffee
+>    alert "Driving #{@name}"
+4 source.coffee
+9 source.coffee meta.function-call.coffee entity.name.function.coffee
+10 source.coffee meta.function-call.coffee
+11 source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee punctuation.definition.string.begin.coffee
+19 source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee
+21 source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee source.coffee.embedded.source punctuation.section.embedded.coffee
+26 source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee source.coffee.embedded.source variable.other.readwrite.instance.coffee
+27 source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee source.coffee.embedded.source punctuation.section.embedded.coffee
+28 source.coffee meta.function-call.coffee meta.arguments.coffee string.quoted.double.coffee punctuation.definition.string.end.coffee
+>
+0 source.coffee
+>c = new Car "Volvo"
+1 source.coffee variable.assignment.coffee
+2 source.coffee
+3 source.coffee keyword.operator.assignment.coffee
+4 source.coffee
+7 source.coffee meta.class.instance.constructor.coffee keyword.operator.new.coffee
+8 source.coffee meta.class.instance.constructor.coffee
+11 source.coffee meta.class.instance.constructor.coffee entity.name.type.instance.coffee
+12 source.coffee
+13 source.coffee string.quoted.double.coffee punctuation.definition.string.begin.coffee
+18 source.coffee string.quoted.double.coffee
+19 source.coffee string.quoted.double.coffee punctuation.definition.string.end.coffee
+>
+0 source.coffee
+>while onTheRoad()
+5 source.coffee keyword.control.coffee
+6 source.coffee
+15 source.coffee meta.function-call.coffee entity.name.function.coffee
+16 source.coffee meta.function-call.coffee meta.arguments.coffee punctuation.definition.arguments.begin.bracket.round.coffee
+17 source.coffee meta.function-call.coffee meta.arguments.coffee punctuation.definition.arguments.end.bracket.round.coffee
+>  c.drive()
+2 source.coffee
+3 source.coffee variable.other.object.coffee
+4 source.coffee meta.method-call.coffee punctuation.separator.method.period.coffee
+9 source.coffee meta.method-call.coffee entity.name.function.coffee
+10 source.coffee meta.method-call.coffee meta.arguments.coffee punctuation.definition.arguments.begin.bracket.round.coffee
+11 source.coffee meta.method-call.coffee meta.arguments.coffee punctuation.definition.arguments.end.bracket.round.coffee
+>
+0 source.coffee
+>vehicles = (new Car for i in [1..100])
+8 source.coffee variable.assignment.coffee
+9 source.coffee
+10 source.coffee keyword.operator.assignment.coffee
+11 source.coffee
+12 source.coffee meta.brace.round.coffee
+15 source.coffee meta.class.instance.constructor.coffee keyword.operator.new.coffee
+16 source.coffee meta.class.instance.constructor.coffee
+19 source.coffee meta.class.instance.constructor.coffee entity.name.type.instance.coffee
+20 source.coffee
+23 source.coffee keyword.control.coffee
+26 source.coffee
+28 source.coffee keyword.control.coffee
+29 source.coffee
+30 source.coffee punctuation.definition.array.begin.bracket.square.coffee
+31 source.coffee constant.numeric.decimal.coffee
+33 source.coffee keyword.operator.slice.inclusive.coffee
+36 source.coffee constant.numeric.decimal.coffee
+37 source.coffee punctuation.definition.array.end.bracket.square.coffee
+38 source.coffee meta.brace.round.coffee
+>
+0 source.coffee
+>startRace = (vehicles) -> [vehicle.drive() for vehicle in vehicles]
+9 source.coffee meta.function.coffee entity.name.function.coffee
+10 source.coffee meta.function.coffee
+11 source.coffee meta.function.coffee keyword.operator.assignment.coffee
+12 source.coffee meta.function.coffee
+13 source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.begin.bracket.round.coffee
+21 source.coffee meta.function.coffee meta.parameters.coffee variable.parameter.function.coffee
+22 source.coffee meta.function.coffee meta.parameters.coffee punctuation.definition.parameters.end.bracket.round.coffee
+23 source.coffee meta.function.coffee
+25 source.coffee meta.function.coffee storage.type.function.coffee
+26 source.coffee
+27 source.coffee punctuation.definition.array.begin.bracket.square.coffee
+34 source.coffee variable.other.object.coffee
+35 source.coffee meta.method-call.coffee punctuation.separator.method.period.coffee
+40 source.coffee meta.method-call.coffee entity.name.function.coffee
+41 source.coffee meta.method-call.coffee meta.arguments.coffee punctuation.definition.arguments.begin.bracket.round.coffee
+42 source.coffee meta.method-call.coffee meta.arguments.coffee punctuation.definition.arguments.end.bracket.round.coffee
+43 source.coffee
+46 source.coffee keyword.control.coffee
+55 source.coffee
+57 source.coffee keyword.control.coffee
+66 source.coffee
+67 source.coffee punctuation.definition.array.end.bracket.square.coffee
+>
+0 source.coffee
+>fancyRegExp = ///
+11 source.coffee variable.assignment.coffee
+12 source.coffee
+13 source.coffee keyword.operator.assignment.coffee
+14 source.coffee
+17 source.coffee string.regexp.multiline.coffee punctuation.definition.string.begin.coffee
+>	(\d+)	# numbers
+1 source.coffee string.regexp.multiline.coffee
+2 source.coffee string.regexp.multiline.coffee meta.group.regexp punctuation.definition.group.regexp
+4 source.coffee string.regexp.multiline.coffee meta.group.regexp constant.character.character-class.regexp
+5 source.coffee string.regexp.multiline.coffee meta.group.regexp keyword.operator.quantifier.regexp
+6 source.coffee string.regexp.multiline.coffee meta.group.regexp punctuation.definition.group.regexp
+7 source.coffee string.regexp.multiline.coffee
+8 source.coffee string.regexp.multiline.coffee comment.line.number-sign.coffee punctuation.definition.comment.coffee
+16 source.coffee string.regexp.multiline.coffee comment.line.number-sign.coffee
+>	(\w*)	# letters
+1 source.coffee string.regexp.multiline.coffee
+2 source.coffee string.regexp.multiline.coffee meta.group.regexp punctuation.definition.group.regexp
+4 source.coffee string.regexp.multiline.coffee meta.group.regexp constant.character.character-class.regexp
+5 source.coffee string.regexp.multiline.coffee meta.group.regexp keyword.operator.quantifier.regexp
+6 source.coffee string.regexp.multiline.coffee meta.group.regexp punctuation.definition.group.regexp
+7 source.coffee string.regexp.multiline.coffee
+8 source.coffee string.regexp.multiline.coffee comment.line.number-sign.coffee punctuation.definition.comment.coffee
+16 source.coffee string.regexp.multiline.coffee comment.line.number-sign.coffee
+>	$		# the end
+1 source.coffee string.regexp.multiline.coffee
+2 source.coffee string.regexp.multiline.coffee keyword.control.anchor.regexp
+4 source.coffee string.regexp.multiline.coffee
+5 source.coffee string.regexp.multiline.coffee comment.line.number-sign.coffee punctuation.definition.comment.coffee
+13 source.coffee string.regexp.multiline.coffee comment.line.number-sign.coffee
+>///
+3 source.coffee string.regexp.multiline.coffee punctuation.definition.string.end.coffee

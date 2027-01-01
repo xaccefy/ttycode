@@ -1,0 +1,41 @@
+>CREATE VIEW METRIC_STATS (ID, MONTH, TEMP_C, RAIN_C) AS
+6 source.sql meta.create.sql keyword.other.create.sql
+7 source.sql meta.create.sql
+11 source.sql meta.create.sql keyword.other.sql
+12 source.sql meta.create.sql
+24 source.sql meta.create.sql entity.name.function.sql
+30 source.sql
+35 source.sql keyword.other.sql
+53 source.sql
+55 source.sql keyword.other.alias.sql
+>SELECT ID,
+6 source.sql keyword.other.DML.sql
+10 source.sql
+>MONTH,
+5 source.sql keyword.other.sql
+6 source.sql
+>(TEMP_F - 32) * 5 /9,
+8 source.sql
+9 source.sql keyword.operator.math.sql
+10 source.sql
+12 source.sql constant.numeric.sql
+14 source.sql
+15 source.sql keyword.operator.star.sql
+16 source.sql
+17 source.sql constant.numeric.sql
+18 source.sql
+19 source.sql keyword.operator.math.sql
+20 source.sql constant.numeric.sql
+21 source.sql
+>RAIN_I * 0.3937
+7 source.sql
+8 source.sql keyword.operator.star.sql
+9 source.sql
+10 source.sql constant.numeric.sql
+11 source.sql
+15 source.sql constant.numeric.sql
+>FROM STATS;
+4 source.sql keyword.other.DML.sql
+5 source.sql
+10 source.sql keyword.other.sql
+11 source.sql

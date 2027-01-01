@@ -1,0 +1,219 @@
+>#if B4G_DEBUG_CHECK
+1 source.cpp keyword.control.directive.conditional.if.cpp punctuation.definition.directive.cpp
+3 source.cpp keyword.control.directive.conditional.if.cpp
+4 source.cpp meta.preprocessor.conditional
+19 source.cpp meta.preprocessor.conditional entity.name.function.preprocessor.cpp
+> fprintf(stderr,"num_candidate_ret=%d:", num_candidate);
+1 source.cpp
+8 source.cpp entity.name.function.call.cpp
+9 source.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp
+15 source.cpp variable.lower-case.cpp variable.other.unknown.stderr.cpp
+16 source.cpp punctuation.separator.delimiter.comma.cpp
+17 source.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp
+35 source.cpp string.quoted.double.cpp
+37 source.cpp string.quoted.double.cpp constant.other.placeholder
+38 source.cpp string.quoted.double.cpp
+39 source.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp
+40 source.cpp punctuation.separator.delimiter.comma.cpp
+41 source.cpp
+54 source.cpp variable.snake-case.cpp variable.other.unknown.num_candidate.cpp
+55 source.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp
+56 source.cpp punctuation.terminator.statement.cpp
+> for(int i=0;i<num_candidate;++i)
+1 source.cpp
+4 source.cpp keyword.control.for.cpp
+5 source.cpp meta.parens.cpp punctuation.section.parens.begin.bracket.round.cpp
+8 source.cpp meta.parens.cpp meta.parens.control.for.cpp storage.type.primitive.cpp storage.type.built-in.primitive.cpp
+9 source.cpp meta.parens.cpp meta.parens.control.for.cpp
+10 source.cpp meta.parens.cpp meta.parens.control.for.cpp variable.lower-case.cpp variable.other.unknown.i.cpp
+11 source.cpp meta.parens.cpp meta.parens.control.for.cpp keyword.operator.assignment.cpp
+12 source.cpp meta.parens.cpp meta.parens.control.for.cpp constant.numeric.decimal.cpp
+13 source.cpp meta.parens.cpp meta.parens.control.for.cpp punctuation.terminator.statement.cpp
+14 source.cpp meta.parens.cpp meta.parens.control.for.cpp variable.lower-case.cpp variable.other.unknown.i.cpp
+15 source.cpp meta.parens.cpp meta.parens.control.for.cpp keyword.operator.comparison.cpp
+28 source.cpp meta.parens.cpp meta.parens.control.for.cpp variable.snake-case.cpp variable.other.unknown.num_candidate.cpp
+29 source.cpp meta.parens.cpp meta.parens.control.for.cpp punctuation.terminator.statement.cpp
+31 source.cpp meta.parens.cpp meta.parens.control.for.cpp keyword.operator.increment.cpp
+32 source.cpp meta.parens.cpp meta.parens.control.for.cpp variable.lower-case.cpp variable.other.unknown.i.cpp
+33 source.cpp meta.parens.cpp punctuation.section.parens.end.bracket.round.cpp
+> fprintf(stderr,"%d,",user_candidate[i]);
+1 source.cpp
+8 source.cpp entity.name.function.call.cpp
+9 source.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp
+15 source.cpp variable.lower-case.cpp variable.other.unknown.stderr.cpp
+16 source.cpp punctuation.separator.delimiter.comma.cpp
+17 source.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp
+19 source.cpp string.quoted.double.cpp constant.other.placeholder
+20 source.cpp string.quoted.double.cpp
+21 source.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp
+22 source.cpp punctuation.separator.delimiter.comma.cpp
+36 source.cpp meta.bracket.square.access variable.other.object
+37 source.cpp meta.bracket.square.access punctuation.definition.begin.bracket.square
+38 source.cpp meta.bracket.square.access variable.lower-case.cpp variable.other.unknown.i.cpp
+39 source.cpp meta.bracket.square.access punctuation.definition.end.bracket.square
+40 source.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp
+41 source.cpp punctuation.terminator.statement.cpp
+> fprintf(stderr,";");
+1 source.cpp
+8 source.cpp entity.name.function.call.cpp
+9 source.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp
+15 source.cpp variable.lower-case.cpp variable.other.unknown.stderr.cpp
+16 source.cpp punctuation.separator.delimiter.comma.cpp
+17 source.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp
+18 source.cpp string.quoted.double.cpp
+19 source.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp
+20 source.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp
+21 source.cpp punctuation.terminator.statement.cpp
+>#endif
+1 source.cpp keyword.control.directive.endif.cpp punctuation.definition.directive.cpp
+6 source.cpp keyword.control.directive.endif.cpp
+>
+0 source.cpp
+> void main(O obj) {
+1 source.cpp meta.function.definition.cpp meta.head.function.definition.cpp
+5 source.cpp meta.function.definition.cpp meta.qualified-type.cpp storage.type.primitive.cpp storage.type.built-in.primitive.cpp
+6 source.cpp meta.function.definition.cpp
+10 source.cpp meta.function.definition.cpp meta.head.function.definition.cpp entity.name.function.definition.cpp
+11 source.cpp meta.function.definition.cpp meta.head.function.definition.cpp punctuation.section.parameters.begin.bracket.round.cpp
+12 source.cpp meta.function.definition.cpp meta.head.function.definition.cpp meta.function.definition.parameters meta.parameter.cpp entity.name.type.parameter.cpp
+13 source.cpp meta.function.definition.cpp meta.head.function.definition.cpp meta.function.definition.parameters meta.parameter.cpp
+16 source.cpp meta.function.definition.cpp meta.head.function.definition.cpp meta.function.definition.parameters meta.parameter.cpp variable.parameter.cpp
+17 source.cpp meta.function.definition.cpp meta.head.function.definition.cpp punctuation.section.parameters.end.bracket.round.cpp
+18 source.cpp meta.function.definition.cpp meta.head.function.definition.cpp
+19 source.cpp meta.function.definition.cpp meta.head.function.definition.cpp punctuation.section.block.begin.bracket.curly.function.definition.cpp
+>    LOG_INFO("not hilighted as string");
+4 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+12 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp entity.name.function.call.upper-case.cpp entity.name.function.call.cpp
+13 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp punctuation.section.arguments.begin.bracket.round.function.call.upper-case.cpp
+14 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp
+37 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp
+38 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp
+39 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp punctuation.section.arguments.begin.bracket.round.function.call.upper-case.cpp
+40 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp
+>    LOG_INFO(obj << ", even worse; " << obj.x << " check this out.");
+4 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+12 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp entity.name.function.call.upper-case.cpp entity.name.function.call.cpp
+13 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp punctuation.section.arguments.begin.bracket.round.function.call.upper-case.cpp
+16 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp variable.lower-case.cpp variable.other.unknown.obj.cpp
+17 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+19 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp keyword.operator.bitwise.shift.cpp
+20 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+21 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp
+35 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp
+36 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp
+37 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+39 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp keyword.operator.bitwise.shift.cpp
+40 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+43 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp variable.lower-case.cpp variable.other.object.access.obj.cpp
+44 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.separator.dot-access.cpp
+45 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp variable.other.property.cpp
+46 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+48 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp keyword.operator.bitwise.shift.cpp
+49 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+50 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp
+66 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp
+67 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp
+68 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp punctuation.section.arguments.begin.bracket.round.function.call.upper-case.cpp
+69 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp
+>    // everything from this point on is interpeted as a string literal...
+4 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp
+6 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp punctuation.definition.comment.cpp
+73 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp
+>    O x;
+4 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.declaration.cpp
+5 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.declaration.cpp meta.qualified-type.cpp entity.name.type.cpp
+6 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.declaration.cpp
+7 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.declaration.cpp meta.declaration.cpp variable.lower-case.cpp variable.other.declare.cpp
+8 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp
+>    std::unique_ptr<O> o(new O);
+4 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+7 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp entity.name.scope-resolution.cpp
+9 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.separator.namespace.access.cpp punctuation.separator.scope-resolution.cpp
+19 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.qualified-type.cpp entity.name.type.cpp
+20 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.qualified-type.cpp meta.template.call.cpp punctuation.section.angle-brackets.begin.template.call.cpp
+21 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.qualified-type.cpp meta.template.call.cpp meta.qualified-type.cpp entity.name.type.cpp
+22 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.qualified-type.cpp meta.template.call.cpp punctuation.section.angle-brackets.end.template.call.cpp
+23 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+24 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp entity.name.function.call.cpp
+25 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp
+28 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp keyword.operator.wordlike.cpp keyword.operator.new.cpp
+29 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+30 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp variable.upper-case.cpp variable.other.unknown.O.cpp
+31 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp
+32 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp
+>    // sadness.
+4 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp
+6 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp punctuation.definition.comment.cpp
+15 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp
+>
+0 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+>    sprintf(options, "STYLE=Keramik;TITLE=%s;THEME=%s", ...);
+4 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+11 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp entity.name.function.call.cpp
+12 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp
+19 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp variable.lower-case.cpp variable.other.unknown.options.cpp
+20 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.separator.delimiter.comma.cpp
+21 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+22 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp
+42 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp
+44 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp constant.other.placeholder
+51 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp
+53 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp constant.other.placeholder
+54 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp
+55 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.separator.delimiter.comma.cpp
+59 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+60 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp
+61 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp
+>}
+1 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.block.end.bracket.curly.function.definition.cpp
+>
+0 source.cpp
+>
+0 source.cpp
+>int main2() {
+3 source.cpp meta.function.definition.cpp meta.qualified-type.cpp storage.type.primitive.cpp storage.type.built-in.primitive.cpp
+4 source.cpp meta.function.definition.cpp
+9 source.cpp meta.function.definition.cpp meta.head.function.definition.cpp entity.name.function.definition.cpp
+10 source.cpp meta.function.definition.cpp meta.head.function.definition.cpp punctuation.section.parameters.begin.bracket.round.cpp
+11 source.cpp meta.function.definition.cpp meta.head.function.definition.cpp punctuation.section.parameters.end.bracket.round.cpp
+12 source.cpp meta.function.definition.cpp meta.head.function.definition.cpp
+13 source.cpp meta.function.definition.cpp meta.head.function.definition.cpp punctuation.section.block.begin.bracket.curly.function.definition.cpp
+>    printf(";");
+4 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+10 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp entity.name.function.call.cpp
+11 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp
+12 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp
+13 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp
+14 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp
+15 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp
+16 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp
+>    // the rest of
+4 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp
+6 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp punctuation.definition.comment.cpp
+18 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp
+>    asm("movw $0x38, %ax; ltr %ax");
+4 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+7 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.asm.cpp storage.type.asm.cpp
+8 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.asm.cpp punctuation.section.parens.begin.bracket.round.assembly.cpp
+9 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.asm.cpp string.quoted.double.cpp punctuation.definition.string.begin.assembly.cpp
+33 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.asm.cpp string.quoted.double.cpp meta.embedded.assembly
+34 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.asm.cpp string.quoted.double.cpp punctuation.definition.string.end.assembly.cpp
+35 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp meta.asm.cpp punctuation.section.parens.end.bracket.round.assembly.cpp
+36 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp
+>    fn("{};");
+4 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+6 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp entity.name.function.call.cpp
+7 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.begin.bracket.round.function.call.cpp
+8 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.begin.cpp
+11 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp
+12 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp string.quoted.double.cpp punctuation.definition.string.end.cpp
+13 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.arguments.end.bracket.round.function.call.cpp
+14 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.terminator.statement.cpp
+>
+0 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp
+>    // the rest of
+4 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp
+6 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp punctuation.definition.comment.cpp
+18 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp comment.line.double-slash.cpp
+>}
+1 source.cpp meta.function.definition.cpp meta.body.function.definition.cpp punctuation.section.block.end.bracket.curly.function.definition.cpp

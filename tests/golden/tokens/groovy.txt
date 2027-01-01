@@ -1,0 +1,295 @@
+>
+0 source.groovy
+>// Hello World
+2 source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy
+14 source.groovy comment.line.double-slash.groovy
+>println "Hello world!"
+7 source.groovy support.function.print.groovy
+8 source.groovy
+9 source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy
+21 source.groovy string.quoted.double.groovy
+22 source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy
+>
+0 source.groovy
+>/*
+2 source.groovy comment.block.groovy punctuation.definition.comment.groovy
+>  Variables:
+12 source.groovy comment.block.groovy
+>
+0 source.groovy comment.block.groovy
+>  You can assign values to variables for later use
+50 source.groovy comment.block.groovy
+>*/
+2 source.groovy comment.block.groovy punctuation.definition.comment.groovy
+>
+0 source.groovy
+>def x = 1
+3 source.groovy meta.definition.variable.groovy storage.type.def.groovy
+4 source.groovy meta.definition.variable.groovy
+5 source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy
+6 source.groovy meta.definition.variable.groovy
+7 source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy
+8 source.groovy meta.definition.variable.groovy
+9 source.groovy meta.definition.variable.groovy constant.numeric.groovy
+>println x
+7 source.groovy support.function.print.groovy
+9 source.groovy
+>
+0 source.groovy
+>x = new java.util.Date()
+2 source.groovy
+3 source.groovy keyword.operator.assignment.groovy
+4 source.groovy
+7 source.groovy keyword.control.new.groovy
+8 source.groovy
+22 source.groovy storage.type.groovy
+24 source.groovy
+>println x
+7 source.groovy support.function.print.groovy
+9 source.groovy
+>
+0 source.groovy
+>x = -3.1499392
+2 source.groovy
+3 source.groovy keyword.operator.assignment.groovy
+4 source.groovy
+14 source.groovy constant.numeric.groovy
+>println x
+7 source.groovy support.function.print.groovy
+9 source.groovy
+>
+0 source.groovy
+>x = false
+2 source.groovy
+3 source.groovy keyword.operator.assignment.groovy
+4 source.groovy
+9 source.groovy constant.language.groovy
+>println x
+7 source.groovy support.function.print.groovy
+9 source.groovy
+>
+0 source.groovy
+>x = "Groovy!"
+2 source.groovy
+3 source.groovy keyword.operator.assignment.groovy
+4 source.groovy
+5 source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy
+12 source.groovy string.quoted.double.groovy
+13 source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy
+>println x
+7 source.groovy support.function.print.groovy
+9 source.groovy
+>
+0 source.groovy
+>/*
+2 source.groovy comment.block.groovy punctuation.definition.comment.groovy
+>  Collections and maps
+22 source.groovy comment.block.groovy
+>*/
+2 source.groovy comment.block.groovy punctuation.definition.comment.groovy
+>
+0 source.groovy
+>//Creating an empty list
+2 source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy
+24 source.groovy comment.line.double-slash.groovy
+>def technologies = []
+3 source.groovy meta.definition.variable.groovy storage.type.def.groovy
+4 source.groovy meta.definition.variable.groovy
+16 source.groovy meta.definition.variable.groovy meta.definition.variable.name.groovy
+17 source.groovy meta.definition.variable.groovy
+18 source.groovy meta.definition.variable.groovy keyword.operator.assignment.groovy
+19 source.groovy meta.definition.variable.groovy
+20 source.groovy meta.definition.variable.groovy meta.structure.groovy punctuation.definition.structure.begin.groovy
+21 source.groovy meta.definition.variable.groovy meta.structure.groovy punctuation.definition.structure.end.groovy
+>
+0 source.groovy
+>/*** Adding a elements to the list ***/
+2 source.groovy comment.block.groovy punctuation.definition.comment.groovy
+37 source.groovy comment.block.groovy
+39 source.groovy comment.block.groovy punctuation.definition.comment.groovy
+>
+0 source.groovy
+>// As with Java
+2 source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy
+15 source.groovy comment.line.double-slash.groovy
+>technologies.add("Grails")
+12 source.groovy
+13 source.groovy keyword.operator.navigation.groovy
+16 source.groovy meta.method-call.groovy meta.method.groovy
+17 source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy
+18 source.groovy meta.method-call.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy
+24 source.groovy meta.method-call.groovy string.quoted.double.groovy
+25 source.groovy meta.method-call.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy
+26 source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy
+>
+0 source.groovy
+>// Left shift adds, and returns the list
+2 source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy
+40 source.groovy comment.line.double-slash.groovy
+>technologies << "Groovy"
+13 source.groovy
+15 source.groovy keyword.operator.leftshift.groovy
+16 source.groovy
+17 source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy
+23 source.groovy string.quoted.double.groovy
+24 source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy
+>
+0 source.groovy
+>// Add multiple elements
+2 source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy
+24 source.groovy comment.line.double-slash.groovy
+>technologies.addAll(["Gradle","Griffon"])
+12 source.groovy
+13 source.groovy keyword.operator.navigation.groovy
+19 source.groovy meta.method-call.groovy meta.method.groovy
+20 source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy
+21 source.groovy meta.method-call.groovy meta.structure.groovy punctuation.definition.structure.begin.groovy
+22 source.groovy meta.method-call.groovy meta.structure.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy
+28 source.groovy meta.method-call.groovy meta.structure.groovy string.quoted.double.groovy
+29 source.groovy meta.method-call.groovy meta.structure.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy
+30 source.groovy meta.method-call.groovy meta.structure.groovy punctuation.definition.separator.groovy
+31 source.groovy meta.method-call.groovy meta.structure.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy
+38 source.groovy meta.method-call.groovy meta.structure.groovy string.quoted.double.groovy
+39 source.groovy meta.method-call.groovy meta.structure.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy
+40 source.groovy meta.method-call.groovy meta.structure.groovy punctuation.definition.structure.end.groovy
+41 source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy
+>
+0 source.groovy
+>/*** Removing elements from the list ***/
+2 source.groovy comment.block.groovy punctuation.definition.comment.groovy
+39 source.groovy comment.block.groovy
+41 source.groovy comment.block.groovy punctuation.definition.comment.groovy
+>
+0 source.groovy
+>// As with Java
+2 source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy
+15 source.groovy comment.line.double-slash.groovy
+>technologies.remove("Griffon")
+12 source.groovy
+13 source.groovy keyword.operator.navigation.groovy
+19 source.groovy meta.method-call.groovy meta.method.groovy
+20 source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy
+21 source.groovy meta.method-call.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy
+28 source.groovy meta.method-call.groovy string.quoted.double.groovy
+29 source.groovy meta.method-call.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy
+30 source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy
+>
+0 source.groovy
+>// Subtraction works also
+2 source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy
+25 source.groovy comment.line.double-slash.groovy
+>technologies = technologies - 'Grails'
+13 source.groovy
+14 source.groovy keyword.operator.assignment.groovy
+28 source.groovy
+29 source.groovy keyword.operator.arithmetic.groovy
+30 source.groovy
+31 source.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy
+37 source.groovy string.quoted.single.groovy
+38 source.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy
+>
+0 source.groovy
+>/*** Iterating Lists ***/
+2 source.groovy comment.block.groovy punctuation.definition.comment.groovy
+23 source.groovy comment.block.groovy
+25 source.groovy comment.block.groovy punctuation.definition.comment.groovy
+>
+0 source.groovy
+>// Iterate over elements of a list
+2 source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy
+34 source.groovy comment.line.double-slash.groovy
+>technologies.each { println "Technology: $it"}
+12 source.groovy
+13 source.groovy keyword.operator.navigation.groovy
+20 source.groovy
+27 source.groovy support.function.print.groovy
+28 source.groovy
+29 source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy
+41 source.groovy string.quoted.double.groovy
+43 source.groovy string.quoted.double.groovy variable.other.interpolated.groovy
+44 source.groovy string.quoted.double.groovy variable.other.interpolated.groovy variable.other.interpolated.groovy
+45 source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy
+46 source.groovy
+>technologies.eachWithIndex { it, i -> println "$i: $it"}
+12 source.groovy
+13 source.groovy keyword.operator.navigation.groovy
+28 source.groovy
+29 source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy
+31 source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy variable.parameter.method.groovy
+32 source.groovy meta.closure.parameters.groovy
+33 source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy
+34 source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy variable.parameter.method.groovy
+35 source.groovy meta.closure.parameters.groovy meta.closure.parameter.groovy
+37 source.groovy keyword.operator.groovy
+38 source.groovy
+45 source.groovy support.function.print.groovy
+46 source.groovy
+47 source.groovy string.quoted.double.groovy punctuation.definition.string.begin.groovy
+49 source.groovy string.quoted.double.groovy variable.other.interpolated.groovy
+51 source.groovy string.quoted.double.groovy
+53 source.groovy string.quoted.double.groovy variable.other.interpolated.groovy
+54 source.groovy string.quoted.double.groovy variable.other.interpolated.groovy variable.other.interpolated.groovy
+55 source.groovy string.quoted.double.groovy punctuation.definition.string.end.groovy
+56 source.groovy
+>
+0 source.groovy
+>/*** Checking List contents ***/
+2 source.groovy comment.block.groovy punctuation.definition.comment.groovy
+30 source.groovy comment.block.groovy
+32 source.groovy comment.block.groovy punctuation.definition.comment.groovy
+>
+0 source.groovy
+>//Evaluate if a list contains element(s) (boolean)
+2 source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy
+50 source.groovy comment.line.double-slash.groovy
+>contained = technologies.contains( 'Groovy' )
+10 source.groovy
+11 source.groovy keyword.operator.assignment.groovy
+24 source.groovy
+25 source.groovy keyword.operator.navigation.groovy
+33 source.groovy meta.method-call.groovy meta.method.groovy
+34 source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy
+35 source.groovy meta.method-call.groovy
+36 source.groovy meta.method-call.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy
+42 source.groovy meta.method-call.groovy string.quoted.single.groovy
+43 source.groovy meta.method-call.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy
+44 source.groovy meta.method-call.groovy
+45 source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy
+>
+0 source.groovy
+>// Or
+2 source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy
+5 source.groovy comment.line.double-slash.groovy
+>contained = 'Groovy' in technologies
+10 source.groovy
+11 source.groovy keyword.operator.assignment.groovy
+12 source.groovy
+13 source.groovy string.quoted.single.groovy punctuation.definition.string.begin.groovy
+19 source.groovy string.quoted.single.groovy
+20 source.groovy string.quoted.single.groovy punctuation.definition.string.end.groovy
+21 source.groovy
+23 source.groovy keyword.operator.in.groovy
+36 source.groovy
+>
+0 source.groovy
+>// To sort without mutating original, you can do:
+2 source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy
+49 source.groovy comment.line.double-slash.groovy
+>sortedTechnologies = technologies.sort( false )
+19 source.groovy
+20 source.groovy keyword.operator.assignment.groovy
+33 source.groovy
+34 source.groovy keyword.operator.navigation.groovy
+38 source.groovy meta.method-call.groovy meta.method.groovy
+39 source.groovy meta.method-call.groovy punctuation.definition.method-parameters.begin.groovy
+40 source.groovy meta.method-call.groovy
+45 source.groovy meta.method-call.groovy constant.language.groovy
+46 source.groovy meta.method-call.groovy
+47 source.groovy meta.method-call.groovy punctuation.definition.method-parameters.end.groovy
+>
+0 source.groovy
+>
+0 source.groovy
+>//Replace all elements in the list
+2 source.groovy comment.line.double-slash.groovy punctuation.definition.comment.groovy
+34 source.groovy comment.line.double-slash.groovy

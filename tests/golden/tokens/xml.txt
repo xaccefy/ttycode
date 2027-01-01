@@ -1,0 +1,184 @@
+><project>
+1 text.xml meta.tag.xml punctuation.definition.tag.xml
+8 text.xml meta.tag.xml entity.name.tag.localname.xml
+9 text.xml meta.tag.xml punctuation.definition.tag.xml
+>    <target name="jar">
+4 text.xml
+5 text.xml meta.tag.xml punctuation.definition.tag.xml
+11 text.xml meta.tag.xml entity.name.tag.localname.xml
+12 text.xml meta.tag.xml
+16 text.xml meta.tag.xml entity.other.attribute-name.localname.xml
+17 text.xml meta.tag.xml
+18 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml
+21 text.xml meta.tag.xml string.quoted.double.xml
+22 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml
+23 text.xml meta.tag.xml punctuation.definition.tag.xml
+>        <mkdir dir="build/jar"/>
+8 text.xml
+9 text.xml meta.tag.xml punctuation.definition.tag.xml
+14 text.xml meta.tag.xml entity.name.tag.localname.xml
+15 text.xml meta.tag.xml
+18 text.xml meta.tag.xml entity.other.attribute-name.localname.xml
+19 text.xml meta.tag.xml
+20 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml
+29 text.xml meta.tag.xml string.quoted.double.xml
+30 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml
+32 text.xml meta.tag.xml punctuation.definition.tag.xml
+>        <jar destfile="build/jar/HelloWorld.jar" basedir="build/classes">
+8 text.xml
+9 text.xml meta.tag.xml punctuation.definition.tag.xml
+12 text.xml meta.tag.xml entity.name.tag.localname.xml
+13 text.xml meta.tag.xml
+21 text.xml meta.tag.xml entity.other.attribute-name.localname.xml
+22 text.xml meta.tag.xml
+23 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml
+47 text.xml meta.tag.xml string.quoted.double.xml
+48 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml
+49 text.xml meta.tag.xml
+56 text.xml meta.tag.xml entity.other.attribute-name.localname.xml
+57 text.xml meta.tag.xml
+58 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml
+71 text.xml meta.tag.xml string.quoted.double.xml
+72 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml
+73 text.xml meta.tag.xml punctuation.definition.tag.xml
+>            <manifest>
+12 text.xml
+13 text.xml meta.tag.xml punctuation.definition.tag.xml
+21 text.xml meta.tag.xml entity.name.tag.localname.xml
+22 text.xml meta.tag.xml punctuation.definition.tag.xml
+>                <attribute name="Main-Class" value="oata.HelloWorld"/>
+16 text.xml
+17 text.xml meta.tag.xml punctuation.definition.tag.xml
+26 text.xml meta.tag.xml entity.name.tag.localname.xml
+27 text.xml meta.tag.xml
+31 text.xml meta.tag.xml entity.other.attribute-name.localname.xml
+32 text.xml meta.tag.xml
+33 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml
+43 text.xml meta.tag.xml string.quoted.double.xml
+44 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml
+45 text.xml meta.tag.xml
+50 text.xml meta.tag.xml entity.other.attribute-name.localname.xml
+51 text.xml meta.tag.xml
+52 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml
+67 text.xml meta.tag.xml string.quoted.double.xml
+68 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml
+70 text.xml meta.tag.xml punctuation.definition.tag.xml
+>            </manifest>
+12 text.xml
+14 text.xml meta.tag.xml punctuation.definition.tag.xml
+22 text.xml meta.tag.xml entity.name.tag.localname.xml
+23 text.xml meta.tag.xml punctuation.definition.tag.xml
+>        </jar>
+8 text.xml
+10 text.xml meta.tag.xml punctuation.definition.tag.xml
+13 text.xml meta.tag.xml entity.name.tag.localname.xml
+14 text.xml meta.tag.xml punctuation.definition.tag.xml
+>    </target>
+4 text.xml
+6 text.xml meta.tag.xml punctuation.definition.tag.xml
+12 text.xml meta.tag.xml entity.name.tag.localname.xml
+13 text.xml meta.tag.xml punctuation.definition.tag.xml
+>    <!-- The stuff below was added for extra tokenizer testing -->
+4 text.xml
+8 text.xml comment.block.xml punctuation.definition.comment.xml
+63 text.xml comment.block.xml
+66 text.xml comment.block.xml punctuation.definition.comment.xml
+>   <character id="Lucy">
+3 text.xml
+4 text.xml meta.tag.xml punctuation.definition.tag.xml
+13 text.xml meta.tag.xml entity.name.tag.localname.xml
+14 text.xml meta.tag.xml
+16 text.xml meta.tag.xml entity.other.attribute-name.localname.xml
+17 text.xml meta.tag.xml
+18 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml
+22 text.xml meta.tag.xml string.quoted.double.xml
+23 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml
+24 text.xml meta.tag.xml punctuation.definition.tag.xml
+>        <hr:name>Lucy</hr:name>
+8 text.xml
+9 text.xml meta.tag.xml punctuation.definition.tag.xml
+11 text.xml meta.tag.xml entity.name.tag.namespace.xml
+12 text.xml meta.tag.xml entity.name.tag.xml punctuation.separator.namespace.xml
+16 text.xml meta.tag.xml entity.name.tag.localname.xml
+17 text.xml meta.tag.xml punctuation.definition.tag.xml
+21 text.xml
+23 text.xml meta.tag.xml punctuation.definition.tag.xml
+25 text.xml meta.tag.xml entity.name.tag.namespace.xml
+26 text.xml meta.tag.xml entity.name.tag.xml punctuation.separator.namespace.xml
+30 text.xml meta.tag.xml entity.name.tag.localname.xml
+31 text.xml meta.tag.xml punctuation.definition.tag.xml
+>        <hr:born>1952-03-03</hr:born>
+8 text.xml
+9 text.xml meta.tag.xml punctuation.definition.tag.xml
+11 text.xml meta.tag.xml entity.name.tag.namespace.xml
+12 text.xml meta.tag.xml entity.name.tag.xml punctuation.separator.namespace.xml
+16 text.xml meta.tag.xml entity.name.tag.localname.xml
+17 text.xml meta.tag.xml punctuation.definition.tag.xml
+27 text.xml
+29 text.xml meta.tag.xml punctuation.definition.tag.xml
+31 text.xml meta.tag.xml entity.name.tag.namespace.xml
+32 text.xml meta.tag.xml entity.name.tag.xml punctuation.separator.namespace.xml
+36 text.xml meta.tag.xml entity.name.tag.localname.xml
+37 text.xml meta.tag.xml punctuation.definition.tag.xml
+>        <qualification>bossy, crabby and selfish</qualification>
+8 text.xml
+9 text.xml meta.tag.xml punctuation.definition.tag.xml
+22 text.xml meta.tag.xml entity.name.tag.localname.xml
+23 text.xml meta.tag.xml punctuation.definition.tag.xml
+48 text.xml
+50 text.xml meta.tag.xml punctuation.definition.tag.xml
+63 text.xml meta.tag.xml entity.name.tag.localname.xml
+64 text.xml meta.tag.xml punctuation.definition.tag.xml
+>   </character>
+3 text.xml
+5 text.xml meta.tag.xml punctuation.definition.tag.xml
+14 text.xml meta.tag.xml entity.name.tag.localname.xml
+15 text.xml meta.tag.xml punctuation.definition.tag.xml
+>    <VisualState.Setters>
+4 text.xml
+5 text.xml meta.tag.xml punctuation.definition.tag.xml
+24 text.xml meta.tag.xml entity.name.tag.localname.xml
+25 text.xml meta.tag.xml punctuation.definition.tag.xml
+>        <Setter Target="inputPanel.Orientation" Value="Vertical"/>
+8 text.xml
+9 text.xml meta.tag.xml punctuation.definition.tag.xml
+15 text.xml meta.tag.xml entity.name.tag.localname.xml
+16 text.xml meta.tag.xml
+22 text.xml meta.tag.xml entity.other.attribute-name.localname.xml
+23 text.xml meta.tag.xml
+24 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml
+46 text.xml meta.tag.xml string.quoted.double.xml
+47 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml
+48 text.xml meta.tag.xml
+53 text.xml meta.tag.xml entity.other.attribute-name.localname.xml
+54 text.xml meta.tag.xml
+55 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml
+63 text.xml meta.tag.xml string.quoted.double.xml
+64 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml
+66 text.xml meta.tag.xml punctuation.definition.tag.xml
+>        <Setter Target="inputButton.Margin" Value="0,4,0,0"/>
+8 text.xml
+9 text.xml meta.tag.xml punctuation.definition.tag.xml
+15 text.xml meta.tag.xml entity.name.tag.localname.xml
+16 text.xml meta.tag.xml
+22 text.xml meta.tag.xml entity.other.attribute-name.localname.xml
+23 text.xml meta.tag.xml
+24 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml
+42 text.xml meta.tag.xml string.quoted.double.xml
+43 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml
+44 text.xml meta.tag.xml
+49 text.xml meta.tag.xml entity.other.attribute-name.localname.xml
+50 text.xml meta.tag.xml
+51 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.begin.xml
+58 text.xml meta.tag.xml string.quoted.double.xml
+59 text.xml meta.tag.xml string.quoted.double.xml punctuation.definition.string.end.xml
+61 text.xml meta.tag.xml punctuation.definition.tag.xml
+>    </VisualState.Setters>
+4 text.xml
+6 text.xml meta.tag.xml punctuation.definition.tag.xml
+25 text.xml meta.tag.xml entity.name.tag.localname.xml
+26 text.xml meta.tag.xml punctuation.definition.tag.xml
+></project>
+2 text.xml meta.tag.xml punctuation.definition.tag.xml
+9 text.xml meta.tag.xml entity.name.tag.localname.xml
+10 text.xml meta.tag.xml punctuation.definition.tag.xml

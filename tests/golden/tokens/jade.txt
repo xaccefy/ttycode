@@ -1,0 +1,210 @@
+>// h1(name=maintainer.name)
+27 text.pug string.comment.buffered.block.pug
+>//   | Maintainer:
+18 text.pug string.comment.buffered.block.pug
+>//   = ' ' + maintainer.name
+28 text.pug string.comment.buffered.block.pug
+>table
+5 text.pug meta.tag.other entity.name.tag.pug
+>  tr
+2 text.pug
+4 text.pug meta.tag.other entity.name.tag.pug
+>    td(style='width: '+(100/2)+'%').
+4 text.pug
+6 text.pug meta.tag.other entity.name.tag.pug
+7 text.pug meta.tag.other constant.name.attribute.tag.pug
+12 text.pug meta.tag.other entity.other.attribute-name.tag.pug
+13 text.pug meta.tag.other attribute_value
+14 text.pug meta.tag.other attribute_value string.quoted.single.js punctuation.definition.string.begin.js
+21 text.pug meta.tag.other attribute_value string.quoted.single.js
+22 text.pug meta.tag.other attribute_value string.quoted.single.js punctuation.definition.string.end.js
+23 text.pug meta.tag.other attribute_value keyword.operator.arithmetic.js
+24 text.pug meta.tag.other attribute_value
+27 text.pug meta.tag.other attribute_value constant.numeric.decimal.js
+28 text.pug meta.tag.other attribute_value keyword.operator.arithmetic.js
+29 text.pug meta.tag.other attribute_value constant.numeric.decimal.js
+30 text.pug meta.tag.other attribute_value
+31 text.pug meta.tag.other attribute_value keyword.operator.arithmetic.js
+32 text.pug meta.tag.other attribute_value string.quoted.single.js punctuation.definition.string.begin.js
+33 text.pug meta.tag.other attribute_value string.quoted.single.js
+34 text.pug meta.tag.other attribute_value string.quoted.single.js punctuation.definition.string.end.js
+35 text.pug meta.tag.other constant.name.attribute.tag.pug
+36 text.pug storage.type.function.pug.dot-block-dot
+>      Twitter
+6 text.pug
+13 text.pug meta.tag.other entity.name.tag.pug
+>    td= maintainer.twitter
+4 text.pug
+6 text.pug meta.tag.other entity.name.tag.pug
+7 text.pug source.js constant
+8 text.pug source.js
+18 text.pug source.js variable.other.object.js
+19 text.pug source.js punctuation.accessor.js
+26 text.pug source.js variable.other.property.js
+>  tr
+2 text.pug
+4 text.pug meta.tag.other entity.name.tag.pug
+>    td(style='width: '+(100/2)+'%').
+4 text.pug
+6 text.pug meta.tag.other entity.name.tag.pug
+7 text.pug meta.tag.other constant.name.attribute.tag.pug
+12 text.pug meta.tag.other entity.other.attribute-name.tag.pug
+13 text.pug meta.tag.other attribute_value
+14 text.pug meta.tag.other attribute_value string.quoted.single.js punctuation.definition.string.begin.js
+21 text.pug meta.tag.other attribute_value string.quoted.single.js
+22 text.pug meta.tag.other attribute_value string.quoted.single.js punctuation.definition.string.end.js
+23 text.pug meta.tag.other attribute_value keyword.operator.arithmetic.js
+24 text.pug meta.tag.other attribute_value
+27 text.pug meta.tag.other attribute_value constant.numeric.decimal.js
+28 text.pug meta.tag.other attribute_value keyword.operator.arithmetic.js
+29 text.pug meta.tag.other attribute_value constant.numeric.decimal.js
+30 text.pug meta.tag.other attribute_value
+31 text.pug meta.tag.other attribute_value keyword.operator.arithmetic.js
+32 text.pug meta.tag.other attribute_value string.quoted.single.js punctuation.definition.string.begin.js
+33 text.pug meta.tag.other attribute_value string.quoted.single.js
+34 text.pug meta.tag.other attribute_value string.quoted.single.js punctuation.definition.string.end.js
+35 text.pug meta.tag.other constant.name.attribute.tag.pug
+36 text.pug storage.type.function.pug.dot-block-dot
+>      Blog
+6 text.pug
+10 text.pug meta.tag.other entity.name.tag.pug
+>    td= maintainer.blog
+4 text.pug
+6 text.pug meta.tag.other entity.name.tag.pug
+7 text.pug source.js constant
+8 text.pug source.js
+18 text.pug source.js variable.other.object.js
+19 text.pug source.js punctuation.accessor.js
+23 text.pug source.js variable.other.property.js
+>
+0 text.pug
+>- var user = { name: 'John' }
+2 text.pug source.js
+5 text.pug source.js meta.var.expr.js storage.type.js
+6 text.pug source.js meta.var.expr.js
+10 text.pug source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js
+11 text.pug source.js meta.var.expr.js meta.var-single-variable.expr.js
+12 text.pug source.js meta.var.expr.js keyword.operator.assignment.js
+13 text.pug source.js meta.var.expr.js
+14 text.pug source.js meta.var.expr.js meta.objectliteral.js punctuation.definition.block.js
+15 text.pug source.js meta.var.expr.js meta.objectliteral.js
+19 text.pug source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js
+20 text.pug source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js meta.object-literal.key.js punctuation.separator.key-value.js
+21 text.pug source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js
+22 text.pug source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.begin.js
+26 text.pug source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js string.quoted.single.js
+27 text.pug source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js string.quoted.single.js punctuation.definition.string.end.js
+28 text.pug source.js meta.var.expr.js meta.objectliteral.js meta.object.member.js
+29 text.pug source.js meta.var.expr.js meta.objectliteral.js punctuation.definition.block.js
+>if user
+2 text.pug meta.control.flow.pug storage.type.function.pug
+3 text.pug meta.control.flow.pug
+7 text.pug meta.control.flow.pug js.embedded.control.flow.pug variable.other.readwrite.js
+>  div.welcomebox
+2 text.pug
+5 text.pug meta.tag.other entity.name.tag.pug
+16 text.pug meta.selector.css entity.other.attribute-name.class.css.pug
+>    // Filtered inline output
+29 text.pug string.comment.buffered.block.pug
+>    p.
+4 text.pug
+5 text.pug meta.tag.other entity.name.tag.pug
+6 text.pug storage.type.function.pug.dot-block-dot
+>      Welcome, #{user.name}
+15 text.pug text.block.pug
+17 text.pug text.block.pug string.interpolated.pug
+21 text.pug text.block.pug string.interpolated.pug variable.other.object.js
+22 text.pug text.block.pug string.interpolated.pug punctuation.accessor.js
+26 text.pug text.block.pug string.interpolated.pug variable.other.property.js
+27 text.pug text.block.pug string.interpolated.pug
+>else
+4 text.pug meta.control.flow.pug storage.type.function.pug
+>  div.loginbox
+2 text.pug
+5 text.pug meta.tag.other entity.name.tag.pug
+14 text.pug meta.selector.css entity.other.attribute-name.class.css.pug
+>    form(name="login", action="/login", method="post")
+4 text.pug
+8 text.pug meta.tag.other entity.name.tag.pug
+9 text.pug meta.tag.other constant.name.attribute.tag.pug
+13 text.pug meta.tag.other entity.other.attribute-name.tag.pug
+14 text.pug meta.tag.other attribute_value
+15 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.begin.js
+20 text.pug meta.tag.other attribute_value string.quoted.double.js
+21 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.end.js
+23 text.pug meta.tag.other
+29 text.pug meta.tag.other entity.other.attribute-name.tag.pug
+30 text.pug meta.tag.other attribute_value
+31 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.begin.js
+37 text.pug meta.tag.other attribute_value string.quoted.double.js
+38 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.end.js
+40 text.pug meta.tag.other
+46 text.pug meta.tag.other entity.other.attribute-name.tag.pug
+47 text.pug meta.tag.other attribute_value
+48 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.begin.js
+52 text.pug meta.tag.other attribute_value string.quoted.double.js
+53 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.end.js
+54 text.pug meta.tag.other constant.name.attribute.tag.pug
+>      input(type="text", name="user")
+6 text.pug
+11 text.pug meta.tag.other entity.name.tag.pug
+12 text.pug meta.tag.other constant.name.attribute.tag.pug
+16 text.pug meta.tag.other entity.other.attribute-name.tag.pug
+17 text.pug meta.tag.other attribute_value
+18 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.begin.js
+22 text.pug meta.tag.other attribute_value string.quoted.double.js
+23 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.end.js
+25 text.pug meta.tag.other
+29 text.pug meta.tag.other entity.other.attribute-name.tag.pug
+30 text.pug meta.tag.other attribute_value
+31 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.begin.js
+35 text.pug meta.tag.other attribute_value string.quoted.double.js
+36 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.end.js
+37 text.pug meta.tag.other constant.name.attribute.tag.pug
+>      input(type="password", name="pass")
+6 text.pug
+11 text.pug meta.tag.other entity.name.tag.pug
+12 text.pug meta.tag.other constant.name.attribute.tag.pug
+16 text.pug meta.tag.other entity.other.attribute-name.tag.pug
+17 text.pug meta.tag.other attribute_value
+18 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.begin.js
+26 text.pug meta.tag.other attribute_value string.quoted.double.js
+27 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.end.js
+29 text.pug meta.tag.other
+33 text.pug meta.tag.other entity.other.attribute-name.tag.pug
+34 text.pug meta.tag.other attribute_value
+35 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.begin.js
+39 text.pug meta.tag.other attribute_value string.quoted.double.js
+40 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.end.js
+41 text.pug meta.tag.other constant.name.attribute.tag.pug
+>      input(type="submit", value="login")
+6 text.pug
+11 text.pug meta.tag.other entity.name.tag.pug
+12 text.pug meta.tag.other constant.name.attribute.tag.pug
+16 text.pug meta.tag.other entity.other.attribute-name.tag.pug
+17 text.pug meta.tag.other attribute_value
+18 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.begin.js
+24 text.pug meta.tag.other attribute_value string.quoted.double.js
+25 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.end.js
+27 text.pug meta.tag.other
+32 text.pug meta.tag.other entity.other.attribute-name.tag.pug
+33 text.pug meta.tag.other attribute_value
+34 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.begin.js
+39 text.pug meta.tag.other attribute_value string.quoted.double.js
+40 text.pug meta.tag.other attribute_value string.quoted.double.js punctuation.definition.string.end.js
+41 text.pug meta.tag.other constant.name.attribute.tag.pug
+>
+0 text.pug
+>p #[code samp] — Regular text. #[samp This is sample text] more text.
+1 text.pug meta.tag.other entity.name.tag.pug
+2 text.pug
+4 text.pug inline.pug entity.name.function.pug
+8 text.pug inline.pug tag.inline.pug meta.tag.other entity.name.tag.pug
+13 text.pug inline.pug
+14 text.pug inline.pug entity.name.function.pug
+33 text.pug
+35 text.pug inline.pug entity.name.function.pug
+39 text.pug inline.pug tag.inline.pug meta.tag.other entity.name.tag.pug
+59 text.pug inline.pug
+60 text.pug inline.pug entity.name.function.pug
+71 text.pug

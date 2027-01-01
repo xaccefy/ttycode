@@ -1,0 +1,401 @@
+># Header 1 #
+1 text.html.markdown markup.heading.markdown heading.1.markdown punctuation.definition.heading.markdown
+2 text.html.markdown markup.heading.markdown heading.1.markdown
+10 text.html.markdown markup.heading.markdown heading.1.markdown entity.name.section.markdown
+11 text.html.markdown markup.heading.markdown heading.1.markdown
+12 text.html.markdown markup.heading.markdown heading.1.markdown punctuation.definition.heading.markdown
+>## Header 2 ##
+2 text.html.markdown markup.heading.markdown heading.2.markdown punctuation.definition.heading.markdown
+3 text.html.markdown markup.heading.markdown heading.2.markdown
+11 text.html.markdown markup.heading.markdown heading.2.markdown entity.name.section.markdown
+12 text.html.markdown markup.heading.markdown heading.2.markdown
+14 text.html.markdown markup.heading.markdown heading.2.markdown punctuation.definition.heading.markdown
+>### Header 3 ###             (Hashes on right are optional)
+3 text.html.markdown markup.heading.markdown heading.3.markdown punctuation.definition.heading.markdown
+4 text.html.markdown markup.heading.markdown heading.3.markdown
+59 text.html.markdown markup.heading.markdown heading.3.markdown entity.name.section.markdown
+>## Markdown plus h2 with a custom ID ##   {#id-goes-here}
+2 text.html.markdown markup.heading.markdown heading.2.markdown punctuation.definition.heading.markdown
+3 text.html.markdown markup.heading.markdown heading.2.markdown
+57 text.html.markdown markup.heading.markdown heading.2.markdown entity.name.section.markdown
+>[Link back to H2](#id-goes-here)
+1 text.html.markdown meta.paragraph.markdown meta.link.inline.markdown punctuation.definition.link.title.begin.markdown
+16 text.html.markdown meta.paragraph.markdown meta.link.inline.markdown string.other.link.title.markdown
+17 text.html.markdown meta.paragraph.markdown meta.link.inline.markdown punctuation.definition.link.title.end.markdown
+18 text.html.markdown meta.paragraph.markdown meta.link.inline.markdown punctuation.definition.metadata.markdown
+31 text.html.markdown meta.paragraph.markdown meta.link.inline.markdown markup.underline.link.markdown
+32 text.html.markdown meta.paragraph.markdown meta.link.inline.markdown punctuation.definition.metadata.markdown
+>
+0 text.html.markdown
+>### Alternate heading styles:
+3 text.html.markdown markup.heading.markdown heading.3.markdown punctuation.definition.heading.markdown
+4 text.html.markdown markup.heading.markdown heading.3.markdown
+29 text.html.markdown markup.heading.markdown heading.3.markdown entity.name.section.markdown
+>Alternate Header 1
+18 text.html.markdown meta.paragraph.markdown
+>==================
+18 text.html.markdown meta.paragraph.markdown markup.heading.setext.1.markdown
+>Alternate Header 2
+18 text.html.markdown meta.paragraph.markdown
+>------------------
+18 text.html.markdown meta.paragraph.markdown markup.heading.setext.2.markdown
+>
+0 text.html.markdown
+><!-- html madness -->
+4 text.html.markdown comment.block.html punctuation.definition.comment.html
+18 text.html.markdown comment.block.html
+21 text.html.markdown comment.block.html punctuation.definition.comment.html
+><div class="custom-class" markdown="1">
+1 text.html.markdown meta.tag.structure.div.start.html punctuation.definition.tag.begin.html
+4 text.html.markdown meta.tag.structure.div.start.html entity.name.tag.html
+5 text.html.markdown meta.tag.structure.div.start.html
+10 text.html.markdown meta.tag.structure.div.start.html meta.attribute.class.html entity.other.attribute-name.html
+11 text.html.markdown meta.tag.structure.div.start.html meta.attribute.class.html punctuation.separator.key-value.html
+12 text.html.markdown meta.tag.structure.div.start.html meta.attribute.class.html string.quoted.double.html punctuation.definition.string.begin.html
+24 text.html.markdown meta.tag.structure.div.start.html meta.attribute.class.html string.quoted.double.html
+25 text.html.markdown meta.tag.structure.div.start.html meta.attribute.class.html string.quoted.double.html punctuation.definition.string.end.html
+26 text.html.markdown meta.tag.structure.div.start.html
+34 text.html.markdown meta.tag.structure.div.start.html meta.attribute.unrecognized.markdown.html entity.other.attribute-name.html
+35 text.html.markdown meta.tag.structure.div.start.html meta.attribute.unrecognized.markdown.html punctuation.separator.key-value.html
+36 text.html.markdown meta.tag.structure.div.start.html meta.attribute.unrecognized.markdown.html string.quoted.double.html punctuation.definition.string.begin.html
+37 text.html.markdown meta.tag.structure.div.start.html meta.attribute.unrecognized.markdown.html string.quoted.double.html
+38 text.html.markdown meta.tag.structure.div.start.html meta.attribute.unrecognized.markdown.html string.quoted.double.html punctuation.definition.string.end.html
+39 text.html.markdown meta.tag.structure.div.start.html punctuation.definition.tag.end.html
+>  <div>
+2 text.html.markdown
+3 text.html.markdown meta.tag.structure.div.start.html punctuation.definition.tag.begin.html
+6 text.html.markdown meta.tag.structure.div.start.html entity.name.tag.html
+7 text.html.markdown meta.tag.structure.div.start.html punctuation.definition.tag.end.html
+>    nested div
+14 text.html.markdown
+>  </div>
+2 text.html.markdown
+4 text.html.markdown meta.tag.structure.div.end.html punctuation.definition.tag.begin.html
+7 text.html.markdown meta.tag.structure.div.end.html entity.name.tag.html
+8 text.html.markdown meta.tag.structure.div.end.html punctuation.definition.tag.end.html
+>  <script type='text/x-koka'>
+2 text.html.markdown punctuation.whitespace.embedded.leading.html
+3 text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.begin.html
+9 text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html entity.name.tag.html
+10 text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html
+14 text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.type.html entity.other.attribute-name.html
+15 text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.type.html punctuation.separator.key-value.html
+16 text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.type.html string.quoted.single.html punctuation.definition.string.begin.html
+27 text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.type.html string.quoted.single.html
+28 text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html meta.attribute.type.html string.quoted.single.html punctuation.definition.string.end.html
+29 text.html.markdown meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.end.html
+>    function( x: int ) { return x*x; }
+38 text.html.markdown meta.embedded.block.html source.unknown
+>  </script>
+2 text.html.markdown meta.embedded.block.html source.unknown
+4 text.html.markdown meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.begin.html
+10 text.html.markdown meta.embedded.block.html meta.tag.metadata.script.end.html entity.name.tag.html
+11 text.html.markdown meta.embedded.block.html meta.tag.metadata.script.end.html punctuation.definition.tag.end.html
+>  This is a div _with_ underscores
+34 text.html.markdown
+>  and a & <b class="bold">bold</b> element.
+10 text.html.markdown
+11 text.html.markdown meta.tag.inline.b.start.html punctuation.definition.tag.begin.html
+12 text.html.markdown meta.tag.inline.b.start.html entity.name.tag.html
+13 text.html.markdown meta.tag.inline.b.start.html
+18 text.html.markdown meta.tag.inline.b.start.html meta.attribute.class.html entity.other.attribute-name.html
+19 text.html.markdown meta.tag.inline.b.start.html meta.attribute.class.html punctuation.separator.key-value.html
+20 text.html.markdown meta.tag.inline.b.start.html meta.attribute.class.html string.quoted.double.html punctuation.definition.string.begin.html
+24 text.html.markdown meta.tag.inline.b.start.html meta.attribute.class.html string.quoted.double.html
+25 text.html.markdown meta.tag.inline.b.start.html meta.attribute.class.html string.quoted.double.html punctuation.definition.string.end.html
+26 text.html.markdown meta.tag.inline.b.start.html punctuation.definition.tag.end.html
+30 text.html.markdown
+32 text.html.markdown meta.tag.inline.b.end.html punctuation.definition.tag.begin.html
+33 text.html.markdown meta.tag.inline.b.end.html entity.name.tag.html
+34 text.html.markdown meta.tag.inline.b.end.html punctuation.definition.tag.end.html
+43 text.html.markdown
+>  <style>
+2 text.html.markdown punctuation.whitespace.embedded.leading.html
+3 text.html.markdown meta.embedded.block.html meta.tag.metadata.style.start.html punctuation.definition.tag.begin.html
+8 text.html.markdown meta.embedded.block.html meta.tag.metadata.style.start.html entity.name.tag.html
+9 text.html.markdown meta.embedded.block.html meta.tag.metadata.style.start.html punctuation.definition.tag.end.html
+>    body { font: "Consolas" }
+4 text.html.markdown meta.embedded.block.html source.css
+8 text.html.markdown meta.embedded.block.html source.css meta.selector.css entity.name.tag.css
+9 text.html.markdown meta.embedded.block.html source.css
+10 text.html.markdown meta.embedded.block.html source.css meta.property-list.css punctuation.section.property-list.begin.bracket.curly.css
+11 text.html.markdown meta.embedded.block.html source.css meta.property-list.css
+15 text.html.markdown meta.embedded.block.html source.css meta.property-list.css meta.property-name.css support.type.property-name.css
+16 text.html.markdown meta.embedded.block.html source.css meta.property-list.css punctuation.separator.key-value.css
+17 text.html.markdown meta.embedded.block.html source.css meta.property-list.css
+18 text.html.markdown meta.embedded.block.html source.css meta.property-list.css meta.property-value.css string.quoted.double.css punctuation.definition.string.begin.css
+26 text.html.markdown meta.embedded.block.html source.css meta.property-list.css meta.property-value.css string.quoted.double.css
+27 text.html.markdown meta.embedded.block.html source.css meta.property-list.css meta.property-value.css string.quoted.double.css punctuation.definition.string.end.css
+28 text.html.markdown meta.embedded.block.html source.css meta.property-list.css
+29 text.html.markdown meta.embedded.block.html source.css meta.property-list.css punctuation.section.property-list.end.bracket.curly.css
+>  </style>
+2 text.html.markdown meta.embedded.block.html source.css
+3 text.html.markdown meta.embedded.block.html meta.tag.metadata.style.end.html punctuation.definition.tag.begin.html source.css-ignored-vscode
+4 text.html.markdown meta.embedded.block.html meta.tag.metadata.style.end.html punctuation.definition.tag.begin.html
+9 text.html.markdown meta.embedded.block.html meta.tag.metadata.style.end.html entity.name.tag.html
+10 text.html.markdown meta.embedded.block.html meta.tag.metadata.style.end.html punctuation.definition.tag.end.html
+></div>
+2 text.html.markdown meta.tag.structure.div.end.html punctuation.definition.tag.begin.html
+5 text.html.markdown meta.tag.structure.div.end.html entity.name.tag.html
+6 text.html.markdown meta.tag.structure.div.end.html punctuation.definition.tag.end.html
+>
+0 text.html.markdown
+>* Bullet lists are easy too
+1 text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown
+2 text.html.markdown markup.list.unnumbered.markdown
+27 text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown
+>- Another one
+1 text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown
+2 text.html.markdown markup.list.unnumbered.markdown
+13 text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown
+>+ Another one
+1 text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown
+2 text.html.markdown markup.list.unnumbered.markdown
+13 text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown
+>
+0 text.html.markdown markup.list.unnumbered.markdown
+>    + nested list
+4 text.html.markdown markup.list.unnumbered.markdown
+5 text.html.markdown markup.list.unnumbered.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown
+6 text.html.markdown markup.list.unnumbered.markdown markup.list.unnumbered.markdown
+17 text.html.markdown markup.list.unnumbered.markdown markup.list.unnumbered.markdown meta.paragraph.markdown
+>
+0 text.html.markdown markup.list.unnumbered.markdown markup.list.unnumbered.markdown
+>This is a paragraph, which is text surrounded by
+48 text.html.markdown meta.paragraph.markdown
+>whitespace. Paragraphs can be on one
+36 text.html.markdown meta.paragraph.markdown
+>line (or many), and can drone on for hours.
+43 text.html.markdown meta.paragraph.markdown
+>
+0 text.html.markdown
+>Now some inline markup like _italics_,  **bold**,
+28 text.html.markdown meta.paragraph.markdown
+29 text.html.markdown meta.paragraph.markdown markup.italic.markdown punctuation.definition.italic.markdown
+36 text.html.markdown meta.paragraph.markdown markup.italic.markdown
+37 text.html.markdown meta.paragraph.markdown markup.italic.markdown punctuation.definition.italic.markdown
+40 text.html.markdown meta.paragraph.markdown
+42 text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown
+46 text.html.markdown meta.paragraph.markdown markup.bold.markdown
+48 text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown
+49 text.html.markdown meta.paragraph.markdown
+>and `code()`. Note that underscores
+4 text.html.markdown meta.paragraph.markdown
+5 text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown punctuation.definition.raw.markdown
+11 text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown
+12 text.html.markdown meta.paragraph.markdown markup.inline.raw.string.markdown punctuation.definition.raw.markdown
+35 text.html.markdown meta.paragraph.markdown
+>in_words_are ignored.
+21 text.html.markdown meta.paragraph.markdown
+>
+0 text.html.markdown
+>````application/json
+4 text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown
+20 text.html.markdown markup.fenced_code.block.markdown fenced_code.block.language
+>  { value: ["or with a mime type"] }
+36 text.html.markdown markup.fenced_code.block.markdown
+>````
+4 text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown
+>
+0 text.html.markdown
+>> Blockquotes are like quoted text in email replies
+1 text.html.markdown markup.quote.markdown punctuation.definition.quote.begin.markdown
+2 text.html.markdown markup.quote.markdown
+51 text.html.markdown markup.quote.markdown meta.paragraph.markdown
+>>> And, they can be nested
+1 text.html.markdown markup.quote.markdown punctuation.definition.quote.begin.markdown
+2 text.html.markdown markup.quote.markdown markup.quote.markdown punctuation.definition.quote.begin.markdown
+3 text.html.markdown markup.quote.markdown markup.quote.markdown
+26 text.html.markdown markup.quote.markdown markup.quote.markdown meta.paragraph.markdown
+>
+0 text.html.markdown
+>1. A numbered list
+2 text.html.markdown markup.list.numbered.markdown punctuation.definition.list.begin.markdown
+3 text.html.markdown markup.list.numbered.markdown
+18 text.html.markdown markup.list.numbered.markdown meta.paragraph.markdown
+>    > Block quotes in list
+4 text.html.markdown markup.list.numbered.markdown
+5 text.html.markdown markup.list.numbered.markdown markup.quote.markdown punctuation.definition.quote.begin.markdown
+6 text.html.markdown markup.list.numbered.markdown markup.quote.markdown
+26 text.html.markdown markup.list.numbered.markdown markup.quote.markdown meta.paragraph.markdown
+>2. Which is numbered
+2 text.html.markdown markup.list.numbered.markdown punctuation.definition.list.begin.markdown
+3 text.html.markdown markup.list.numbered.markdown
+20 text.html.markdown markup.list.numbered.markdown meta.paragraph.markdown
+>3. With periods and a space
+2 text.html.markdown markup.list.numbered.markdown punctuation.definition.list.begin.markdown
+3 text.html.markdown markup.list.numbered.markdown
+27 text.html.markdown markup.list.numbered.markdown meta.paragraph.markdown
+>
+0 text.html.markdown markup.list.numbered.markdown
+>And now some code:
+18 text.html.markdown meta.paragraph.markdown
+>
+0 text.html.markdown
+>    // Code is just text indented a bit
+39 text.html.markdown markup.raw.block.markdown
+>    which(is_easy) to_remember();
+33 text.html.markdown markup.raw.block.markdown
+>
+0 text.html.markdown
+>And a block
+11 text.html.markdown meta.paragraph.markdown
+>
+0 text.html.markdown
+>~~~
+3 text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown
+>// Markdown extra adds un-indented code blocks too
+50 text.html.markdown markup.fenced_code.block.markdown
+>
+0 text.html.markdown markup.fenced_code.block.markdown
+>if (this_is_more_code == true && !indented) {
+45 text.html.markdown markup.fenced_code.block.markdown
+>    // tild wrapped code blocks, also not indented
+50 text.html.markdown markup.fenced_code.block.markdown
+>}
+1 text.html.markdown markup.fenced_code.block.markdown
+>~~~
+3 text.html.markdown markup.fenced_code.block.markdown punctuation.definition.markdown
+>
+0 text.html.markdown
+>Text with
+9 text.html.markdown meta.paragraph.markdown
+>two trailing spaces
+19 text.html.markdown meta.paragraph.markdown
+>(on the right)
+14 text.html.markdown meta.paragraph.markdown
+>can be used
+11 text.html.markdown meta.paragraph.markdown
+>for things like poems
+21 text.html.markdown meta.paragraph.markdown
+>
+0 text.html.markdown
+>### Horizontal rules
+3 text.html.markdown markup.heading.markdown heading.3.markdown punctuation.definition.heading.markdown
+4 text.html.markdown markup.heading.markdown heading.3.markdown
+20 text.html.markdown markup.heading.markdown heading.3.markdown entity.name.section.markdown
+>
+0 text.html.markdown
+>* * * *
+7 text.html.markdown meta.separator.markdown
+>****
+4 text.html.markdown meta.separator.markdown
+>--------------------------
+26 text.html.markdown meta.separator.markdown
+>
+0 text.html.markdown
+>![picture alt](/images/photo.jpeg "Title is optional")
+2 text.html.markdown meta.paragraph.markdown meta.image.inline.markdown punctuation.definition.link.description.begin.markdown
+13 text.html.markdown meta.paragraph.markdown meta.image.inline.markdown string.other.link.description.markdown
+14 text.html.markdown meta.paragraph.markdown meta.image.inline.markdown punctuation.definition.link.description.end.markdown
+15 text.html.markdown meta.paragraph.markdown meta.image.inline.markdown punctuation.definition.metadata.markdown
+33 text.html.markdown meta.paragraph.markdown meta.image.inline.markdown markup.underline.link.image.markdown
+34 text.html.markdown meta.paragraph.markdown meta.image.inline.markdown
+35 text.html.markdown meta.paragraph.markdown meta.image.inline.markdown string.other.link.description.title.markdown punctuation.definition.string.begin.markdown
+52 text.html.markdown meta.paragraph.markdown meta.image.inline.markdown string.other.link.description.title.markdown
+53 text.html.markdown meta.paragraph.markdown meta.image.inline.markdown string.other.link.description.title.markdown punctuation.definition.string.end.markdown
+54 text.html.markdown meta.paragraph.markdown meta.image.inline.markdown punctuation.definition.metadata.markdown
+>
+0 text.html.markdown
+>## Markdown plus tables ##
+2 text.html.markdown markup.heading.markdown heading.2.markdown punctuation.definition.heading.markdown
+3 text.html.markdown markup.heading.markdown heading.2.markdown
+23 text.html.markdown markup.heading.markdown heading.2.markdown entity.name.section.markdown
+24 text.html.markdown markup.heading.markdown heading.2.markdown
+26 text.html.markdown markup.heading.markdown heading.2.markdown punctuation.definition.heading.markdown
+>
+0 text.html.markdown
+>| Header | Header | Right  |
+1 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+9 text.html.markdown markup.table.markdown
+10 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+18 text.html.markdown markup.table.markdown
+19 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+27 text.html.markdown markup.table.markdown
+28 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+>| ------ | ------ | -----: |
+1 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+2 text.html.markdown markup.table.markdown
+8 text.html.markdown markup.table.markdown punctuation.separator.table.markdown
+9 text.html.markdown markup.table.markdown
+10 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+11 text.html.markdown markup.table.markdown
+17 text.html.markdown markup.table.markdown punctuation.separator.table.markdown
+18 text.html.markdown markup.table.markdown
+19 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+20 text.html.markdown markup.table.markdown
+26 text.html.markdown markup.table.markdown punctuation.separator.table.markdown
+27 text.html.markdown markup.table.markdown
+28 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+>|  Cell  |  Cell  |   $10  |
+1 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+9 text.html.markdown markup.table.markdown
+10 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+18 text.html.markdown markup.table.markdown
+19 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+27 text.html.markdown markup.table.markdown
+28 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+>|  Cell  |  Cell  |   $20  |
+1 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+9 text.html.markdown markup.table.markdown
+10 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+18 text.html.markdown markup.table.markdown
+19 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+27 text.html.markdown markup.table.markdown
+28 text.html.markdown markup.table.markdown punctuation.definition.table.markdown
+>
+0 text.html.markdown
+>* Outer pipes on tables are optional
+1 text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown
+2 text.html.markdown markup.list.unnumbered.markdown
+36 text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown
+>* Colon used for alignment (right versus left)
+1 text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown
+2 text.html.markdown markup.list.unnumbered.markdown
+46 text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown
+>
+0 text.html.markdown markup.list.unnumbered.markdown
+>## Markdown plus definition lists ##
+2 text.html.markdown markup.heading.markdown heading.2.markdown punctuation.definition.heading.markdown
+3 text.html.markdown markup.heading.markdown heading.2.markdown
+33 text.html.markdown markup.heading.markdown heading.2.markdown entity.name.section.markdown
+34 text.html.markdown markup.heading.markdown heading.2.markdown
+36 text.html.markdown markup.heading.markdown heading.2.markdown punctuation.definition.heading.markdown
+>
+0 text.html.markdown
+>Bottled water
+13 text.html.markdown meta.paragraph.markdown
+>: $ 1.25
+8 text.html.markdown meta.paragraph.markdown
+>: $ 1.55 (Large)
+16 text.html.markdown meta.paragraph.markdown
+>
+0 text.html.markdown
+>Milk
+4 text.html.markdown meta.paragraph.markdown
+>Pop
+3 text.html.markdown meta.paragraph.markdown
+>: $ 1.75
+8 text.html.markdown meta.paragraph.markdown
+>
+0 text.html.markdown
+>* Multiple definitions and terms are possible
+1 text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown
+2 text.html.markdown markup.list.unnumbered.markdown
+45 text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown
+>* Definitions can include multiple paragraphs too
+1 text.html.markdown markup.list.unnumbered.markdown punctuation.definition.list.begin.markdown
+2 text.html.markdown markup.list.unnumbered.markdown
+49 text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown
+>
+0 text.html.markdown markup.list.unnumbered.markdown
+>*[ABBR]: Markdown plus abbreviations (produces an <abbr> tag)
+1 text.html.markdown meta.paragraph.markdown
+2 text.html.markdown meta.paragraph.markdown meta.link.reference.markdown punctuation.definition.link.title.begin.markdown
+6 text.html.markdown meta.paragraph.markdown meta.link.reference.markdown string.other.link.title.markdown
+7 text.html.markdown meta.paragraph.markdown meta.link.reference.markdown punctuation.definition.link.title.end.markdown
+50 text.html.markdown meta.paragraph.markdown
+51 text.html.markdown meta.paragraph.markdown meta.tag.inline.abbr.start.html punctuation.definition.tag.begin.html
+55 text.html.markdown meta.paragraph.markdown meta.tag.inline.abbr.start.html entity.name.tag.html
+56 text.html.markdown meta.paragraph.markdown meta.tag.inline.abbr.start.html punctuation.definition.tag.end.html
+61 text.html.markdown meta.paragraph.markdown

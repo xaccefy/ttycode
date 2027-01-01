@@ -1,0 +1,260 @@
+>package foo;
+7 source.java meta.package.java keyword.other.package.java
+8 source.java meta.package.java
+11 source.java meta.package.java storage.modifier.package.java
+12 source.java meta.package.java punctuation.terminator.java
+>
+0 source.java
+>import org.junit.Test;
+6 source.java meta.import.java keyword.other.import.java
+7 source.java meta.import.java
+10 source.java meta.import.java storage.modifier.import.java
+11 source.java meta.import.java storage.modifier.import.java punctuation.separator.java
+16 source.java meta.import.java storage.modifier.import.java
+17 source.java meta.import.java storage.modifier.import.java punctuation.separator.java
+21 source.java meta.import.java storage.modifier.import.java
+22 source.java meta.import.java punctuation.terminator.java
+>import org.junit.runners.*;
+6 source.java meta.import.java keyword.other.import.java
+7 source.java meta.import.java
+10 source.java meta.import.java storage.modifier.import.java
+11 source.java meta.import.java storage.modifier.import.java punctuation.separator.java
+16 source.java meta.import.java storage.modifier.import.java
+17 source.java meta.import.java storage.modifier.import.java punctuation.separator.java
+24 source.java meta.import.java storage.modifier.import.java
+25 source.java meta.import.java storage.modifier.import.java punctuation.separator.java
+26 source.java meta.import.java storage.modifier.import.java variable.language.wildcard.java
+27 source.java meta.import.java punctuation.terminator.java
+>
+0 source.java
+>/*
+2 source.java comment.block.java punctuation.definition.comment.java
+> * Multi line comment
+21 source.java comment.block.java
+> */
+1 source.java comment.block.java
+3 source.java comment.block.java punctuation.definition.comment.java
+>public class TestClass {
+6 source.java meta.class.java storage.modifier.java
+7 source.java meta.class.java
+12 source.java meta.class.java meta.class.identifier.java storage.modifier.java
+13 source.java meta.class.java meta.class.identifier.java
+22 source.java meta.class.java meta.class.identifier.java entity.name.type.class.java
+23 source.java meta.class.java
+24 source.java meta.class.java punctuation.section.class.begin.bracket.curly.java
+>
+0 source.java meta.class.java meta.class.body.java
+>	private String aString;
+1 source.java meta.class.java meta.class.body.java
+8 source.java meta.class.java meta.class.body.java storage.modifier.java
+9 source.java meta.class.java meta.class.body.java
+15 source.java meta.class.java meta.class.body.java meta.definition.variable.java storage.type.java
+16 source.java meta.class.java meta.class.body.java meta.definition.variable.java
+23 source.java meta.class.java meta.class.body.java meta.definition.variable.java variable.other.definition.java
+24 source.java meta.class.java meta.class.body.java punctuation.terminator.java
+>
+0 source.java meta.class.java meta.class.body.java
+>	/**
+1 source.java meta.class.java meta.class.body.java comment.block.javadoc.java
+4 source.java meta.class.java meta.class.body.java comment.block.javadoc.java punctuation.definition.comment.java
+>	 * <p>Note:</p> Hello
+22 source.java meta.class.java meta.class.body.java comment.block.javadoc.java
+>	 * @param args
+4 source.java meta.class.java meta.class.body.java comment.block.javadoc.java
+10 source.java meta.class.java meta.class.body.java comment.block.javadoc.java keyword.other.documentation.javadoc.java
+11 source.java meta.class.java meta.class.body.java comment.block.javadoc.java
+15 source.java meta.class.java meta.class.body.java comment.block.javadoc.java variable.parameter.java
+>	 */
+2 source.java meta.class.java meta.class.body.java comment.block.javadoc.java
+4 source.java meta.class.java meta.class.body.java comment.block.javadoc.java punctuation.definition.comment.java
+>	public void doSomething(int a) {
+1 source.java meta.class.java meta.class.body.java
+7 source.java meta.class.java meta.class.body.java meta.method.java storage.modifier.java
+8 source.java meta.class.java meta.class.body.java meta.method.java
+12 source.java meta.class.java meta.class.body.java meta.method.java meta.method.return-type.java storage.type.primitive.java
+13 source.java meta.class.java meta.class.body.java meta.method.java
+24 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java entity.name.function.java
+25 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java punctuation.definition.parameters.begin.bracket.round.java
+28 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java storage.type.primitive.java
+29 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java
+30 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java variable.parameter.java
+31 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java punctuation.definition.parameters.end.bracket.round.java
+32 source.java meta.class.java meta.class.body.java meta.method.java
+33 source.java meta.class.java meta.class.body.java meta.method.java punctuation.section.method.begin.bracket.curly.java
+>		double b = 0.0;
+2 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+8 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java storage.type.primitive.java
+9 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java
+10 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java variable.other.definition.java
+11 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java
+12 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.assignment.java
+13 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+16 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java constant.numeric.decimal.java
+17 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java
+>		double c = 10e3;
+2 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+8 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java storage.type.primitive.java
+9 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java
+10 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java variable.other.definition.java
+11 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java
+12 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.assignment.java
+13 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+17 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java constant.numeric.decimal.java
+18 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java
+>		long l = 134l;
+2 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+6 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java storage.type.primitive.java
+7 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java
+8 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java variable.other.definition.java
+9 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java
+10 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.assignment.java
+11 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+15 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java constant.numeric.decimal.java
+16 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java
+>	}
+1 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+2 source.java meta.class.java meta.class.body.java meta.method.java punctuation.section.method.end.bracket.curly.java
+>
+0 source.java meta.class.java meta.class.body.java
+>	/*
+1 source.java meta.class.java meta.class.body.java
+3 source.java meta.class.java meta.class.body.java comment.block.java punctuation.definition.comment.java
+>	 * multiline comment
+21 source.java meta.class.java meta.class.body.java comment.block.java
+>	 */
+2 source.java meta.class.java meta.class.body.java comment.block.java
+4 source.java meta.class.java meta.class.body.java comment.block.java punctuation.definition.comment.java
+>	@SuppressWarnings(value = "aString")
+1 source.java meta.class.java meta.class.body.java
+2 source.java meta.class.java meta.class.body.java meta.declaration.annotation.java punctuation.definition.annotation.java
+18 source.java meta.class.java meta.class.body.java meta.declaration.annotation.java storage.type.annotation.java
+19 source.java meta.class.java meta.class.body.java meta.declaration.annotation.java punctuation.definition.annotation-arguments.begin.bracket.round.java
+24 source.java meta.class.java meta.class.body.java meta.declaration.annotation.java constant.other.key.java
+25 source.java meta.class.java meta.class.body.java meta.declaration.annotation.java
+26 source.java meta.class.java meta.class.body.java meta.declaration.annotation.java keyword.operator.assignment.java
+27 source.java meta.class.java meta.class.body.java meta.declaration.annotation.java
+28 source.java meta.class.java meta.class.body.java meta.declaration.annotation.java string.quoted.double.java punctuation.definition.string.begin.java
+35 source.java meta.class.java meta.class.body.java meta.declaration.annotation.java string.quoted.double.java
+36 source.java meta.class.java meta.class.body.java meta.declaration.annotation.java string.quoted.double.java punctuation.definition.string.end.java
+37 source.java meta.class.java meta.class.body.java meta.declaration.annotation.java punctuation.definition.annotation-arguments.end.bracket.round.java
+>	private long privateMethod(long b){
+1 source.java meta.class.java meta.class.body.java
+8 source.java meta.class.java meta.class.body.java meta.method.java storage.modifier.java
+9 source.java meta.class.java meta.class.body.java meta.method.java
+13 source.java meta.class.java meta.class.body.java meta.method.java meta.method.return-type.java storage.type.primitive.java
+14 source.java meta.class.java meta.class.body.java meta.method.java
+27 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java entity.name.function.java
+28 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java punctuation.definition.parameters.begin.bracket.round.java
+32 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java storage.type.primitive.java
+33 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java
+34 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java variable.parameter.java
+35 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java punctuation.definition.parameters.end.bracket.round.java
+36 source.java meta.class.java meta.class.body.java meta.method.java punctuation.section.method.begin.bracket.curly.java
+>		for (int i = 0; i < 9; i++) {
+2 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+5 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.control.java
+6 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+7 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.bracket.round.java
+10 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java storage.type.primitive.java
+11 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java
+12 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java variable.other.definition.java
+13 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java
+14 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.assignment.java
+15 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+16 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java constant.numeric.decimal.java
+17 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java
+20 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+21 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.comparison.java
+22 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+23 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java constant.numeric.decimal.java
+24 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java
+26 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+28 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.increment-decrement.java
+29 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.bracket.round.java
+30 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+31 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.section.block.begin.bracket.curly.java
+>			System.out.println("Hello" + i);
+3 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+9 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java variable.other.object.java
+10 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.separator.period.java
+13 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java variable.other.object.property.java
+14 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java punctuation.separator.period.java
+21 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java entity.name.function.java
+22 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java punctuation.definition.parameters.begin.bracket.round.java
+23 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java string.quoted.double.java punctuation.definition.string.begin.java
+28 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java string.quoted.double.java
+29 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java string.quoted.double.java punctuation.definition.string.end.java
+30 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java
+31 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java keyword.operator.arithmetic.java
+33 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java
+34 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.method-call.java punctuation.definition.parameters.end.bracket.round.java
+35 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java
+>		}
+2 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+3 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.section.block.end.bracket.curly.java
+>		return 10;
+2 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+8 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.control.java
+9 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+11 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java constant.numeric.decimal.java
+12 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java
+>	}
+1 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+2 source.java meta.class.java meta.class.body.java meta.method.java punctuation.section.method.end.bracket.curly.java
+>
+0 source.java meta.class.java meta.class.body.java
+>	//single line comment
+1 source.java meta.class.java meta.class.body.java punctuation.whitespace.comment.leading.java
+3 source.java meta.class.java meta.class.body.java comment.line.double-slash.java punctuation.definition.comment.java
+22 source.java meta.class.java meta.class.body.java comment.line.double-slash.java
+>	@Test
+1 source.java meta.class.java meta.class.body.java
+2 source.java meta.class.java meta.class.body.java meta.declaration.annotation.java punctuation.definition.annotation.java
+6 source.java meta.class.java meta.class.body.java meta.declaration.annotation.java storage.type.annotation.java
+>	public void someTests() {
+1 source.java meta.class.java meta.class.body.java
+7 source.java meta.class.java meta.class.body.java meta.method.java storage.modifier.java
+8 source.java meta.class.java meta.class.body.java meta.method.java
+12 source.java meta.class.java meta.class.body.java meta.method.java meta.method.return-type.java storage.type.primitive.java
+13 source.java meta.class.java meta.class.body.java meta.method.java
+22 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java entity.name.function.java
+23 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java punctuation.definition.parameters.begin.bracket.round.java
+24 source.java meta.class.java meta.class.body.java meta.method.java meta.method.identifier.java punctuation.definition.parameters.end.bracket.round.java
+25 source.java meta.class.java meta.class.body.java meta.method.java
+26 source.java meta.class.java meta.class.body.java meta.method.java punctuation.section.method.begin.bracket.curly.java
+>		int hex = 0x5;
+2 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+5 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java storage.type.primitive.java
+6 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java
+9 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java variable.other.definition.java
+10 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java
+11 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.assignment.java
+12 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+15 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java constant.numeric.hex.java
+16 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java
+>		Vector<Number> v = new Vector();
+2 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+8 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java storage.type.java
+9 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java punctuation.bracket.angle.java
+15 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java storage.type.generic.java
+16 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java punctuation.bracket.angle.java
+17 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java
+18 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java variable.other.definition.java
+19 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.definition.variable.java
+20 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.operator.assignment.java
+21 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+24 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java keyword.control.new.java
+25 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+31 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.function-call.java entity.name.function.java
+32 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.function-call.java punctuation.definition.parameters.begin.bracket.round.java
+33 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java meta.function-call.java punctuation.definition.parameters.end.bracket.round.java
+34 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java punctuation.terminator.java
+>	}
+1 source.java meta.class.java meta.class.body.java meta.method.java meta.method.body.java
+2 source.java meta.class.java meta.class.body.java meta.method.java punctuation.section.method.end.bracket.curly.java
+>
+0 source.java meta.class.java meta.class.body.java
+>
+0 source.java meta.class.java meta.class.body.java
+>}
+1 source.java meta.class.java punctuation.section.class.end.bracket.curly.java

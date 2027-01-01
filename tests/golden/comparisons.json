@@ -1,0 +1,1814 @@
+[
+{
+"name": "deletion",
+"trim": false,
+"old": "import { Link, List, Separator, Stack } from '@fluentui/react';\nimport { View } from '../../layout/layout';\n\nexport const OtherToolsView = () => {\n\treturn (\n\t\t<View title='Other Tools'>\n\t\t\t<Stack grow={true} verticalFill={true}>\n\t\t\t\t<Stack.Item>\n\t\t\t\t\t<List\n\t\t\t\t\t\titems={[\n\t\t\t\t\t\t\t{ name: 'VS Code Standup (Redomond)', href: 'https://vscode-standup.azurewebsites.net' },\n\t\t\t\t\t\t\t{ name: 'VS Code Standup (Zurich)', href: 'http://stand.azurewebsites.net/' },\n\t\t\t\t\t\t\t{},\n\t\t\t\t\t\t\t{ name: 'VS Code Errors', href: 'https://vscode-errors.azurewebsites.net' },\n\t\t\t\t\t\t\t{ name: 'VS Code GDPR', href: 'https://github.com/microsoft/vscode-gdpr-tooling' },\n\t\t\t\t\t\t]}\n\t\t\t\t\t\tonRenderCell={(item) => {\n\t\t\t\t\t\t\tif (!item?.name) {\n\t\t\t\t\t\t\t\treturn <Separator></Separator>\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\treturn <div style={{ marginBottom: 12 }}><Link href={item!.href} target='_blank'>{item!.name}</Link></div>\n\t\t\t\t\t\t}}\n\t\t\t\t\t>\n\t\t\t\t\t</List>\n\t\t\t\t</Stack.Item>\n\t\t\t</Stack>\n\t\t</View>\n\t);\n}",
+"new": "",
+"changes": [
+[
+"[1,30)",
+"[1,2)",
+[
+[
+"[1,1 -> 29,2]",
+"[1,1 -> 1,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[1,30)",
+"[1,2)"
+]
+]
+},
+{
+"name": "false-positive-move",
+"trim": false,
+"old": "includeIssuesWithoutMilestone: boolean = false,\n): Promise<ItemsResponseResult<MilestoneModel>> {\n\tconst milestones: ItemsResponseResult<MilestoneModel> = await this.fetchPagedData<MilestoneModel>(\n\t\toptions,\n\t\t'milestoneIssuesKey',\n\t\tPagedDataType.Milestones,\n\t\tPRType.All\n\t);\n\tif (includeIssuesWithoutMilestone) {\n\t\tconst additionalIssues: ItemsResponseResult<Issue> = await this.fetchPagedData<Issue>(\n\t\t\toptions,\n\t\t\t'noMilestoneIssuesKey',\n\t\t\tPagedDataType.IssuesWithoutMilestone,\n\t\t\tPRType.All\n\t\t);\n\t\tmilestones.items.push({\n\t\t\tmilestone: {\n\t\t\t\tcreatedAt: new Date(0).toDateString(),\n\t\t\t\tid: '',\n\t\t\t\ttitle: NO_MILESTONE,\n\t\t\t},\n\t\t\tissues: await Promise.all(additionalIssues.items.map(async (issue) => {\n\t\t\t\tconst githubRepository = await this.getRepoForIssue(issue);\n\t\t\t\treturn new IssueModel(githubRepository, githubRepository.remote, issue);\n\t\t\t})),\n\t\t});\n\t}\n\treturn milestones;\n}",
+"new": "includeIssuesWithoutMilestone: boolean = false,\n): Promise<ItemsResponseResult<MilestoneModel>> {\n\ttry {\n\t\tconst milestones: ItemsResponseResult<MilestoneModel> = await this.fetchPagedData<MilestoneModel>(\n\t\t\toptions,\n\t\t\t'milestoneIssuesKey',\n\t\t\tPagedDataType.Milestones,\n\t\t\tPRType.All\n\t\t);\n\t\tif (includeIssuesWithoutMilestone) {\n\t\t\tconst additionalIssues: ItemsResponseResult<Issue> = await this.fetchPagedData<Issue>(\n\t\t\t\toptions,\n\t\t\t\t'noMilestoneIssuesKey',\n\t\t\t\tPagedDataType.IssuesWithoutMilestone,\n\t\t\t\tPRType.All\n\t\t\t);\n\t\t\tmilestones.items.push({\n\t\t\t\tmilestone: {\n\t\t\t\t\tcreatedAt: new Date(0).toDateString(),\n\t\t\t\t\tid: '',\n\t\t\t\t\ttitle: NO_MILESTONE,\n\t\t\t\t},\n\t\t\t\tissues: await Promise.all(additionalIssues.items.map(async (issue) => {\n\t\t\t\t\tconst githubRepository = await this.getRepoForIssue(issue);\n\t\t\t\t\treturn new IssueModel(githubRepository, githubRepository.remote, issue);\n\t\t\t\t})),\n\t\t\t});\n\t\t}\n\t\treturn milestones;\n\t} catch (e) {\n\t\tLogger.error(`Error fetching milestone issues: ${e instanceof Error ? e.message : e}`, FolderRepositoryManager.ID);\n\t\treturn { hasMorePages: false, hasUnsearchedRepositories: false, items: [] };\n\t}\n}\n",
+"changes": [
+[
+"[3,29)",
+"[3,34)",
+[
+[
+"[3,1 -> 3,1]",
+"[3,1 -> 4,1]"
+],
+[
+"[3,1 -> 3,1]",
+"[4,1 -> 4,2]"
+],
+[
+"[4,1 -> 4,1]",
+"[5,1 -> 5,2]"
+],
+[
+"[5,1 -> 5,1]",
+"[6,1 -> 6,2]"
+],
+[
+"[6,1 -> 6,1]",
+"[7,1 -> 7,2]"
+],
+[
+"[7,1 -> 7,1]",
+"[8,1 -> 8,2]"
+],
+[
+"[8,1 -> 8,1]",
+"[9,1 -> 9,2]"
+],
+[
+"[9,1 -> 9,1]",
+"[10,1 -> 10,2]"
+],
+[
+"[10,1 -> 10,1]",
+"[11,1 -> 11,2]"
+],
+[
+"[11,1 -> 11,1]",
+"[12,1 -> 12,2]"
+],
+[
+"[12,1 -> 12,1]",
+"[13,1 -> 13,2]"
+],
+[
+"[13,1 -> 13,1]",
+"[14,1 -> 14,2]"
+],
+[
+"[14,1 -> 14,1]",
+"[15,1 -> 15,2]"
+],
+[
+"[15,1 -> 15,1]",
+"[16,1 -> 16,2]"
+],
+[
+"[16,1 -> 16,1]",
+"[17,1 -> 17,2]"
+],
+[
+"[17,1 -> 17,1]",
+"[18,1 -> 18,2]"
+],
+[
+"[18,1 -> 18,1]",
+"[19,1 -> 19,2]"
+],
+[
+"[19,1 -> 19,1]",
+"[20,1 -> 20,2]"
+],
+[
+"[20,1 -> 20,1]",
+"[21,1 -> 21,2]"
+],
+[
+"[21,1 -> 21,1]",
+"[22,1 -> 22,2]"
+],
+[
+"[22,1 -> 22,1]",
+"[23,1 -> 23,2]"
+],
+[
+"[23,1 -> 23,1]",
+"[24,1 -> 24,2]"
+],
+[
+"[24,1 -> 24,1]",
+"[25,1 -> 25,2]"
+],
+[
+"[25,1 -> 25,1]",
+"[26,1 -> 26,2]"
+],
+[
+"[26,1 -> 26,1]",
+"[27,1 -> 27,2]"
+],
+[
+"[27,1 -> 27,1]",
+"[28,1 -> 28,2]"
+],
+[
+"[28,1 -> 28,1]",
+"[29,1 -> 29,2]"
+],
+[
+"[29,1 -> 29,1]",
+"[30,1 -> 34,1]"
+]
+]
+],
+[
+"[30,30)",
+"[35,36)",
+[
+[
+"[29,2 -> 29,2]",
+"[34,2 -> 35,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[3,30)",
+"[3,36)"
+]
+]
+},
+{
+"name": "fuzzy-matching",
+"trim": false,
+"old": "\nconsole.log(1)\nconsole.log(2)\nconsole.log(3)\nconsole.log(4)\nconsole.log(5)\nconsole.log(6)\nconsole.log(7)\n",
+"new": "console.log(1);\nconsole.log(2);\nconsole.log(3);\nconsole.log(4);\n\nconsole.log(5);\nconsole.log(6);\nconsole.log(7);\n\n",
+"changes": [
+[
+"[1,9)",
+"[1,10)",
+[
+[
+"[1,1 -> 2,1]",
+"[1,1 -> 1,1]"
+],
+[
+"[2,15 -> 2,15]",
+"[1,15 -> 1,16]"
+],
+[
+"[3,15 -> 3,15]",
+"[2,15 -> 2,16]"
+],
+[
+"[4,15 -> 4,15]",
+"[3,15 -> 3,16]"
+],
+[
+"[5,15 -> 5,15]",
+"[4,15 -> 5,1]"
+],
+[
+"[6,15 -> 6,15]",
+"[6,15 -> 6,16]"
+],
+[
+"[7,15 -> 7,15]",
+"[7,15 -> 7,16]"
+],
+[
+"[8,15 -> 8,15]",
+"[8,15 -> 9,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[1,1)",
+"[1,9)"
+],
+[
+"[2,9)",
+"[10,10)"
+]
+]
+},
+{
+"name": "import-shifting",
+"trim": false,
+"old": "import { RuntimeMode } from './runtimeMode';\nimport { PromiseQueue } from './telemetry';\nimport { TestNotificationSender, TestUrlOpener } from './testHelpers';\n",
+"new": "import { RuntimeMode } from './runtimeMode';\nimport { PromiseQueue, TestPromiseQueue } from './telemetry';\nimport { TestNotificationSender, TestUrlOpener } from './testHelpers';\n",
+"changes": [
+[
+"[2,3)",
+"[2,3)",
+[
+[
+"[2,22 -> 2,22]",
+"[2,22 -> 2,40]"
+]
+]
+]
+],
+"quick": [
+[
+"[2,3)",
+"[2,3)"
+]
+]
+},
+{
+"name": "indentation",
+"trim": false,
+"old": "export function lineRangeMappingFromRangeMappings(alignments: RangeMapping[]): LineRangeMapping[] {\n\tconst changes: LineRangeMapping[] = [];\n\tfor (const g of group(\n\t\talignments,\n\t\t(a1, a2) =>\n\t\t\t(a2.originalRange.startLineNumber - (a1.originalRange.endLineNumber - (a1.originalRange.endColumn > 1 ? 0 : 1)) <= 1)\n\t\t\t|| (a2.modifiedRange.startLineNumber - (a1.modifiedRange.endLineNumber - (a1.modifiedRange.endColumn > 1 ? 0 : 1)) <= 1)\n\t)) {\n\t\tconst first = g[0];\n\t\tconst last = g[g.length - 1];\n\n\t\tchanges.push(new LineRangeMapping(\n\t\t\tnew LineRange(\n\t\t\t\tfirst.originalRange.startLineNumber,\n\t\t\t\tlast.originalRange.endLineNumber + (last.originalRange.endColumn > 1 || last.modifiedRange.endColumn > 1 ? 1 : 0)\n\t\t\t),\n\t\t\tnew LineRange(\n\t\t\t\tfirst.modifiedRange.startLineNumber,\n\t\t\t\tlast.modifiedRange.endLineNumber + (last.originalRange.endColumn > 1 || last.modifiedRange.endColumn > 1 ? 1 : 0)\n\t\t\t),\n\t\t\tg\n\t\t));\n\t}\n\n\tassertFn(() => {\n\t\treturn checkAdjacentItems(changes,\n\t\t\t(m1, m2) => m2.originalRange.startLineNumber - m1.originalRange.endLineNumberExclusive === m2.modifiedRange.startLineNumber - m1.modifiedRange.endLineNumberExclusive &&\n\t\t\t\t// There has to be an unchanged line in between (otherwise both diffs should have been joined)\n\t\t\t\tm1.originalRange.endLineNumberExclusive < m2.originalRange.startLineNumber &&\n\t\t\t\tm1.modifiedRange.endLineNumberExclusive < m2.modifiedRange.startLineNumber,\n\t\t);\n\t});\n\n\n\treturn changes;\n}",
+"new": "export function lineRangeMappingFromRangeMappings(alignments: RangeMapping[]): LineRangeMapping[] {\n\tconst changes: LineRangeMapping[] = [];\n\tfor (const g of group(\n\t\talignments,\n\t\t(a1, a2) =>\n\t\t\t(a2.originalRange.startLineNumber - (a1.originalRange.endLineNumber - (a1.originalRange.endColumn > 1 ? 0 : 1)) <= 1)\n\t\t\t|| (a2.modifiedRange.startLineNumber - (a1.modifiedRange.endLineNumber - (a1.modifiedRange.endColumn > 1 ? 0 : 1)) <= 1)\n\t)) {\n\t\tif (true) {\n\t\t\tconst first = g[0];\n\t\t\tconst last = g[g.length - 1];\n\n\t\t\tchanges.push(new LineRangeMapping(\n\t\t\t\tnew LineRange(\n\t\t\t\t\tfirst.originalRange.startLineNumber,\n\t\t\t\t\tlast.originalRange.endLineNumber + (last.originalRange.endColumn > 1 || last.modifiedRange.endColumn > 1 ? 1 : 0)\n\t\t\t\t),\n\t\t\t\tnew LineRange(\n\t\t\t\t\tfirst.modifiedRange.startLineNumber,\n\t\t\t\t\tlast.modifiedRange.endLineNumber + (last.originalRange.endColumn > 1 || last.modifiedRange.endColumn > 1 ? 1 : 0)\n\t\t\t\t),\n\t\t\t\tg\n\t\t\t));\n\t\t}\n\t}\n\n\tassertFn(() => {\n\t\treturn checkAdjacentItems(changes,\n\t\t\t(m1, m2) => m2.originalRange.startLineNumber - m1.originalRange.endLineNumberExclusive === m2.modifiedRange.startLineNumber - m1.modifiedRange.endLineNumberExclusive &&\n\t\t\t\t// There has to be an unchanged line in between (otherwise both diffs should have been joined)\n\t\t\t\tm1.originalRange.endLineNumberExclusive < m2.originalRange.startLineNumber &&\n\t\t\t\tm1.modifiedRange.endLineNumberExclusive < m2.modifiedRange.startLineNumber,\n\t\t);\n\t});\n\n\n\treturn changes;\n}",
+"changes": [
+[
+"[9,11)",
+"[9,12)",
+[
+[
+"[9,1 -> 9,1]",
+"[9,1 -> 10,1]"
+],
+[
+"[9,1 -> 9,1]",
+"[10,1 -> 10,2]"
+],
+[
+"[10,1 -> 10,1]",
+"[11,1 -> 11,2]"
+]
+]
+],
+[
+"[12,23)",
+"[13,25)",
+[
+[
+"[12,1 -> 12,1]",
+"[13,1 -> 13,2]"
+],
+[
+"[13,1 -> 13,1]",
+"[14,1 -> 14,2]"
+],
+[
+"[14,1 -> 14,1]",
+"[15,1 -> 15,2]"
+],
+[
+"[15,1 -> 15,1]",
+"[16,1 -> 16,2]"
+],
+[
+"[16,1 -> 16,1]",
+"[17,1 -> 17,2]"
+],
+[
+"[17,1 -> 17,1]",
+"[18,1 -> 18,2]"
+],
+[
+"[18,1 -> 18,1]",
+"[19,1 -> 19,2]"
+],
+[
+"[19,1 -> 19,1]",
+"[20,1 -> 20,2]"
+],
+[
+"[20,1 -> 20,1]",
+"[21,1 -> 21,2]"
+],
+[
+"[21,1 -> 21,1]",
+"[22,1 -> 22,2]"
+],
+[
+"[22,1 -> 22,1]",
+"[23,1 -> 23,2]"
+],
+[
+"[23,1 -> 23,1]",
+"[24,1 -> 25,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[9,11)",
+"[9,12)"
+],
+[
+"[12,23)",
+"[13,25)"
+]
+]
+},
+{
+"name": "intra-block-align",
+"trim": false,
+"old": "console.log(1);\nconsole.log(2);\nconsole.log(3);\nconsole.log(4);\n",
+"new": "console.log(1)\nconsole.log(2)\nconsole.log(4)\n",
+"changes": [
+[
+"[1,5)",
+"[1,4)",
+[
+[
+"[1,15 -> 1,16]",
+"[1,15 -> 1,15]"
+],
+[
+"[2,15 -> 3,16]",
+"[2,15 -> 2,15]"
+],
+[
+"[4,15 -> 4,16]",
+"[3,15 -> 3,15]"
+]
+]
+]
+],
+"quick": [
+[
+"[1,5)",
+"[1,4)"
+]
+]
+},
+{
+"name": "invalid-ranges",
+"trim": false,
+"old": "",
+"new": "Tempor duis sunt laborum aliqua id eu irure.\nConsequat aliquip excepteur.\nAdipisicing incididunt do magn.\n",
+"changes": [
+[
+"[1,2)",
+"[1,5)",
+[
+[
+"[1,1 -> 1,1]",
+"[1,1 -> 4,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[1,2)",
+"[1,5)"
+]
+]
+},
+{
+"name": "issue-131091",
+"trim": false,
+"old": "{\n\tif (A) {\n\t\tif (B) {\n\t\t\tdoit\n\t\t}\n\t}\n}\nC\nX\n",
+"new": "{\n\tif (A && B) {\n\t\tdoit\n\t}\n}\nC\nY\n",
+"changes": [
+[
+"[2,6)",
+"[2,4)",
+[
+[
+"[2,7 -> 3,7]",
+"[2,7 -> 2,11]"
+],
+[
+"[4,1 -> 4,2]",
+"[3,1 -> 3,1]"
+],
+[
+"[5,1 -> 6,1]",
+"[4,1 -> 4,1]"
+]
+]
+],
+[
+"[9,10)",
+"[7,8)",
+[
+[
+"[9,1 -> 9,2]",
+"[7,1 -> 7,2]"
+]
+]
+]
+],
+"quick": [
+[
+"[2,8)",
+"[2,6)"
+],
+[
+"[9,10)",
+"[7,8)"
+]
+]
+},
+{
+"name": "issue-185779",
+"trim": false,
+"old": "\n\tprivate doAddView(view: IView<TLayoutContext>, size: number | Sizing, index = this.viewItems.length, skipLayout?: boolean): void {\n\t\tif (this.state !== State.Idle) {\n\t\t\tthrow new Error('Cant modify splitview');\n\t\t}\n\n\t\tthis.state = State.Busy;\n\n\t\t// Add view\n\t\tconst container = $('.split-view-view');\n\n\t\tif (index === this.viewItems.length) {\n\t\t\tthis.viewContainer.appendChild(container);\n\t\t} else {\n\t\t\tthis.viewContainer.insertBefore(container, this.viewContainer.children.item(index));\n\t\t}\n\n\t\tconst onChangeDisposable = view.onDidChange(size => this.onViewChange(item, size));\n\t\tconst containerDisposable = toDisposable(() => this.viewContainer.removeChild(container));\n\t\tconst disposable = combinedDisposable(onChangeDisposable, containerDisposable);\n\n\t\tlet viewSize: ViewItemSize;\n\n\t\tif (typeof size === 'number') {\n\t\t\tviewSize = size;\n\t\t} else if (size.type === 'split') {\n\t\t\tviewSize = this.getViewSize(size.index) / 2;\n\t\t} else if (size.type === 'invisible') {\n\t\t\tviewSize = { cachedVisibleSize: size.cachedVisibleSize };\n\t\t} else {\n\t\t\tviewSize = view.minimumSize;\n\t\t}\n\n\t\tconst item = this.orientation === Orientation.VERTICAL\n\t\t\t? new VerticalViewItem(container, view, viewSize, disposable)\n\t\t\t: new HorizontalViewItem(container, view, viewSize, disposable);\n\n\t\tthis.viewItems.splice(index, 0, item);\n\n",
+"new": "\n\tprivate doAddView(view: IView<TLayoutContext>, size: number | Sizing, index = this.viewItems.length, skipLayout?: boolean): void {\n\t\tif (this.state !== State.Idle) {\n\t\t\tthrow new Error('Cant modify splitview');\n\t\t}\n\n\t\tthis.state = State.Busy;\n\n\t\t// Add view\n\t\tconst container = $('.split-view-view');\n\n\t\tif (index === this.viewItems.length) {\n\t\t\tthis.viewContainer.appendChild(container);\n\t\t} else {\n\t\t\tthis.viewContainer.insertBefore(container, this.viewContainer.children.item(index));\n\t\t}\n\n\t\tconst onChangeDisposable = view.onDidChange(size => this.onViewChange(item, size));\n\t\tconst containerDisposable = toDisposable(() => this.viewContainer.removeChild(container));\n\t\tconst disposable = combinedDisposable(onChangeDisposable, containerDisposable);\n\n\t\tlet viewSize: ViewItemSize;\n\n\t\tif (typeof size === 'number') {\n\t\t\tviewSize = size;\n\t\t} else {\n\t\t\tif (size.type === 'auto') {\n\t\t\t\tif (this.areViewsDistributed()) {\n\t\t\t\t\tsize = { type: 'distribute' };\n\t\t\t\t} else {\n\t\t\t\t\tsize = { type: 'split', index: size.index };\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tif (size.type === 'split') {\n\t\t\t\tviewSize = this.getViewSize(size.index) / 2;\n\t\t\t} else if (size.type === 'invisible') {\n\t\t\t\tviewSize = { cachedVisibleSize: size.cachedVisibleSize };\n\t\t\t} else {\n\t\t\t\tviewSize = view.minimumSize;\n\t\t\t}\n\t\t}\n\n\t\tconst item = this.orientation === Orientation.VERTICAL\n\t\t\t? new VerticalViewItem(container, view, viewSize, disposable)\n\t\t\t: new HorizontalViewItem(container, view, viewSize, disposable);\n\n\t\tthis.viewItems.splice(index, 0, item);\n\n",
+"changes": [
+[
+"[26,32)",
+"[26,42)",
+[
+[
+"[26,10 -> 26,10]",
+"[26,10 -> 35,4]"
+],
+[
+"[27,1 -> 27,1]",
+"[36,1 -> 36,2]"
+],
+[
+"[28,1 -> 28,1]",
+"[37,1 -> 37,2]"
+],
+[
+"[29,1 -> 29,1]",
+"[38,1 -> 38,2]"
+],
+[
+"[30,1 -> 30,1]",
+"[39,1 -> 39,2]"
+],
+[
+"[31,1 -> 31,1]",
+"[40,1 -> 40,2]"
+],
+[
+"[32,1 -> 32,1]",
+"[41,1 -> 42,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[26,32)",
+"[26,42)"
+]
+]
+},
+{
+"name": "issue-201713",
+"trim": false,
+"old": "const deletedCodeLineBreaksComputer = !renderSideBySide ? this._editors.modified._getViewModel()?.createLineBreaksComputer() : undefined;\nif (deletedCodeLineBreaksComputer) {\n\tfor (const a of alignmentsVal) {\n\t\tif (a.diff) {\n\t\t\tfor (let i = a.originalRange.startLineNumber; i < a.originalRange.endLineNumberExclusive; i++) {\n\t\t\t\tdeletedCodeLineBreaksComputer?.addRequest(this._editors.original.getModel()!.getLineContent(i), null, null);\n\t\t\t}\n\t\t}\n\t}\n}\n\nconst lineBreakData = deletedCodeLineBreaksComputer?.finalize() ?? [];\nlet lineBreakDataIdx = 0;",
+"new": "const deletedCodeLineBreaksComputer = !renderSideBySide ? this._editors.modified._getViewModel()?.createLineBreaksComputer() : undefined;\nif (deletedCodeLineBreaksComputer) {\n\tconst originalModel = this._editors.original.getModel()!;\n\tfor (const a of alignmentsVal) {\n\t\tif (a.diff) {\n\t\t\tfor (let i = a.originalRange.startLineNumber; i < a.originalRange.endLineNumberExclusive; i++) {\n\t\t\t\t// `i` can be out of bound when the diff has not been updated yet.\n\t\t\t\t// In this case, we do an early return.\n\t\t\t\t// TODO@hediet: Fix this by applying the edit directly to the diff model, so that the diff is always valid.\n\t\t\t\tif (i > originalModel.getLineCount()) {\n\t\t\t\t\treturn { orig: origViewZones, mod: modViewZones };\n\t\t\t\t}\n\t\t\t\tdeletedCodeLineBreaksComputer?.addRequest(originalModel.getLineContent(i), null, null);\n\t\t\t}\n\t\t}\n\t}\n}\n\nconst lineBreakData = deletedCodeLineBreaksComputer?.finalize() ?? [];\nlet lineBreakDataIdx = 0;",
+"changes": [
+[
+"[3,3)",
+"[3,4)",
+[
+[
+"[3,1 -> 3,1]",
+"[3,1 -> 4,1]"
+]
+]
+],
+[
+"[6,7)",
+"[7,14)",
+[
+[
+"[6,1 -> 6,34]",
+"[7,1 -> 13,34]"
+],
+[
+"[6,47 -> 6,61]",
+"[13,47 -> 13,47]"
+],
+[
+"[6,69 -> 6,73]",
+"[13,55 -> 13,55]"
+],
+[
+"[6,78 -> 6,81]",
+"[13,60 -> 13,60]"
+]
+]
+]
+],
+"quick": [
+[
+"[3,3)",
+"[3,4)"
+],
+[
+"[6,7)",
+"[7,14)"
+]
+]
+},
+{
+"name": "issue-202147-trimws",
+"trim": true,
+"old": "\n\n\t\titem.row!.domNode.classList.toggle('drop-target', item.dropTarget);\n\t}\n\n\na\nx\na\na\na",
+"new": "\n\n\t\titem.row!.domNode.classList.toggle('drop-target', item.dropTarget !== false);\n\t\tif (typeof item.dropTarget !== 'boolean') {\n\t\t\titem.row!.domNode.classList.toggle('drop-target-start', item.dropTarget.first);\n\t\t}\n\t}\n\n\na\nx\na\na\n",
+"changes": [
+[
+"[3,4)",
+"[3,7)",
+[
+[
+"[3,68 -> 4,1]",
+"[3,68 -> 7,1]"
+]
+]
+],
+[
+"[11,12)",
+"[14,15)",
+[
+[
+"[11,1 -> 11,2]",
+"[14,1 -> 14,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[3,4)",
+"[3,7)"
+],
+[
+"[11,12)",
+"[14,15)"
+]
+]
+},
+{
+"name": "issue-204948",
+"trim": false,
+"old": "    \"@babel/types\" \"^7.22.15\"\n\n\"@babel/traverse@^7.23.9\":\n  version \"7.23.9\"\n  resolved \"https://registry.yarnpkg.com/@babel/traverse/-/traverse-7.23.7.tgz#9a7bf285c928cb99b5ead19c3b1ce5b310c9c305\"\n  integrity sha512-tY3mM8rH9jM0YHFGyfC0/xf+SB5eKUu7HPj7/k3fpi9dAlsMc5YbQvDi0Sh2QTPXqMhyaAtzAr807TIyfQrmyg==\n  dependencies:\n    \"@babel/code-frame\" \"^7.23.5\"\n    \"@babel/generator\" \"^7.23.6\"",
+"new": "    \"@babel/types\" \"^7.22.15\"\n\n\"@babel/traverse@^7.23.9\":\n  version \"7.23.9\"\n  resolved \"https://registry.yarnpkg.com/@babel/traverse/-/traverse-7.23.7.tgz#9a7bf285c928cb99b5ead19c3b1ce5b310c9c305\"\n  integrity sha512-I/4UJ9vs90OkBtY6iiiTORVMyIhJ4kAVmsKo9KFc8UOxMeUfi2hvtIBsET5u9GizXE6/GFSuKCTNfgCswuEjRg==\n  dependencies:\n    \"@babel/code-frame\" \"^7.23.5\"\n    \"@babel/generator\" \"^7.23.6\"",
+"changes": [
+[
+"[6,7)",
+"[6,7)",
+[
+[
+"[6,20 -> 7,1]",
+"[6,20 -> 7,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[6,7)",
+"[6,7)"
+]
+]
+},
+{
+"name": "issue-214049",
+"trim": false,
+"old": "hello world; \ny",
+"new": "hello world;\n// new line\ny",
+"changes": [
+[
+"[1,2)",
+"[1,3)",
+[
+[
+"[1,13 -> 1,14]",
+"[1,13 -> 1,13]"
+],
+[
+"[2,1 -> 2,1]",
+"[2,1 -> 3,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[1,2)",
+"[1,3)"
+]
+]
+},
+{
+"name": "just-whitespace",
+"trim": false,
+"old": "console.log('foo'); ",
+"new": "console.log('foo');",
+"changes": [
+[
+"[1,2)",
+"[1,2)",
+[
+[
+"[1,20 -> 1,21]",
+"[1,20 -> 1,20]"
+]
+]
+]
+],
+"quick": [
+[
+"[1,2)",
+"[1,2)"
+]
+]
+},
+{
+"name": "minimal-diff-character",
+"trim": false,
+"old": "import * as path from 'path';\nimport { Command } from 'vscode';\nimport * as nls from 'vscode-nls';\n\n\"()()()()()()()()()()()()()\"",
+"new": "import * as path from 'path';\nimport { Command, commands } from 'vscode';\nimport * as nls from 'vscode-nls';\n\n\"Gallicum()est()divisa()in()partres()tres()quarum()unam()est()()()()()()()()()()()()\"",
+"changes": [
+[
+"[2,3)",
+"[2,3)",
+[
+[
+"[2,17 -> 2,17]",
+"[2,17 -> 2,27]"
+]
+]
+],
+[
+"[5,6)",
+"[5,6)",
+[
+[
+"[5,2 -> 5,4]",
+"[5,2 -> 5,61]"
+]
+]
+]
+],
+"quick": [
+[
+"[2,3)",
+"[2,3)"
+],
+[
+"[5,6)",
+"[5,6)"
+]
+]
+},
+{
+"name": "penalize-fragmentation",
+"trim": false,
+"old": "import { IChange, IDiffComputationResult } from 'vs/editor/common/diff/diffComputer';",
+"new": "import { IDocumentDiffProviderOptions } from 'vs/editor/common/diff/documentDiffProvider';\nimport { IChange } from 'vs/editor/common/diff/smartLinesDiffComputer';",
+"changes": [
+[
+"[1,2)",
+"[1,3)",
+[
+[
+"[1,1 -> 1,1]",
+"[1,1 -> 2,1]"
+],
+[
+"[1,17 -> 1,41]",
+"[2,17 -> 2,17]"
+],
+[
+"[1,72 -> 1,84]",
+"[2,48 -> 2,70]"
+]
+]
+]
+],
+"quick": [
+[
+"[1,2)",
+"[1,3)"
+]
+]
+},
+{
+"name": "random-match-1",
+"trim": false,
+"old": "const sourceActions = notebookKernelService.getSourceActions(notebook, editor.scopedContextKeyService);\n",
+"new": "const sourceActions = notebookKernelService.getSourceActions(notebookTextModel, scopedContextKeyService);\n",
+"changes": [
+[
+"[1,2)",
+"[1,2)",
+[
+[
+"[1,62 -> 1,79]",
+"[1,62 -> 1,81]"
+]
+]
+]
+],
+"quick": [
+[
+"[1,2)",
+"[1,2)"
+]
+]
+},
+{
+"name": "random-match-2",
+"trim": false,
+"old": "if (!all.length && !sourceActions.length) {\n\tconst activeNotebookModel = getNotebookEditorFromEditorPane(editorService.activeEditorPane)?.textModel;\n\tif (activeNotebookModel) {\n\t\tconst language = this.getSuggestedLanguage(activeNotebookModel);\n\t\tsuggestedExtension = language ? this.getSuggestedKernelFromLanguage(activeNotebookModel.viewType, language) : undefined;\n\t}\n\tif (suggestedExtension) {\n",
+"new": "if (!all.length && !sourceActions.length) {\n\tconst language = this.getSuggestedLanguage(notebookTextModel);\n\tsuggestedExtension = language ? this.getSuggestedKernelFromLanguage(notebookTextModel.viewType, language) : undefined;\n\tif (suggestedExtension) {\n",
+"changes": [
+[
+"[2,7)",
+"[2,4)",
+[
+[
+"[2,1 -> 4,2]",
+"[2,1 -> 2,1]"
+],
+[
+"[4,46 -> 4,53]",
+"[2,45 -> 2,46]"
+],
+[
+"[4,60 -> 4,60]",
+"[2,53 -> 2,57]"
+],
+[
+"[5,1 -> 5,2]",
+"[3,1 -> 3,1]"
+],
+[
+"[5,71 -> 5,78]",
+"[3,70 -> 3,71]"
+],
+[
+"[5,85 -> 5,85]",
+"[3,78 -> 3,82]"
+],
+[
+"[6,1 -> 7,1]",
+"[4,1 -> 4,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[2,7)",
+"[2,4)"
+]
+]
+},
+{
+"name": "random-match-3",
+"trim": false,
+"old": "const { selected, all, suggestions, hidden } = notebookKernelService.getMatchingKernel(notebook);\n",
+"new": "const scopedContextKeyService = editor.scopedContextKeyService;\nconst matchResult = notebookKernelService.getMatchingKernel(notebook);\nconst { selected, all } = matchResult;\n",
+"changes": [
+[
+"[1,2)",
+"[1,4)",
+[
+[
+"[1,6 -> 1,45]",
+"[1,6 -> 2,18]"
+],
+[
+"[2,1 -> 2,1]",
+"[3,1 -> 4,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[1,2)",
+"[1,4)"
+]
+]
+},
+{
+"name": "shifting-parameters",
+"trim": false,
+"old": "function x(alignments: RangeMapping[]): x[] { }\n",
+"new": "function x(alignments: RangeMapping[], originalLines: string[], modifiedLines: string[]): x[] { }\n",
+"changes": [
+[
+"[1,2)",
+"[1,2)",
+[
+[
+"[1,38 -> 1,38]",
+"[1,38 -> 1,88]"
+]
+]
+]
+],
+"quick": [
+[
+"[1,2)",
+"[1,2)"
+]
+]
+},
+{
+"name": "shifting-twice",
+"trim": false,
+"old": "\t\tfor (extendToBottom = 0; extendToBottom < linesBelow; extendToBottom++) {\n\t\t\tconst origLine = move.original.endLineNumberExclusive + extendToBottom;\n\t\t\tconst modLine = move.modified.endLineNumberExclusive + extendToBottom;\n\t\t\tif (origLine > originalLines.length || modLine > modifiedLines.length) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tif (modifiedSet.contains(modLine) || originalSet.contains(origLine)) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tif (!areLinesSimilar(originalLines[origLine - 1], modifiedLines[modLine - 1], timeout)) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\n\t\tif (extendToBottom > 0) {\n\t\t\toriginalSet.addRange(new LineRange(move.original.endLineNumberExclusive, move.original.endLineNumberExclusive + extendToBottom));\n\t\t\tmodifiedSet.addRange(new LineRange(move.modified.endLineNumberExclusive, move.modified.endLineNumberExclusive + extendToBottom));\n\t\t}",
+"new": "\t\tfor (extendToBottom = 0; extendToBottom < linesBelow; extendToBottom++) {\n\t\t\tconst origLine = move.original.endLineNumberExclusive + extendToBottom;\n\t\t\tconst modLine = move.modified.endLineNumberExclusive + extendToBottom;\n\t\t\tif (origLine > originalLines.length || modLine > modifiedLines.length) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tif (modifiedSet.contains(modLine) || originalSet.contains(origLine)) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tif (!areLinesSimilar(originalLines[origLine - 1], modifiedLines[modLine - 1], timeout)) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tif (originalLines[origLine - 1].trim().length !== 0) {\n\t\t\t\textendToBottomWithoutEmptyLines = extendToBottom + 1;\n\t\t\t}\n\t\t}\n\n\t\tif (extendToBottomWithoutEmptyLines > 0) {\n\t\t\toriginalSet.addRange(new LineRange(move.original.endLineNumberExclusive, move.original.endLineNumberExclusive + extendToBottomWithoutEmptyLines));\n\t\t\tmodifiedSet.addRange(new LineRange(move.modified.endLineNumberExclusive, move.modified.endLineNumberExclusive + extendToBottomWithoutEmptyLines));\n\t\t}",
+"changes": [
+[
+"[13,13)",
+"[13,16)",
+[
+[
+"[13,1 -> 13,1]",
+"[13,1 -> 16,1]"
+]
+]
+],
+[
+"[15,18)",
+"[18,21)",
+[
+[
+"[15,7 -> 15,21]",
+"[18,7 -> 18,38]"
+],
+[
+"[16,116 -> 16,130]",
+"[19,116 -> 19,147]"
+],
+[
+"[17,116 -> 17,130]",
+"[20,116 -> 20,147]"
+]
+]
+]
+],
+"quick": [
+[
+"[13,13)",
+"[13,16)"
+],
+[
+"[15,18)",
+"[18,21)"
+]
+]
+},
+{
+"name": "subword",
+"trim": false,
+"old": "import { EditorSimpleWorker } from 'vs/editor/common/services/editorSimpleWorker';\nimport { IEditorWorkerService, IUnicodeHighlightsResult } from 'vs/editor/common/services/editorWorker';\nimport { IModelService } from 'vs/editor/common/services/model';\n\nlet x: [IEditorWorkerService, EditorSimpleWorker, IModelService, IUnicodeHighlightsResult];",
+"new": "import { EditorSimpleWorker } from 'vs/editor/common/services/editorSimpleWorker';\nimport { IDiffComputationResult, IEditorWorkerService, IUnicodeHighlightsResult } from 'vs/editor/common/services/editorWorker';\nimport { IModelService } from 'vs/editor/common/services/model';\n\nlet x: [IEditorWorkerService, EditorSimpleWorker, IModelService, IUnicodeHighlightsResult];\nlet y: IDiffComputationResult;",
+"changes": [
+[
+"[2,3)",
+"[2,3)",
+[
+[
+"[2,9 -> 2,9]",
+"[2,9 -> 2,33]"
+]
+]
+],
+[
+"[6,6)",
+"[6,7)",
+[
+[
+"[5,92 -> 5,92]",
+"[5,92 -> 6,31]"
+]
+]
+]
+],
+"quick": [
+[
+"[2,3)",
+"[2,3)"
+],
+[
+"[6,6)",
+"[6,7)"
+]
+]
+},
+{
+"name": "trivial",
+"trim": false,
+"old": "",
+"new": "x",
+"changes": [
+[
+"[1,2)",
+"[1,2)",
+[
+[
+"[1,1 -> 1,1]",
+"[1,1 -> 1,2]"
+]
+]
+]
+],
+"quick": [
+[
+"[1,2)",
+"[1,2)"
+]
+]
+},
+{
+"name": "ts-advanced-bug",
+"trim": false,
+"old": "function compileProgram(): ExitStatus {\n    // First get any syntactic errors. \n    var diagnostics = program.getSyntacticDiagnostics();\n    reportDiagnostics(diagnostics);\n\n    // If we didn't have any syntactic errors, then also try getting the global and\n    // semantic errors.\n    if (diagnostics.length === 0) ",
+"new": "function compileProgram(): ExitStatus {\n    let diagnostics: Diagnostic[];\n    \n    // First get and report any syntactic errors.\n    diagnostics = program.getSyntacticDiagnostics();\n\n    // If we didn't have any syntactic errors, then also try getting the global and\n    // semantic errors.\n    if (diagnostics.length === 0) {",
+"changes": [
+[
+"[2,5)",
+"[2,6)",
+[
+[
+"[2,1 -> 2,1]",
+"[2,1 -> 4,1]"
+],
+[
+"[2,17 -> 2,17]",
+"[4,17 -> 4,28]"
+],
+[
+"[2,39 -> 2,40]",
+"[4,50 -> 4,50]"
+],
+[
+"[3,5 -> 3,9]",
+"[5,5 -> 5,5]"
+],
+[
+"[4,1 -> 5,1]",
+"[6,1 -> 6,1]"
+]
+]
+],
+[
+"[8,9)",
+"[9,10)",
+[
+[
+"[8,35 -> 8,35]",
+"[9,35 -> 9,36]"
+]
+]
+]
+],
+"quick": [
+[
+"[2,5)",
+"[2,6)"
+],
+[
+"[8,9)",
+"[9,10)"
+]
+]
+},
+{
+"name": "ts-class",
+"trim": false,
+"old": "\nclass Slice implements ISequence {\n\tprivate readonly elements: Int32Array;\n\tprivate readonly firstCharOnLineOffsets: Int32Array;\n\n\tconstructor(public readonly lines: string[], public readonly lineRange: OffsetRange) {\n\t\tlet chars = 0;\n\t\tthis.firstCharOnLineOffsets = new Int32Array(lineRange.length);\n\n\t\tfor (let i = lineRange.start; i < lineRange.endExclusive; i++) {\n\t\t\tconst line = lines[i];\n\t\t\tchars += line.length;\n\t\t\tthis.firstCharOnLineOffsets[i - lineRange.start] = chars + 1;\n\t\t\tchars++;\n\t\t}\n\n\t\tthis.elements = new Int32Array(chars);\n\t\tlet offset = 0;\n\t\tfor (let i = lineRange.start; i < lineRange.endExclusive; i++) {\n\t\t\tconst line = lines[i];\n\n\t\t\tfor (let i = 0; i < line.length; i++) {\n\t\t\t\tthis.elements[offset + i] = line.charCodeAt(i);\n\t\t\t}\n\t\t\toffset += line.length;\n\t\t\tif (i < lines.length - 1) {\n\t\t\t\tthis.elements[offset] = '\\n'.charCodeAt(0);\n\t\t\t\toffset += 1;\n\t\t\t}\n\t\t}\n\t}\n}\n",
+"new": "class Slice implements ISequence {\n\tprivate readonly elements: number[] = [];\n\tprivate readonly firstCharOnLineOffsets: number[] = [];\n\tprivate readonly trimStartLength: number[] = [];\n\n\tconstructor(public readonly lines: string[], public readonly lineRange: OffsetRange, public readonly considerWhitespaceChanges: boolean) {\n\t\tfor (let i = lineRange.start; i < lineRange.endExclusive; i++) {\n\t\t\tconst l = lines[i];\n\t\t\tconst l1 = considerWhitespaceChanges ? l : l.trimStart();\n\t\t\tconst line = considerWhitespaceChanges ? l1 : l1.trimEnd();\n\t\t\tthis.trimStartLength.push(l.length - l1.length);\n\n\t\t\tfor (let i = 0; i < line.length; i++) {\n\t\t\t\tthis.elements.push(line.charCodeAt(i));\n\t\t\t}\n\t\t\tif (i < lines.length - 1) {\n\t\t\t\tthis.elements.push('\\n'.charCodeAt(0));\n\t\t\t}\n\n\t\t\tthis.firstCharOnLineOffsets[i - lineRange.start] = this.elements.length;\n\t\t}\n\t}\n}\n",
+"changes": [
+[
+"[1,2)",
+"[1,1)",
+[
+[
+"[1,1 -> 2,1]",
+"[1,1 -> 1,1]"
+]
+]
+],
+[
+"[3,5)",
+"[2,5)",
+[
+[
+"[3,29 -> 3,39]",
+"[2,29 -> 2,42]"
+],
+[
+"[4,43 -> 4,53]",
+"[3,43 -> 4,49]"
+]
+]
+],
+[
+"[6,10)",
+"[6,7)",
+[
+[
+"[6,85 -> 9,1]",
+"[6,85 -> 6,140]"
+]
+]
+],
+[
+"[11,21)",
+"[8,12)",
+[
+[
+"[11,10 -> 21,1]",
+"[8,10 -> 12,1]"
+]
+]
+],
+[
+"[23,24)",
+"[14,15)",
+[
+[
+"[23,18 -> 23,33]",
+"[14,18 -> 14,24]"
+],
+[
+"[23,51 -> 23,51]",
+"[14,42 -> 14,43]"
+]
+]
+],
+[
+"[25,26)",
+"[16,16)",
+[
+[
+"[25,1 -> 26,1]",
+"[16,1 -> 16,1]"
+]
+]
+],
+[
+"[27,29)",
+"[17,18)",
+[
+[
+"[27,18 -> 27,29]",
+"[17,18 -> 17,24]"
+],
+[
+"[27,47 -> 28,16]",
+"[17,42 -> 17,43]"
+]
+]
+],
+[
+"[30,30)",
+"[19,21)",
+[
+[
+"[30,1 -> 30,1]",
+"[19,1 -> 21,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[1,2)",
+"[1,1)"
+],
+[
+"[3,5)",
+"[2,5)"
+],
+[
+"[6,10)",
+"[6,7)"
+],
+[
+"[11,21)",
+"[8,12)"
+],
+[
+"[23,24)",
+"[14,15)"
+],
+[
+"[25,26)",
+"[16,16)"
+],
+[
+"[27,29)",
+"[17,18)"
+],
+[
+"[30,30)",
+"[19,21)"
+]
+]
+},
+{
+"name": "ts-comments",
+"trim": false,
+"old": "interface Test {\n    /**\n     * Render +/- indicators for added/deleted changes.\n     * Defaults to true.\n     */\n    renderIndicators?: boolean;\n    /**\n     * Original model should be editable?\n     * Defaults to false.\n     */\n    originalEditable?: boolean;\n}",
+"new": "interface Test {\n    /**\n     * Render +/- indicators for added/deleted changes.\n     * Defaults to true.\n     */\n    renderIndicators?: boolean;\n    /**\n     * Shows icons in the glyph margin to revert changes.\n     * Default to true.\n     */\n    renderMarginRevertIcon?: boolean;\n    /**\n     * Original model should be editable?\n     * Defaults to false.\n     */\n    originalEditable?: boolean;\n}",
+"changes": [
+[
+"[7,7)",
+"[7,12)",
+[
+[
+"[7,1 -> 7,1]",
+"[7,1 -> 12,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[8,8)",
+"[8,13)"
+]
+]
+},
+{
+"name": "ts-diff-word-split",
+"trim": false,
+"old": "import { findLast } from 'vs/base/common/arrays';\nimport { Disposable } from 'vs/base/common/lifecycle';\nimport { ITransaction, observableValue, transaction } from 'vs/base/common/observable';\nimport { Range } from 'vs/editor/common/core/range';\nimport { ScrollType } from 'vs/editor/common/editorCommon';\nimport { IFooBar, IFoo } from 'foo';\n\nconsole.log(observableValue);\n\nconsole.log(observableValue);\n",
+"new": "import { findLast } from 'vs/base/common/arrays';\nimport { Disposable } from 'vs/base/common/lifecycle';\nimport { ITransaction, observableFromEvent, observableValue, transaction } from 'vs/base/common/observable';\nimport { Range } from 'vs/editor/common/core/range';\nimport { ScrollType } from 'vs/editor/common/editorCommon';\nimport { IFooBar, IBar, IFoo } from 'foo';\n\nconsole.log(observableFromEvent, observableValue);\n\nconsole.log(observableValue, observableFromEvent);\n",
+"changes": [
+[
+"[3,4)",
+"[3,4)",
+[
+[
+"[3,23 -> 3,23]",
+"[3,23 -> 3,44]"
+]
+]
+],
+[
+"[6,7)",
+"[6,7)",
+[
+[
+"[6,18 -> 6,18]",
+"[6,18 -> 6,24]"
+]
+]
+],
+[
+"[8,9)",
+"[8,9)",
+[
+[
+"[8,13 -> 8,13]",
+"[8,13 -> 8,34]"
+]
+]
+],
+[
+"[10,11)",
+"[10,11)",
+[
+[
+"[10,28 -> 10,28]",
+"[10,28 -> 10,49]"
+]
+]
+]
+],
+"quick": [
+[
+"[3,4)",
+"[3,4)"
+],
+[
+"[6,7)",
+"[6,7)"
+],
+[
+"[8,9)",
+"[8,9)"
+],
+[
+"[10,11)",
+"[10,11)"
+]
+]
+},
+{
+"name": "ts-example2-ts",
+"trim": false,
+"old": "function cloneTypeReference(source: TypeReference): TypeReference {\n    const type = <TypeReference>createType(source.flags);\n    type.symbol = source.symbol;\n    type.objectFlags = source.objectFlags;\n    type.target = source.target;\n    type.typeArguments = source.typeArguments;\n    return type;\n}",
+"new": "function cloneTypeReference(source: TypeReference): TypeReference {\n    const type = <TypeReference>createType(source.flags);\n    type.symbol = source.symbol;\n    type.objectFlags = source.objectFlags;\n    type.target = source.target;\n    type.resolvedTypeArguments = source.resolvedTypeArguments;\n    return type;\n}\n\nfunction createDeferredTypeReference(): DeferredTypeReference {\n    const aliasSymbol = getAliasSymbolForTypeNode(node);\n    const aliasTypeArguments = getTypeArgumentsForAliasSymbol(aliasSymbol);\n    type.target = target;\n    type.node = node;\n    type.mapper = mapper;\n    type.aliasSymbol = aliasSymbol;\n    return type;\n}\n\nfunction getTypeArguments(type: TypeReference): ReadonlyArray<Type> {\n    if (!type.resolvedTypeArguments) {\n        const node = type.node;\n    }\n    return type.resolvedTypeArguments;\n}",
+"changes": [
+[
+"[6,7)",
+"[6,17)",
+[
+[
+"[6,10 -> 6,11]",
+"[6,10 -> 6,19]"
+],
+[
+"[6,33 -> 6,34]",
+"[6,41 -> 6,50]"
+],
+[
+"[7,1 -> 7,1]",
+"[7,1 -> 17,1]"
+]
+]
+],
+[
+"[9,9)",
+"[19,26)",
+[
+[
+"[8,2 -> 8,2]",
+"[18,2 -> 25,2]"
+]
+]
+]
+],
+"quick": [
+[
+"[6,7)",
+"[6,17)"
+],
+[
+"[9,9)",
+"[19,26)"
+]
+]
+},
+{
+"name": "ts-fragmented-eager-diffing2",
+"trim": false,
+"old": "import { assertIsDefined } from 'vs/base/common/types';\nimport { IInstantiationService, ServicesAccessor } from 'vs/platform/instantiation/common/instantiation';\nimport { MenuId, Action2, IAction2Options, IMenuService, SubmenuItemAction } from 'vs/platform/actions/common/actions';\nimport { createActionViewItem } from 'vs/platform/actions/browser/menuEntryActionViewItem';\nimport { parseLinkedText } from 'vs/base/common/linkedText';\nimport { IOpenerService } from 'vs/platform/opener/common/opener';",
+"new": "import { assertIsDefined } from 'vs/base/common/types';\nimport { IInstantiationService, ServicesAccessor } from 'vs/platform/instantiation/common/instantiation';\nimport { MenuId, Action2, IAction2Options, SubmenuItemAction } from 'vs/platform/actions/common/actions';\nimport { createActionViewItem } from 'vs/platform/actions/browser/menuEntryActionViewItem';\nimport { parseLinkedText } from 'vs/base/common/linkedText';\nimport { IOpenerService } from 'vs/platform/opener/common/opener';",
+"changes": [
+[
+"[3,4)",
+"[3,4)",
+[
+[
+"[3,43 -> 3,57]",
+"[3,43 -> 3,43]"
+]
+]
+]
+],
+"quick": [
+[
+"[3,4)",
+"[3,4)"
+]
+]
+},
+{
+"name": "ts-fragmented-eager-diffing3",
+"trim": false,
+"old": "import { assertIsDefined } from 'vs/base/common/types';\nimport { IInstantiationService, ServicesAccessor } from 'vs/platform/instantiation/common/instantiation';\nimport { MenuId, Action2, IAction2Options, IMenuServiceFooManager, ServiceManagerLocator } from 'vs/platform/actions/common/actions';\nimport { createActionViewItem } from 'vs/platform/actions/browser/menuEntryActionViewItem';\nimport { parseLinkedText } from 'vs/base/common/linkedText';\nimport { IOpenerService } from 'vs/platform/opener/common/opener';\nISFM,SML,SFMKL\n\nconsole.log(MenuId, Action2, IAction2Options, IMenuServiceFooManager, ServiceManagerLocator);",
+"new": "import { assertIsDefined } from 'vs/base/common/types';\nimport { IInstantiationService, ServicesAccessor } from 'vs/platform/instantiation/common/instantiation';\nimport { MenuId, Action2, IAction2Options, ServiceManagerLocator } from 'vs/platform/actions/common/actions';\nimport { createActionViewItem } from 'vs/platform/actions/browser/menuEntryActionViewItem';\nimport { parseLinkedText } from 'vs/base/common/linkedText';\nimport { IOpenerService } from 'vs/platform/opener/common/opener';\nSML\n\nconsole.log(MenuId, Action2, IAction2Options, ServiceManagerLocator);",
+"changes": [
+[
+"[3,4)",
+"[3,4)",
+[
+[
+"[3,43 -> 3,67]",
+"[3,43 -> 3,43]"
+]
+]
+],
+[
+"[7,8)",
+"[7,8)",
+[
+[
+"[7,1 -> 7,6]",
+"[7,1 -> 7,1]"
+],
+[
+"[7,9 -> 7,15]",
+"[7,4 -> 7,4]"
+]
+]
+],
+[
+"[9,10)",
+"[9,10)",
+[
+[
+"[9,46 -> 9,70]",
+"[9,46 -> 9,46]"
+]
+]
+]
+],
+"quick": [
+[
+"[3,4)",
+"[3,4)"
+],
+[
+"[7,8)",
+"[7,8)"
+],
+[
+"[9,10)",
+"[9,10)"
+]
+]
+},
+{
+"name": "ts-import-ws-affinity",
+"trim": false,
+"old": "import { handledConflictMinimapOverViewRulerColor, unhandledConflictMinimapOverViewRulerColor } from 'vs/workbench/contrib/mergeEditor/browser/view/colors';\nimport { EditorGutter, IGutterItemInfo, IGutterItemView } from '../editorGutter';\nimport { CodeEditorView } from './codeEditorView';\n",
+"new": "import { handledConflictMinimapOverViewRulerColor, unhandledConflictMinimapOverViewRulerColor } from 'vs/workbench/contrib/mergeEditor/browser/view/colors';\nimport { EditorGutter, IGutterItemInfo, IGutterItemView } from '../editorGutter';\nimport { CodeEditorView, TitleMenu } from './codeEditorView';\n",
+"changes": [
+[
+"[3,4)",
+"[3,4)",
+[
+[
+"[3,24 -> 3,24]",
+"[3,24 -> 3,35]"
+]
+]
+]
+],
+"quick": [
+[
+"[3,4)",
+"[3,4)"
+]
+]
+},
+{
+"name": "ts-insert",
+"trim": false,
+"old": "const sequence2 = new SequenceFromIntArray(tgtDocLines);",
+"new": "const sequence2 = new LineSequence(tgtDocLines, modifiedLines);",
+"changes": [
+[
+"[1,2)",
+"[1,2)",
+[
+[
+"[1,23 -> 1,43]",
+"[1,23 -> 1,35]"
+],
+[
+"[1,55 -> 1,55]",
+"[1,47 -> 1,62]"
+]
+]
+]
+],
+"quick": [
+[
+"[1,2)",
+"[1,2)"
+]
+]
+},
+{
+"name": "ts-methods",
+"trim": false,
+"old": "interface Test {\n    getDecorationsInViewport(visibleRange: Range): ViewModelDecoration[];\n\tgetViewLineRenderingData(visibleRange: Range, lineNumber: number): ViewLineRenderingData;\n    getViewLineData(lineNumber: number): ViewLineData;\n}",
+"new": "interface Test {\n    getDecorationsInViewport(visibleRange: Range): ViewModelDecoration[];\n    getViewportViewLineRenderingData(visibleRange: Range, lineNumber: number): ViewLineRenderingData;\n    getViewLineRenderingData(lineNumber: number): ViewLineRenderingData;\n    getViewLineData(lineNumber: number): ViewLineData;\n}",
+"changes": [
+[
+"[3,4)",
+"[3,5)",
+[
+[
+"[3,1 -> 3,2]",
+"[3,1 -> 3,5]"
+],
+[
+"[3,5 -> 3,5]",
+"[3,8 -> 3,16]"
+],
+[
+"[4,1 -> 4,1]",
+"[4,1 -> 5,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[3,4)",
+"[3,5)"
+]
+]
+},
+{
+"name": "ts-shift-to-ws",
+"trim": false,
+"old": "const childEndsAfterEnd = lengthGreaterThanEqual(nodeOffsetEnd, endOffset);\nif (childEndsAfterEnd) {\n    // No child after this child in the requested window, don't recurse\n    node = child;\n    level++;\n    continue whileLoop;\n}\n\nconst shouldContinue = collectBrackets(child, nodeOffsetStart, nodeOffsetEnd, startOffset, endOffset, push, level + 1, levelPerBracketType);\nif (!shouldContinue) {\n    return false;\n}",
+"new": "const childEndsAfterEnd = lengthGreaterThanEqual(nodeOffsetEnd, endOffset);\nif (childEndsAfterEnd) {\n    // No child after this child in the requested window, don't recurse\n    node = child;\n    level++;\n    continue whileLoop;\n}\n\nconst shouldContinue = collectBrackets(child, nodeOffsetStart, nodeOffsetEnd, startOffset, endOffset, push, level + 1, levelPerBracket + 1, levelPerBracketType);\nif (!shouldContinue) {\n    return false;\n}",
+"changes": [
+[
+"[9,10)",
+"[9,10)",
+[
+[
+"[9,119 -> 9,119]",
+"[9,119 -> 9,140]"
+]
+]
+]
+],
+"quick": [
+[
+"[9,10)",
+"[9,10)"
+]
+]
+},
+{
+"name": "ts-shifting",
+"trim": false,
+"old": "[\n\t{\n\t\t\"identifier\": {\n\t\t\t\"id\": \"pflannery.vscode-versionlens\",\n\t\t\t\"uuid\": \"07fc4a0a-11fc-4121-ba9a-f0d534c729d8\"\n\t\t},\n\t\t\"preRelease\": false,\n\t\t\"version\": \"1.0.9\",\n\t\t\"installed\": true\n\t},\n\t{\n\t\t\"identifier\": {\n\t\t\t\"id\": \"sumneko.lua\",\n\t\t\t\"uuid\": \"3a15b5a7-be12-47e3-8445-88ee3eabc8b2\"\n\t\t},\n\t\t\"preRelease\": false,\n\t\t\"version\": \"3.5.6\",\n\t\t\"installed\": true\n\t},\n\t{\n\t\t\"identifier\": {\n\t\t\t\"id\": \"vscode.bat\",\n\t\t\t\"uuid\": \"5ef96c58-076f-4167-8e40-62c9deb00496\"\n\t\t},\n\t\t\"preRelease\": false,\n\t\t\"version\": \"1.0.0\"\n\t}\n]",
+"new": "[\n\t{\n\t\t\"identifier\": {\n\t\t\t\"id\": \"pflannery.vscode-versionlens\",\n\t\t\t\"uuid\": \"07fc4a0a-11fc-4121-ba9a-f0d534c729d8\"\n\t\t},\n\t\t\"preRelease\": false,\n\t\t\"version\": \"1.0.9\",\n\t\t\"installed\": true\n\t},\n\t{\n\t\t\"identifier\": {\n\t\t\t\"id\": \"vscode.bat\",\n\t\t\t\"uuid\": \"5ef96c58-076f-4167-8e40-62c9deb00496\"\n\t\t},\n\t\t\"preRelease\": false,\n\t\t\"version\": \"1.0.0\"\n\t}\n]",
+"changes": [
+[
+"[11,20)",
+"[11,11)",
+[
+[
+"[11,1 -> 20,1]",
+"[11,1 -> 11,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[13,22)",
+"[13,13)"
+]
+]
+},
+{
+"name": "ts-strings",
+"trim": false,
+"old": "interface Test {\n    /**\n     * Controls whether the fold actions in the gutter stay always visible or hide unless the mouse is over the gutter.\n     * Defaults to 'mouseover'.\n     */\n    showFoldingControls?: 'always' | 'mouseover';\n}\n",
+"new": "interface Test {\n    /**\n     * Controls whether the fold actions in the gutter stay always visible or hide unless the mouse is over the gutter.\n     * Defaults to 'mouseover'.\n     */\n    showFoldingControls?: 'always' | 'never' | 'mouseover';\n}\n",
+"changes": [
+[
+"[6,7)",
+"[6,7)",
+[
+[
+"[6,35 -> 6,35]",
+"[6,35 -> 6,45]"
+]
+]
+]
+],
+"quick": [
+[
+"[6,7)",
+"[6,7)"
+]
+]
+},
+{
+"name": "ts-too-much-minimization",
+"trim": false,
+"old": "class Test {\n    protected readonly checkboxesVisible = observableFromEvent<boolean>(\n        this.configurationService.onDidChangeConfiguration,\n        () => /** @description checkboxesVisible */ this.configurationService.getValue('mergeEditor.showCheckboxes') ?? false\n    );\n\n    protected readonly showDeletionMarkers = observableFromEvent<boolean>(\n        this.configurationService.onDidChangeConfiguration,\n        () => /** @description showDeletionMarkers */ this.configurationService.getValue('mergeEditor.showDeletionMarkers')\n    );\n\n    public readonly editor = this.instantiationService.createInstance(\n        CodeEditorWidget,\n        this.htmlElements.editor,\n        {},\n        {\n            contributions: this.getEditorContributions(),\n        }\n    );\n}\n",
+"new": "class Test {\n    protected readonly checkboxesVisible = observableFromEvent<boolean>(\n        this.configurationService.onDidChangeConfiguration,\n        () => /** @description checkboxesVisible */ this.configurationService.getValue('mergeEditor.showCheckboxes') ?? false\n    );\n\n    protected readonly showDeletionMarkers = observableFromEvent<boolean>(\n        this.configurationService.onDidChangeConfiguration,\n        () => /** @description showDeletionMarkers */ this.configurationService.getValue('mergeEditor.showDeletionMarkers') ?? true\n    );\n\n    protected readonly useSimplifiedDecorations = observableFromEvent<boolean>(\n        this.configurationService.onDidChangeConfiguration,\n        () => /** @description useSimplifiedDecorations */ this.configurationService.getValue('mergeEditor.useSimplifiedDecorations') ?? false\n    );\n\n    public readonly editor = this.instantiationService.createInstance(\n        CodeEditorWidget,\n        this.htmlElements.editor,\n        {},\n        {\n            contributions: this.getEditorContributions(),\n        }\n    );\n}\n",
+"changes": [
+[
+"[9,10)",
+"[9,15)",
+[
+[
+"[9,124 -> 10,1]",
+"[9,124 -> 15,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[9,10)",
+"[9,15)"
+]
+]
+},
+{
+"name": "ts-unfragmented-diffing",
+"trim": false,
+"old": "import { KeyCode, KeyMod } from 'vs/base/common/keyCodes';\nimport { Disposable } from 'vs/base/common/lifecycle';\nimport { ICodeEditor } from 'vs/editor/browser/editorBrowser';\nimport { EditorAction, EditorCommand, registerEditorAction, registerEditorCommand, registerEditorContribution, ServicesAccessor } from 'vs/editor/browser/editorExtensions';\nimport { IEditorContribution } from 'vs/editor/common/editorCommon';\nimport { EditorContextKeys } from 'vs/editor/common/editorContextKeys';\nimport * as languages from 'vs/editor/common/languages';\nimport { TriggerContext } from 'vs/editor/contrib/parameterHints/browser/parameterHintsModel';\nimport { Context } from 'vs/editor/contrib/parameterHints/browser/provideSignatureHelp';\nimport * as nls from 'vs/nls';\nimport { ContextKeyExpr } from 'vs/platform/contextkey/common/contextkey';\nimport { IInstantiationService } from 'vs/platform/instantiation/common/instantiation';\nimport { KeybindingWeight } from 'vs/platform/keybinding/common/keybindingsRegistry';\nimport { ParameterHintsWidget } from './parameterHintsWidget';\n",
+"new": "import { KeyCode, KeyMod } from 'vs/base/common/keyCodes';\nimport { Lazy } from 'vs/base/common/lazy';\nimport { Disposable } from 'vs/base/common/lifecycle';\nimport { ICodeEditor } from 'vs/editor/browser/editorBrowser';\nimport { EditorAction, EditorCommand, registerEditorAction, registerEditorCommand, registerEditorContribution, ServicesAccessor } from 'vs/editor/browser/editorExtensions';\nimport { IEditorContribution } from 'vs/editor/common/editorCommon';\nimport { EditorContextKeys } from 'vs/editor/common/editorContextKeys';\nimport * as languages from 'vs/editor/common/languages';\nimport { ILanguageFeaturesService } from 'vs/editor/common/services/languageFeatures';\nimport { ParameterHintsModel, TriggerContext } from 'vs/editor/contrib/parameterHints/browser/parameterHintsModel';\nimport { Context } from 'vs/editor/contrib/parameterHints/browser/provideSignatureHelp';\nimport * as nls from 'vs/nls';\nimport { ContextKeyExpr } from 'vs/platform/contextkey/common/contextkey';\nimport { IInstantiationService } from 'vs/platform/instantiation/common/instantiation';\nimport { KeybindingWeight } from 'vs/platform/keybinding/common/keybindingsRegistry';\nimport { ParameterHintsWidget } from './parameterHintsWidget';\n",
+"changes": [
+[
+"[2,2)",
+"[2,3)",
+[
+[
+"[2,1 -> 2,1]",
+"[2,1 -> 3,1]"
+]
+]
+],
+[
+"[8,9)",
+"[9,11)",
+[
+[
+"[8,9 -> 8,9]",
+"[9,9 -> 10,30]"
+]
+]
+]
+],
+"quick": [
+[
+"[2,2)",
+"[2,3)"
+],
+[
+"[8,9)",
+"[9,11)"
+]
+]
+},
+{
+"name": "ts-unit-test",
+"trim": false,
+"old": "test(() => {\n    it(() => {\n        console.log(1);\n    })\n\n    it(() => {\n    })\n});\n\ntest(() => {\n    it(() => {\n        console.log(1);\n    })\n\n    it(() => {\n    })\n});",
+"new": "test(() => {\n    it(() => {\n        console.log(1);\n    })\n\n    it(() => {\n2        console.log(2);\n    })\n\n    it(() => {\n    \n    })\n});\n\ntest(() => {\n    it(() => {\n        console.log(1);\n    })\n\n    it(() => {\n    })\n\n    it(() => {\n    \n    })\n});",
+"changes": [
+[
+"[7,7)",
+"[7,12)",
+[
+[
+"[7,1 -> 7,1]",
+"[7,1 -> 12,1]"
+]
+]
+],
+[
+"[17,17)",
+"[22,26)",
+[
+[
+"[17,1 -> 17,1]",
+"[22,1 -> 26,1]"
+]
+]
+]
+],
+"quick": [
+[
+"[7,7)",
+"[7,12)"
+],
+[
+"[17,17)",
+"[22,26)"
+]
+]
+},
+{
+"name": "word-shared-letters",
+"trim": false,
+"old": "// test case 1:\n{\n\tconst abc = 1;\n}\n\n// test case 2:\n{\n\tconst private = 1;\n}\n\n// test case 3:\n{\n\tconst abc1 = 1;\n}\n\n// test case 4:\n{\n\tconst index = 1;\n}\n\n// test case 5:\n{\n\tconst InlineDecoration = 1;\n}\n\n// test case 6:\n{\n\tconst _getDecorationsInRange = 1;\n}\n\n// test case 7:\n{\n\tconst lord = 1;\n}\n\n// test case 8:\n{\n\tconst abc1 = 1;\n}\n\n// test case 1:\n{\n\t// hello world\n}\n\n// test case 2:\n{\n\t// optimizeSequenceDiffs\n}\n\n// test case 3:\n{\n\tconst optequffs = 1;\n}\n\n// test case 4:\n{\n\tconst abc = 1;\n}\n\n// test case 5:\n{\n\tconst abc = 1;\n}\n\n// test case 6:\n{\n\tconst abc = 1;\n}\n\n// test case 7:\n{\n\tconst abc = 1;\n}\n\n// test case 8:\n{\n\tconst abc = 1;\n}\n",
+"new": "// test case 1:\n{\n\tconst asciiLower = 1;\n}\n\n// test case 2:\n{\n\tconst protected = 1;\n}\n\n// test case 3:\n{\n\tconst abc2 = 1;\n}\n\n// test case 4:\n{\n\tconst undefined = 1;\n}\n\n// test case 5:\n{\n\tconst IDecorationsViewportData = 1;\n}\n\n// test case 6:\n{\n\tconst configuration = 1;\n}\n\n// test case 7:\n{\n\tconst helloWorld = 1;\n}\n\n// test case 8:\n{\n\tconst abc1 = 1;\n}\n\n// test case 1:\n{\n\t// helwor\n}\n\n// test case 2:\n{\n\t// optimize Sequence Diffs\n}\n\n// test case 3:\n{\n\tconst optimize Sequence Diffs = 1;\n}\n\n// test case 4:\n{\n\tconst abc = 1;\n}\n\n// test case 5:\n{\n\tconst abc = 1;\n}\n\n// test case 6:\n{\n\tconst abc = 1;\n}\n\n// test case 7:\n{\n\tconst abc = 1;\n}\n\n// test case 8:\n{\n\tconst abc = 1;\n}\n",
+"changes": [
+[
+"[3,4)",
+"[3,4)",
+[
+[
+"[3,8 -> 3,11]",
+"[3,8 -> 3,18]"
+]
+]
+],
+[
+"[8,9)",
+"[8,9)",
+[
+[
+"[8,8 -> 8,15]",
+"[8,8 -> 8,17]"
+]
+]
+],
+[
+"[13,14)",
+"[13,14)",
+[
+[
+"[13,11 -> 13,12]",
+"[13,11 -> 13,12]"
+]
+]
+],
+[
+"[18,19)",
+"[18,19)",
+[
+[
+"[18,8 -> 18,13]",
+"[18,8 -> 18,17]"
+]
+]
+],
+[
+"[23,24)",
+"[23,24)",
+[
+[
+"[23,8 -> 23,24]",
+"[23,8 -> 23,32]"
+]
+]
+],
+[
+"[28,29)",
+"[28,29)",
+[
+[
+"[28,8 -> 28,30]",
+"[28,8 -> 28,21]"
+]
+]
+],
+[
+"[33,34)",
+"[33,34)",
+[
+[
+"[33,8 -> 33,12]",
+"[33,8 -> 33,18]"
+]
+]
+],
+[
+"[43,44)",
+"[43,44)",
+[
+[
+"[43,8 -> 43,11]",
+"[43,8 -> 43,8]"
+],
+[
+"[43,14 -> 43,16]",
+"[43,11 -> 43,11]"
+]
+]
+],
+[
+"[48,49)",
+"[48,49)",
+[
+[
+"[48,13 -> 48,13]",
+"[48,13 -> 48,14]"
+],
+[
+"[48,21 -> 48,21]",
+"[48,22 -> 48,23]"
+]
+]
+],
+[
+"[53,54)",
+"[53,54)",
+[
+[
+"[53,8 -> 53,17]",
+"[53,8 -> 53,31]"
+]
+]
+]
+],
+"quick": [
+[
+"[3,4)",
+"[3,4)"
+],
+[
+"[8,9)",
+"[8,9)"
+],
+[
+"[13,14)",
+"[13,14)"
+],
+[
+"[18,19)",
+"[18,19)"
+],
+[
+"[23,24)",
+"[23,24)"
+],
+[
+"[28,29)",
+"[28,29)"
+],
+[
+"[33,34)",
+"[33,34)"
+],
+[
+"[43,44)",
+"[43,44)"
+],
+[
+"[48,49)",
+"[48,49)"
+],
+[
+"[53,54)",
+"[53,54)"
+]
+]
+},
+{
+"name": "ws-alignment",
+"trim": false,
+"old": "import { Stack, Text } from '@fluentui/react';\nimport { View } from '../../layout/layout';\n\nexport const WelcomeView = () => {\n\treturn (\n\t\t<View title='VS Code Tools'>\n\t\t\t<Stack grow={true} verticalFill={true}>\n\t\t\t\t<Stack.Item>\n\t\t\t\t\t<Text>\n\t\t\t\t\t\tWelcome to the VS Code Tools application.\n\t\t\t\t\t</Text>\n\t\t\t\t</Stack.Item>\n\t\t\t</Stack>\n\t\t</View>\n\t);\n}\n",
+"new": "import { Nav } from '@fluentui/react';\nimport { View } from '../../layout/layout';\n\nexport const WelcomeView = () => {\n\treturn (\n\t\t<View title='VS Code Tools'>\n\t\t\t<Nav\n\t\t\t\tgroups={[\n\t\t\t\t\t{\n\t\t\t\t\t\tlinks: [\n\t\t\t\t\t\t\t{ name: 'VS Code Standup (Redmond)', url: 'https://vscode-standup.azurewebsites.net', icon: 'JoinOnlineMeeting', target: '_blank' },\n\t\t\t\t\t\t\t{ name: 'VS Code Standup (Zurich)', url: 'https://stand.azurewebsites.net/', icon: 'JoinOnlineMeeting', target: '_blank' },\n\t\t\t\t\t\t\t{ name: 'VS Code Errors', url: 'https://errors.code.visualstudio.com', icon: 'ErrorBadge', target: '_blank' },\n\t\t\t\t\t\t]\n\t\t\t\t\t}\n\t\t\t\t]}>\n\t\t\t</Nav>\n\t\t</View>\n\t);\n}\n",
+"changes": [
+[
+"[1,2)",
+"[1,2)",
+[
+[
+"[1,10 -> 1,21]",
+"[1,10 -> 1,13]"
+]
+]
+],
+[
+"[7,14)",
+"[7,18)",
+[
+[
+"[7,1 -> 13,1]",
+"[7,1 -> 17,1]"
+],
+[
+"[13,6 -> 13,11]",
+"[17,6 -> 17,9]"
+]
+]
+]
+],
+"quick": [
+[
+"[1,2)",
+"[1,2)"
+],
+[
+"[7,14)",
+"[7,18)"
+]
+]
+}
+]

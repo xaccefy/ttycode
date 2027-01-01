@@ -1,0 +1,226 @@
+>' Copyright (c) Microsoft Corporation. All rights reserved.
+1 source.asp.vb.net comment.line.apostrophe.asp punctuation.definition.comment.asp
+59 source.asp.vb.net comment.line.apostrophe.asp
+>
+0 source.asp.vb.net
+>Public Sub LongTask(ByVal Duration As Single, _
+11 source.asp.vb.net storage.type.asp
+19 source.asp.vb.net support.function.asp entity.name.function.asp
+20 source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.begin.asp
+25 source.asp.vb.net meta.round-brackets variable.other.asp
+35 source.asp.vb.net meta.round-brackets
+37 source.asp.vb.net meta.round-brackets keyword.operator.asp
+38 source.asp.vb.net meta.round-brackets
+44 source.asp.vb.net meta.round-brackets support.type.vb.asp
+45 source.asp.vb.net meta.round-brackets
+47 source.asp.vb.net meta.round-brackets variable.other.asp
+>                     ByVal MinimumInterval As Single)
+2 source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces
+4 source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces
+6 source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces
+8 source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces
+10 source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces
+12 source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces
+14 source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces
+16 source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces
+18 source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces
+20 source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces
+21 source.asp.vb.net meta.round-brackets meta.leading-space
+43 source.asp.vb.net meta.round-brackets
+45 source.asp.vb.net meta.round-brackets keyword.operator.asp
+46 source.asp.vb.net meta.round-brackets
+52 source.asp.vb.net meta.round-brackets support.type.vb.asp
+53 source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.end.asp
+>   Dim Threshold As Single
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+3 source.asp.vb.net meta.leading-space
+6 source.asp.vb.net variable.other.dim.asp storage.type.asp
+7 source.asp.vb.net variable.other.dim.asp
+16 source.asp.vb.net variable.other.dim.asp variable.other.bfeac.asp
+17 source.asp.vb.net variable.other.dim.asp
+19 source.asp.vb.net keyword.operator.asp
+20 source.asp.vb.net
+26 source.asp.vb.net support.type.vb.asp
+>   Dim Start As Single
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+3 source.asp.vb.net meta.leading-space
+6 source.asp.vb.net variable.other.dim.asp storage.type.asp
+7 source.asp.vb.net variable.other.dim.asp
+12 source.asp.vb.net variable.other.dim.asp variable.other.bfeac.asp
+13 source.asp.vb.net variable.other.dim.asp
+15 source.asp.vb.net keyword.operator.asp
+16 source.asp.vb.net
+22 source.asp.vb.net support.type.vb.asp
+>   Dim blnCancel As Boolean
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+3 source.asp.vb.net meta.leading-space
+6 source.asp.vb.net variable.other.dim.asp storage.type.asp
+7 source.asp.vb.net variable.other.dim.asp
+16 source.asp.vb.net variable.other.dim.asp variable.other.bfeac.asp
+17 source.asp.vb.net variable.other.dim.asp
+19 source.asp.vb.net keyword.operator.asp
+20 source.asp.vb.net
+27 source.asp.vb.net support.type.vb.asp
+>
+0 source.asp.vb.net
+>   ' The Timer property of the DateAndTime object returns the seconds
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+3 source.asp.vb.net meta.leading-space
+4 source.asp.vb.net comment.line.apostrophe.asp punctuation.definition.comment.asp
+69 source.asp.vb.net comment.line.apostrophe.asp
+>   ' and milliseconds that have passed since midnight.
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+3 source.asp.vb.net meta.leading-space
+4 source.asp.vb.net comment.line.apostrophe.asp punctuation.definition.comment.asp
+54 source.asp.vb.net comment.line.apostrophe.asp
+>   Start = CSng(Timer)
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+3 source.asp.vb.net meta.leading-space
+8 source.asp.vb.net variable.other.asp
+9 source.asp.vb.net
+10 source.asp.vb.net keyword.operator.js
+11 source.asp.vb.net
+15 source.asp.vb.net support.function.vb.asp
+16 source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.begin.asp
+21 source.asp.vb.net meta.round-brackets support.function.vb.asp
+22 source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.end.asp
+>   Threshold = MinimumInterval
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+3 source.asp.vb.net meta.leading-space
+12 source.asp.vb.net variable.other.asp
+13 source.asp.vb.net
+14 source.asp.vb.net keyword.operator.js
+30 source.asp.vb.net variable.other.asp
+>
+0 source.asp.vb.net
+>   Do While CSng(Timer)< (Start + Duration)
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+3 source.asp.vb.net meta.leading-space
+5 source.asp.vb.net keyword.control.asp
+6 source.asp.vb.net
+11 source.asp.vb.net keyword.control.asp
+12 source.asp.vb.net
+16 source.asp.vb.net support.function.vb.asp
+17 source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.begin.asp
+22 source.asp.vb.net meta.round-brackets support.function.vb.asp
+23 source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.end.asp
+24 source.asp.vb.net keyword.operator.js
+25 source.asp.vb.net
+26 source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.begin.asp
+31 source.asp.vb.net meta.round-brackets variable.other.asp
+32 source.asp.vb.net meta.round-brackets
+33 source.asp.vb.net meta.round-brackets keyword.operator.js
+42 source.asp.vb.net meta.round-brackets variable.other.asp
+43 source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.end.asp
+>       ' In a real application, some unit of work would
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+4 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+6 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+7 source.asp.vb.net meta.leading-space
+8 source.asp.vb.net comment.line.apostrophe.asp punctuation.definition.comment.asp
+55 source.asp.vb.net comment.line.apostrophe.asp
+>       ' be done here each time through the loop.
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+4 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+6 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+7 source.asp.vb.net meta.leading-space
+8 source.asp.vb.net comment.line.apostrophe.asp punctuation.definition.comment.asp
+49 source.asp.vb.net comment.line.apostrophe.asp
+>       If CSng(Timer)> (Start + Threshold) Then
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+4 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+6 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+7 source.asp.vb.net meta.leading-space
+9 source.asp.vb.net keyword.control.asp
+10 source.asp.vb.net
+14 source.asp.vb.net support.function.vb.asp
+15 source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.begin.asp
+20 source.asp.vb.net meta.round-brackets support.function.vb.asp
+21 source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.end.asp
+22 source.asp.vb.net keyword.operator.js
+23 source.asp.vb.net
+24 source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.begin.asp
+29 source.asp.vb.net meta.round-brackets variable.other.asp
+30 source.asp.vb.net meta.round-brackets
+31 source.asp.vb.net meta.round-brackets keyword.operator.js
+41 source.asp.vb.net meta.round-brackets variable.other.asp
+42 source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.end.asp
+43 source.asp.vb.net
+47 source.asp.vb.net keyword.control.asp
+>              RaiseEvent PercentDone( _
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+4 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+6 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+8 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+10 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+12 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+14 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+25 source.asp.vb.net
+36 source.asp.vb.net support.function.asp entity.name.function.asp
+37 source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.begin.asp
+39 source.asp.vb.net meta.round-brackets variable.other.asp
+>              Threshold / Duration, blnCancel)
+2 source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces
+4 source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces
+6 source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces
+8 source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces
+10 source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces
+12 source.asp.vb.net meta.round-brackets meta.leading-space meta.even-tab.spaces
+14 source.asp.vb.net meta.round-brackets meta.leading-space meta.odd-tab.spaces
+23 source.asp.vb.net meta.round-brackets variable.other.asp
+25 source.asp.vb.net meta.round-brackets
+34 source.asp.vb.net meta.round-brackets variable.other.asp
+35 source.asp.vb.net meta.round-brackets
+45 source.asp.vb.net meta.round-brackets variable.other.asp
+46 source.asp.vb.net meta.round-brackets punctuation.section.round-brackets.end.asp
+>              ' Check to see if the operation was canceled.
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+4 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+6 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+8 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+10 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+12 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+14 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+15 source.asp.vb.net comment.line.apostrophe.asp punctuation.definition.comment.asp
+59 source.asp.vb.net comment.line.apostrophe.asp
+>              If blnCancel Then Exit Sub
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+4 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+6 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+8 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+10 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+12 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+14 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+16 source.asp.vb.net keyword.control.asp
+27 source.asp.vb.net
+31 source.asp.vb.net keyword.control.asp
+32 source.asp.vb.net
+40 source.asp.vb.net keyword.control.asp
+>              Threshold = Threshold + MinimumInterval
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+4 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+6 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+8 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+10 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+12 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+14 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+23 source.asp.vb.net variable.other.asp
+24 source.asp.vb.net
+25 source.asp.vb.net keyword.operator.js
+35 source.asp.vb.net variable.other.asp
+36 source.asp.vb.net
+37 source.asp.vb.net keyword.operator.js
+53 source.asp.vb.net variable.other.asp
+>       End If
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+4 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+6 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+7 source.asp.vb.net meta.leading-space
+13 source.asp.vb.net keyword.control.asp
+>     Loop
+2 source.asp.vb.net meta.leading-space meta.odd-tab.spaces
+4 source.asp.vb.net meta.leading-space meta.even-tab.spaces
+5 source.asp.vb.net meta.leading-space
+9 source.asp.vb.net keyword.control.asp
+>End Sub
+7 source.asp.vb.net storage.type.asp

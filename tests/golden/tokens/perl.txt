@@ -1,0 +1,263 @@
+>use strict;
+3 source.perl keyword.control.perl
+11 source.perl
+>
+0 source.perl
+>my $badfound = 0;
+2 source.perl storage.modifier.perl
+3 source.perl
+4 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+12 source.perl variable.other.readwrite.global.perl
+17 source.perl
+>sub check_line {
+3 source.perl meta.function.perl storage.type.sub.perl
+4 source.perl meta.function.perl
+14 source.perl meta.function.perl entity.name.function.perl
+15 source.perl meta.function.perl
+16 source.perl
+>    my($fn, $line) = @_;
+4 source.perl meta.leading-tabs meta.odd-tab
+6 source.perl storage.modifier.perl
+7 source.perl
+8 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+10 source.perl variable.other.readwrite.global.perl
+12 source.perl
+13 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+17 source.perl variable.other.readwrite.global.perl
+21 source.perl
+22 source.perl variable.other.readwrite.global.special.perl punctuation.definition.variable.perl
+23 source.perl variable.other.readwrite.global.special.perl
+24 source.perl
+>
+0 source.perl
+>    # Check for that =.
+4 source.perl punctuation.whitespace.comment.leading.perl
+5 source.perl comment.line.number-sign.perl punctuation.definition.comment.perl
+23 source.perl comment.line.number-sign.perl
+>    if($line =~ /^\s*if\s*\(.*[^!<>=]=([^=].*\)|\))/) {
+4 source.perl meta.leading-tabs meta.odd-tab
+6 source.perl keyword.control.perl
+7 source.perl
+8 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+12 source.perl variable.other.readwrite.global.perl
+16 source.perl
+17 source.perl string.regexp.find.perl punctuation.definition.string.perl
+18 source.perl string.regexp.find.perl
+20 source.perl string.regexp.find.perl constant.character.escape.perl
+23 source.perl string.regexp.find.perl
+25 source.perl string.regexp.find.perl constant.character.escape.perl
+26 source.perl string.regexp.find.perl
+28 source.perl string.regexp.find.perl constant.character.escape.perl
+45 source.perl string.regexp.find.perl
+47 source.perl string.regexp.find.perl constant.character.escape.perl
+48 source.perl string.regexp.find.perl
+50 source.perl string.regexp.find.perl constant.character.escape.perl
+51 source.perl string.regexp.find.perl
+52 source.perl string.regexp.find.perl punctuation.definition.string.perl
+55 source.perl
+>        if(!$badfound) {
+4 source.perl meta.leading-tabs meta.odd-tab
+8 source.perl meta.leading-tabs meta.even-tab
+10 source.perl keyword.control.perl
+12 source.perl
+13 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+21 source.perl variable.other.readwrite.global.perl
+24 source.perl
+>            print("The following suspicious lines were found:\n");
+4 source.perl meta.leading-tabs meta.odd-tab
+8 source.perl meta.leading-tabs meta.even-tab
+12 source.perl meta.leading-tabs meta.odd-tab
+17 source.perl support.function.perl
+18 source.perl
+19 source.perl string.quoted.double.perl punctuation.definition.string.begin.perl
+61 source.perl string.quoted.double.perl
+63 source.perl string.quoted.double.perl constant.character.escape.perl
+64 source.perl string.quoted.double.perl punctuation.definition.string.end.perl
+66 source.perl
+>            $badfound = 1;
+4 source.perl meta.leading-tabs meta.odd-tab
+8 source.perl meta.leading-tabs meta.even-tab
+12 source.perl meta.leading-tabs meta.odd-tab
+13 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+21 source.perl variable.other.readwrite.global.perl
+26 source.perl
+>        }
+4 source.perl meta.leading-tabs meta.odd-tab
+8 source.perl meta.leading-tabs meta.even-tab
+9 source.perl
+>        print "$fn:$.: $line\n";
+4 source.perl meta.leading-tabs meta.odd-tab
+8 source.perl meta.leading-tabs meta.even-tab
+13 source.perl support.function.perl
+14 source.perl
+15 source.perl string.quoted.double.perl punctuation.definition.string.begin.perl
+16 source.perl string.quoted.double.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+18 source.perl string.quoted.double.perl variable.other.readwrite.global.perl
+19 source.perl string.quoted.double.perl
+20 source.perl string.quoted.double.perl variable.other.predefined.perl punctuation.definition.variable.perl
+21 source.perl string.quoted.double.perl variable.other.predefined.perl
+23 source.perl string.quoted.double.perl
+24 source.perl string.quoted.double.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+28 source.perl string.quoted.double.perl variable.other.readwrite.global.perl
+30 source.perl string.quoted.double.perl constant.character.escape.perl
+31 source.perl string.quoted.double.perl punctuation.definition.string.end.perl
+32 source.perl
+>    }
+4 source.perl meta.leading-tabs meta.odd-tab
+5 source.perl
+>}
+1 source.perl
+>
+0 source.perl
+>#
+1 source.perl comment.line.number-sign.perl punctuation.definition.comment.perl
+># This function opens and reads one file, and calls
+1 source.perl comment.line.number-sign.perl punctuation.definition.comment.perl
+51 source.perl comment.line.number-sign.perl
+># check_line to analyze each line.  Call it with the
+1 source.perl comment.line.number-sign.perl punctuation.definition.comment.perl
+52 source.perl comment.line.number-sign.perl
+># file name.
+1 source.perl comment.line.number-sign.perl punctuation.definition.comment.perl
+12 source.perl comment.line.number-sign.perl
+>#
+1 source.perl comment.line.number-sign.perl punctuation.definition.comment.perl
+>sub check_file {
+3 source.perl meta.function.perl storage.type.sub.perl
+4 source.perl meta.function.perl
+14 source.perl meta.function.perl entity.name.function.perl
+15 source.perl meta.function.perl
+16 source.perl
+>    my($fn) = @_;
+4 source.perl meta.leading-tabs meta.odd-tab
+6 source.perl storage.modifier.perl
+7 source.perl
+8 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+10 source.perl variable.other.readwrite.global.perl
+14 source.perl
+15 source.perl variable.other.readwrite.global.special.perl punctuation.definition.variable.perl
+16 source.perl variable.other.readwrite.global.special.perl
+17 source.perl
+>
+0 source.perl
+>    if(!open(IN, $fn)) {
+4 source.perl meta.leading-tabs meta.odd-tab
+6 source.perl keyword.control.perl
+8 source.perl
+12 source.perl support.function.perl
+17 source.perl
+18 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+20 source.perl variable.other.readwrite.global.perl
+24 source.perl
+>        print "Cannot read $fn.\n";
+4 source.perl meta.leading-tabs meta.odd-tab
+8 source.perl meta.leading-tabs meta.even-tab
+13 source.perl support.function.perl
+14 source.perl
+15 source.perl string.quoted.double.perl punctuation.definition.string.begin.perl
+27 source.perl string.quoted.double.perl
+28 source.perl string.quoted.double.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+30 source.perl string.quoted.double.perl variable.other.readwrite.global.perl
+31 source.perl string.quoted.double.perl
+33 source.perl string.quoted.double.perl constant.character.escape.perl
+34 source.perl string.quoted.double.perl punctuation.definition.string.end.perl
+35 source.perl
+>        return;
+4 source.perl meta.leading-tabs meta.odd-tab
+8 source.perl meta.leading-tabs meta.even-tab
+14 source.perl keyword.control.perl
+15 source.perl
+>    }
+4 source.perl meta.leading-tabs meta.odd-tab
+5 source.perl
+>
+0 source.perl
+>    my($line);
+4 source.perl meta.leading-tabs meta.odd-tab
+6 source.perl storage.modifier.perl
+7 source.perl
+8 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+12 source.perl variable.other.readwrite.global.perl
+14 source.perl
+>    while($line = <IN>)
+4 source.perl meta.leading-tabs meta.odd-tab
+9 source.perl keyword.control.perl
+10 source.perl
+11 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+15 source.perl variable.other.readwrite.global.perl
+23 source.perl
+>    {
+4 source.perl meta.leading-tabs meta.odd-tab
+5 source.perl
+>        chomp $line;
+4 source.perl meta.leading-tabs meta.odd-tab
+8 source.perl meta.leading-tabs meta.even-tab
+13 source.perl support.function.perl
+14 source.perl
+15 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+19 source.perl variable.other.readwrite.global.perl
+20 source.perl
+>        check_line($fn,$line);
+4 source.perl meta.leading-tabs meta.odd-tab
+8 source.perl meta.leading-tabs meta.even-tab
+19 source.perl
+20 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+22 source.perl variable.other.readwrite.global.perl
+23 source.perl
+24 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+28 source.perl variable.other.readwrite.global.perl
+30 source.perl
+>    }
+4 source.perl meta.leading-tabs meta.odd-tab
+5 source.perl
+>
+0 source.perl
+>    close IN;
+4 source.perl meta.leading-tabs meta.odd-tab
+9 source.perl support.function.perl
+13 source.perl
+>}
+1 source.perl
+>
+0 source.perl
+>#
+1 source.perl comment.line.number-sign.perl punctuation.definition.comment.perl
+># Go through the argument list and check each file
+1 source.perl comment.line.number-sign.perl punctuation.definition.comment.perl
+50 source.perl comment.line.number-sign.perl
+>#
+1 source.perl comment.line.number-sign.perl punctuation.definition.comment.perl
+>while(my $fn = shift @ARGV) {
+5 source.perl keyword.control.perl
+6 source.perl
+8 source.perl storage.modifier.perl
+9 source.perl
+10 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+12 source.perl variable.other.readwrite.global.perl
+15 source.perl
+20 source.perl support.function.perl
+21 source.perl
+22 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+26 source.perl variable.other.readwrite.global.perl
+29 source.perl
+>    check_file($fn);
+4 source.perl meta.leading-tabs meta.odd-tab
+15 source.perl
+16 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+18 source.perl variable.other.readwrite.global.perl
+20 source.perl
+>}
+1 source.perl
+>if(!$badfound) { print "No suspicious lines were found.\n"; }
+2 source.perl keyword.control.perl
+4 source.perl
+5 source.perl variable.other.readwrite.global.perl punctuation.definition.variable.perl
+13 source.perl variable.other.readwrite.global.perl
+17 source.perl
+22 source.perl support.function.perl
+23 source.perl
+24 source.perl string.quoted.double.perl punctuation.definition.string.begin.perl
+55 source.perl string.quoted.double.perl
+57 source.perl string.quoted.double.perl constant.character.escape.perl
+58 source.perl string.quoted.double.perl punctuation.definition.string.end.perl
+61 source.perl

@@ -1,0 +1,22 @@
+>diff --git a/helloworld.txt b/helloworld.txt
+44 source.diff meta.diff.header.git
+>index e4f37c4..557db03 100644
+29 source.diff meta.diff.index.git
+>--- a/helloworld.txt
+3 source.diff meta.diff.header.from-file punctuation.definition.from-file.diff
+20 source.diff meta.diff.header.from-file
+>+++ b/helloworld.txt
+3 source.diff meta.diff.header.to-file punctuation.definition.to-file.diff
+20 source.diff meta.diff.header.to-file
+>@@ -1 +1 @@
+2 source.diff meta.diff.range.unified punctuation.definition.range.diff
+3 source.diff meta.diff.range.unified
+8 source.diff meta.diff.range.unified meta.toc-list.line-number.diff
+9 source.diff meta.diff.range.unified
+11 source.diff meta.diff.range.unified punctuation.definition.range.diff
+>-Hello world
+1 source.diff markup.deleted.diff punctuation.definition.deleted.diff
+12 source.diff markup.deleted.diff
+>+Hello World
+1 source.diff markup.inserted.diff punctuation.definition.inserted.diff
+12 source.diff markup.inserted.diff

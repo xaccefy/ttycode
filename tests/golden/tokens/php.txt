@@ -1,0 +1,388 @@
+><html>
+1 text.html.php meta.tag.structure.html.start.html punctuation.definition.tag.begin.html
+5 text.html.php meta.tag.structure.html.start.html entity.name.tag.html
+6 text.html.php meta.tag.structure.html.start.html punctuation.definition.tag.end.html
+><head>
+1 text.html.php meta.tag.structure.head.start.html punctuation.definition.tag.begin.html
+5 text.html.php meta.tag.structure.head.start.html entity.name.tag.html
+6 text.html.php meta.tag.structure.head.start.html punctuation.definition.tag.end.html
+>	<title>Example page</title>
+1 text.html.php
+2 text.html.php meta.tag.metadata.title.start.html punctuation.definition.tag.begin.html
+7 text.html.php meta.tag.metadata.title.start.html entity.name.tag.html
+8 text.html.php meta.tag.metadata.title.start.html punctuation.definition.tag.end.html
+20 text.html.php
+22 text.html.php meta.tag.metadata.title.end.html punctuation.definition.tag.begin.html
+27 text.html.php meta.tag.metadata.title.end.html entity.name.tag.html
+28 text.html.php meta.tag.metadata.title.end.html punctuation.definition.tag.end.html
+></head>
+2 text.html.php meta.tag.structure.head.end.html punctuation.definition.tag.begin.html
+6 text.html.php meta.tag.structure.head.end.html entity.name.tag.html
+7 text.html.php meta.tag.structure.head.end.html punctuation.definition.tag.end.html
+>
+0 text.html.php
+><body>
+1 text.html.php meta.tag.structure.body.start.html punctuation.definition.tag.begin.html
+5 text.html.php meta.tag.structure.body.start.html entity.name.tag.html
+6 text.html.php meta.tag.structure.body.start.html punctuation.definition.tag.end.html
+>
+0 text.html.php
+><?php
+5 text.html.php meta.embedded.block.php punctuation.section.embedded.begin.php
+>	function functionName(){
+1 text.html.php meta.embedded.block.php source.php
+9 text.html.php meta.embedded.block.php source.php meta.function.php storage.type.function.php
+10 text.html.php meta.embedded.block.php source.php meta.function.php
+22 text.html.php meta.embedded.block.php source.php meta.function.php entity.name.function.php
+23 text.html.php meta.embedded.block.php source.php meta.function.php punctuation.definition.parameters.begin.bracket.round.php
+24 text.html.php meta.embedded.block.php source.php meta.function.php punctuation.definition.parameters.end.bracket.round.php
+25 text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php
+>
+0 text.html.php meta.embedded.block.php source.php
+>    // Code to be executed
+4 text.html.php meta.embedded.block.php source.php punctuation.whitespace.comment.leading.php
+6 text.html.php meta.embedded.block.php source.php comment.line.double-slash.php punctuation.definition.comment.php
+26 text.html.php meta.embedded.block.php source.php comment.line.double-slash.php
+>	}
+1 text.html.php meta.embedded.block.php source.php
+2 text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php
+>	/* Example PHP file
+1 text.html.php meta.embedded.block.php source.php
+3 text.html.php meta.embedded.block.php source.php comment.block.php punctuation.definition.comment.php
+20 text.html.php meta.embedded.block.php source.php comment.block.php
+>	multiline comment
+18 text.html.php meta.embedded.block.php source.php comment.block.php
+>	*/
+1 text.html.php meta.embedded.block.php source.php comment.block.php
+3 text.html.php meta.embedded.block.php source.php comment.block.php punctuation.definition.comment.php
+>
+0 text.html.php meta.embedded.block.php source.php
+>	$cards = array("ah", "ac", "ad", "as",
+1 text.html.php meta.embedded.block.php source.php
+2 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+7 text.html.php meta.embedded.block.php source.php variable.other.php
+8 text.html.php meta.embedded.block.php source.php
+9 text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php
+10 text.html.php meta.embedded.block.php source.php
+15 text.html.php meta.embedded.block.php source.php meta.array.php support.function.construct.php
+16 text.html.php meta.embedded.block.php source.php meta.array.php punctuation.definition.array.begin.bracket.round.php
+17 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php
+19 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php
+20 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php
+21 text.html.php meta.embedded.block.php source.php meta.array.php punctuation.separator.delimiter.php
+22 text.html.php meta.embedded.block.php source.php meta.array.php
+23 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php
+25 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php
+26 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php
+27 text.html.php meta.embedded.block.php source.php meta.array.php punctuation.separator.delimiter.php
+28 text.html.php meta.embedded.block.php source.php meta.array.php
+29 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php
+31 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php
+32 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php
+33 text.html.php meta.embedded.block.php source.php meta.array.php punctuation.separator.delimiter.php
+34 text.html.php meta.embedded.block.php source.php meta.array.php
+35 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php
+37 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php
+38 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php
+39 text.html.php meta.embedded.block.php source.php meta.array.php punctuation.separator.delimiter.php
+>		"2h", "2c", "2d", "2s");
+2 text.html.php meta.embedded.block.php source.php meta.array.php
+3 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php
+5 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php
+6 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php
+7 text.html.php meta.embedded.block.php source.php meta.array.php punctuation.separator.delimiter.php
+8 text.html.php meta.embedded.block.php source.php meta.array.php
+9 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php
+11 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php
+12 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php
+13 text.html.php meta.embedded.block.php source.php meta.array.php punctuation.separator.delimiter.php
+14 text.html.php meta.embedded.block.php source.php meta.array.php
+15 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php
+17 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php
+18 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php
+19 text.html.php meta.embedded.block.php source.php meta.array.php punctuation.separator.delimiter.php
+20 text.html.php meta.embedded.block.php source.php meta.array.php
+21 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.begin.php
+23 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php
+24 text.html.php meta.embedded.block.php source.php meta.array.php string.quoted.double.php punctuation.definition.string.end.php
+25 text.html.php meta.embedded.block.php source.php meta.array.php punctuation.definition.array.end.bracket.round.php
+26 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+>
+0 text.html.php meta.embedded.block.php source.php
+>	srand(time());
+1 text.html.php meta.embedded.block.php source.php
+6 text.html.php meta.embedded.block.php source.php meta.function-call.php support.function.math.php
+7 text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php
+11 text.html.php meta.embedded.block.php source.php meta.function-call.php meta.function-call.php support.function.datetime.php
+12 text.html.php meta.embedded.block.php source.php meta.function-call.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php
+13 text.html.php meta.embedded.block.php source.php meta.function-call.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php
+14 text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php
+15 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+>
+0 text.html.php meta.embedded.block.php source.php
+>	for($i = 0; $i < 52; $i++) {
+1 text.html.php meta.embedded.block.php source.php
+4 text.html.php meta.embedded.block.php source.php keyword.control.for.php
+5 text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.round.php
+6 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+7 text.html.php meta.embedded.block.php source.php variable.other.php
+8 text.html.php meta.embedded.block.php source.php
+9 text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php
+10 text.html.php meta.embedded.block.php source.php
+11 text.html.php meta.embedded.block.php source.php constant.numeric.decimal.php
+12 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+13 text.html.php meta.embedded.block.php source.php
+14 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+15 text.html.php meta.embedded.block.php source.php variable.other.php
+16 text.html.php meta.embedded.block.php source.php
+17 text.html.php meta.embedded.block.php source.php keyword.operator.comparison.php
+18 text.html.php meta.embedded.block.php source.php
+20 text.html.php meta.embedded.block.php source.php constant.numeric.decimal.php
+21 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+22 text.html.php meta.embedded.block.php source.php
+23 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+24 text.html.php meta.embedded.block.php source.php variable.other.php
+26 text.html.php meta.embedded.block.php source.php keyword.operator.increment-decrement.php
+27 text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.round.php
+28 text.html.php meta.embedded.block.php source.php
+29 text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php
+>		$count = count($cards);
+2 text.html.php meta.embedded.block.php source.php
+3 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+8 text.html.php meta.embedded.block.php source.php variable.other.php
+9 text.html.php meta.embedded.block.php source.php
+10 text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php
+11 text.html.php meta.embedded.block.php source.php
+16 text.html.php meta.embedded.block.php source.php meta.function-call.php support.function.array.php
+17 text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php
+18 text.html.php meta.embedded.block.php source.php meta.function-call.php variable.other.php punctuation.definition.variable.php
+23 text.html.php meta.embedded.block.php source.php meta.function-call.php variable.other.php
+24 text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php
+25 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+>		$random = (rand()%$count);
+2 text.html.php meta.embedded.block.php source.php
+3 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+9 text.html.php meta.embedded.block.php source.php variable.other.php
+10 text.html.php meta.embedded.block.php source.php
+11 text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php
+12 text.html.php meta.embedded.block.php source.php
+13 text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.round.php
+17 text.html.php meta.embedded.block.php source.php meta.function-call.php support.function.math.php
+18 text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php
+19 text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php
+20 text.html.php meta.embedded.block.php source.php keyword.operator.arithmetic.php
+21 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+26 text.html.php meta.embedded.block.php source.php variable.other.php
+27 text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.round.php
+28 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+>
+0 text.html.php meta.embedded.block.php source.php
+>		if($cards[$random] == "") {
+2 text.html.php meta.embedded.block.php source.php
+4 text.html.php meta.embedded.block.php source.php keyword.control.if.php
+5 text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.round.php
+6 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+11 text.html.php meta.embedded.block.php source.php variable.other.php
+12 text.html.php meta.embedded.block.php source.php punctuation.section.array.begin.php
+13 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+19 text.html.php meta.embedded.block.php source.php variable.other.php
+20 text.html.php meta.embedded.block.php source.php punctuation.section.array.end.php
+21 text.html.php meta.embedded.block.php source.php
+23 text.html.php meta.embedded.block.php source.php keyword.operator.comparison.php
+24 text.html.php meta.embedded.block.php source.php
+25 text.html.php meta.embedded.block.php source.php string.quoted.double.php punctuation.definition.string.begin.php
+26 text.html.php meta.embedded.block.php source.php string.quoted.double.php punctuation.definition.string.end.php
+27 text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.round.php
+28 text.html.php meta.embedded.block.php source.php
+29 text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php
+>			$i--;
+3 text.html.php meta.embedded.block.php source.php
+4 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+5 text.html.php meta.embedded.block.php source.php variable.other.php
+7 text.html.php meta.embedded.block.php source.php keyword.operator.increment-decrement.php
+8 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+>		} else {
+2 text.html.php meta.embedded.block.php source.php
+3 text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php
+4 text.html.php meta.embedded.block.php source.php
+8 text.html.php meta.embedded.block.php source.php keyword.control.else.php
+9 text.html.php meta.embedded.block.php source.php
+10 text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php
+>			$deck[] = $cards[$random];
+3 text.html.php meta.embedded.block.php source.php
+4 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+8 text.html.php meta.embedded.block.php source.php variable.other.php
+9 text.html.php meta.embedded.block.php source.php punctuation.section.array.begin.php
+10 text.html.php meta.embedded.block.php source.php punctuation.section.array.end.php
+11 text.html.php meta.embedded.block.php source.php
+12 text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php
+13 text.html.php meta.embedded.block.php source.php
+14 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+19 text.html.php meta.embedded.block.php source.php variable.other.php
+20 text.html.php meta.embedded.block.php source.php punctuation.section.array.begin.php
+21 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+27 text.html.php meta.embedded.block.php source.php variable.other.php
+28 text.html.php meta.embedded.block.php source.php punctuation.section.array.end.php
+29 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+>			$cards[$random] = "";
+3 text.html.php meta.embedded.block.php source.php
+4 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+9 text.html.php meta.embedded.block.php source.php variable.other.php
+10 text.html.php meta.embedded.block.php source.php punctuation.section.array.begin.php
+11 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+17 text.html.php meta.embedded.block.php source.php variable.other.php
+18 text.html.php meta.embedded.block.php source.php punctuation.section.array.end.php
+19 text.html.php meta.embedded.block.php source.php
+20 text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php
+21 text.html.php meta.embedded.block.php source.php
+22 text.html.php meta.embedded.block.php source.php string.quoted.double.php punctuation.definition.string.begin.php
+23 text.html.php meta.embedded.block.php source.php string.quoted.double.php punctuation.definition.string.end.php
+24 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+>		}
+2 text.html.php meta.embedded.block.php source.php
+3 text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php
+>	}
+1 text.html.php meta.embedded.block.php source.php
+2 text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php
+>	srand(time());
+1 text.html.php meta.embedded.block.php source.php
+6 text.html.php meta.embedded.block.php source.php meta.function-call.php support.function.math.php
+7 text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php
+11 text.html.php meta.embedded.block.php source.php meta.function-call.php meta.function-call.php support.function.datetime.php
+12 text.html.php meta.embedded.block.php source.php meta.function-call.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php
+13 text.html.php meta.embedded.block.php source.php meta.function-call.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php
+14 text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php
+15 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+>	$starting_point = (rand()%51);
+1 text.html.php meta.embedded.block.php source.php
+2 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+16 text.html.php meta.embedded.block.php source.php variable.other.php
+17 text.html.php meta.embedded.block.php source.php
+18 text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php
+19 text.html.php meta.embedded.block.php source.php
+20 text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.round.php
+24 text.html.php meta.embedded.block.php source.php meta.function-call.php support.function.math.php
+25 text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php
+26 text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php
+27 text.html.php meta.embedded.block.php source.php keyword.operator.arithmetic.php
+29 text.html.php meta.embedded.block.php source.php constant.numeric.decimal.php
+30 text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.round.php
+31 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+>	print("Starting point for cut cards is: $starting_point<p>");
+1 text.html.php meta.embedded.block.php source.php
+6 text.html.php meta.embedded.block.php source.php meta.function-call.php support.function.construct.output.php
+7 text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php
+8 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php punctuation.definition.string.begin.php
+41 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php
+42 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php variable.other.php punctuation.definition.variable.php
+56 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php variable.other.php
+59 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php
+60 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php punctuation.definition.string.end.php
+61 text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php
+62 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+>
+0 text.html.php meta.embedded.block.php source.php
+>	// display shuffled cards (EXAMPLE ONLY)
+1 text.html.php meta.embedded.block.php source.php punctuation.whitespace.comment.leading.php
+3 text.html.php meta.embedded.block.php source.php comment.line.double-slash.php punctuation.definition.comment.php
+41 text.html.php meta.embedded.block.php source.php comment.line.double-slash.php
+>	for ($index = 0; $index < 52; $index++) {
+1 text.html.php meta.embedded.block.php source.php
+4 text.html.php meta.embedded.block.php source.php keyword.control.for.php
+5 text.html.php meta.embedded.block.php source.php
+6 text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.round.php
+7 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+12 text.html.php meta.embedded.block.php source.php variable.other.php
+13 text.html.php meta.embedded.block.php source.php
+14 text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php
+15 text.html.php meta.embedded.block.php source.php
+16 text.html.php meta.embedded.block.php source.php constant.numeric.decimal.php
+17 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+18 text.html.php meta.embedded.block.php source.php
+19 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+24 text.html.php meta.embedded.block.php source.php variable.other.php
+25 text.html.php meta.embedded.block.php source.php
+26 text.html.php meta.embedded.block.php source.php keyword.operator.comparison.php
+27 text.html.php meta.embedded.block.php source.php
+29 text.html.php meta.embedded.block.php source.php constant.numeric.decimal.php
+30 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+31 text.html.php meta.embedded.block.php source.php
+32 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+37 text.html.php meta.embedded.block.php source.php variable.other.php
+39 text.html.php meta.embedded.block.php source.php keyword.operator.increment-decrement.php
+40 text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.round.php
+41 text.html.php meta.embedded.block.php source.php
+42 text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php
+>		if ($starting_point == 52) { $starting_point = 0; }
+2 text.html.php meta.embedded.block.php source.php
+4 text.html.php meta.embedded.block.php source.php keyword.control.if.php
+5 text.html.php meta.embedded.block.php source.php
+6 text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.round.php
+7 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+21 text.html.php meta.embedded.block.php source.php variable.other.php
+22 text.html.php meta.embedded.block.php source.php
+24 text.html.php meta.embedded.block.php source.php keyword.operator.comparison.php
+25 text.html.php meta.embedded.block.php source.php
+27 text.html.php meta.embedded.block.php source.php constant.numeric.decimal.php
+28 text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.round.php
+29 text.html.php meta.embedded.block.php source.php
+30 text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php
+31 text.html.php meta.embedded.block.php source.php
+32 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+46 text.html.php meta.embedded.block.php source.php variable.other.php
+47 text.html.php meta.embedded.block.php source.php
+48 text.html.php meta.embedded.block.php source.php keyword.operator.assignment.php
+49 text.html.php meta.embedded.block.php source.php
+50 text.html.php meta.embedded.block.php source.php constant.numeric.decimal.php
+51 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+52 text.html.php meta.embedded.block.php source.php
+53 text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php
+>		print("Uncut Point: <strong>$deck[$index]</strong> ");
+2 text.html.php meta.embedded.block.php source.php
+7 text.html.php meta.embedded.block.php source.php meta.function-call.php support.function.construct.output.php
+8 text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.begin.bracket.round.php
+9 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php punctuation.definition.string.begin.php
+30 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php
+31 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php variable.other.php punctuation.definition.variable.php
+35 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php variable.other.php
+36 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php punctuation.section.array.begin.php
+37 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php variable.other.index.php punctuation.definition.variable.php
+42 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php variable.other.index.php
+43 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php punctuation.section.array.end.php
+53 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php
+54 text.html.php meta.embedded.block.php source.php meta.function-call.php string.quoted.double.php punctuation.definition.string.end.php
+55 text.html.php meta.embedded.block.php source.php meta.function-call.php punctuation.definition.arguments.end.bracket.round.php
+56 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+>		$starting_point++;
+2 text.html.php meta.embedded.block.php source.php
+3 text.html.php meta.embedded.block.php source.php variable.other.php punctuation.definition.variable.php
+17 text.html.php meta.embedded.block.php source.php variable.other.php
+19 text.html.php meta.embedded.block.php source.php keyword.operator.increment-decrement.php
+20 text.html.php meta.embedded.block.php source.php punctuation.terminator.expression.php
+>	}
+1 text.html.php meta.embedded.block.php source.php
+2 text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php
+>
+0 text.html.php meta.embedded.block.php source.php
+>	function foo bar(){}
+1 text.html.php meta.embedded.block.php source.php
+9 text.html.php meta.embedded.block.php source.php meta.function.php storage.type.function.php
+10 text.html.php meta.embedded.block.php source.php meta.function.php
+18 text.html.php meta.embedded.block.php source.php meta.function.php entity.name.function.php
+19 text.html.php meta.embedded.block.php source.php meta.function.php punctuation.definition.parameters.begin.bracket.round.php
+20 text.html.php meta.embedded.block.php source.php meta.function.php punctuation.definition.parameters.end.bracket.round.php
+21 text.html.php meta.embedded.block.php source.php punctuation.definition.begin.bracket.curly.php
+22 text.html.php meta.embedded.block.php source.php punctuation.definition.end.bracket.curly.php
+>?>
+1 text.html.php meta.embedded.block.php punctuation.section.embedded.end.php source.php
+2 text.html.php meta.embedded.block.php punctuation.section.embedded.end.php
+>
+0 text.html.php
+></body>
+2 text.html.php meta.tag.structure.body.end.html punctuation.definition.tag.begin.html
+6 text.html.php meta.tag.structure.body.end.html entity.name.tag.html
+7 text.html.php meta.tag.structure.body.end.html punctuation.definition.tag.end.html
+></html>
+2 text.html.php meta.tag.structure.html.end.html punctuation.definition.tag.begin.html
+6 text.html.php meta.tag.structure.html.end.html entity.name.tag.html
+7 text.html.php meta.tag.structure.html.end.html punctuation.definition.tag.end.html

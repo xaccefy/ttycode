@@ -1,0 +1,169 @@
+>package main
+7 source.go keyword.package.go
+8 source.go
+12 source.go entity.name.type.package.go
+>
+0 source.go
+>import (
+6 source.go keyword.control.import.go
+7 source.go
+8 source.go punctuation.definition.imports.begin.bracket.round.go
+>    "encoding/base64"
+4 source.go
+5 source.go string.quoted.double.go punctuation.definition.string.begin.go
+20 source.go string.quoted.double.go entity.name.import.go
+21 source.go string.quoted.double.go punctuation.definition.string.end.go
+>    "fmt"
+4 source.go
+5 source.go string.quoted.double.go punctuation.definition.string.begin.go
+8 source.go string.quoted.double.go entity.name.import.go
+9 source.go string.quoted.double.go punctuation.definition.string.end.go
+>)
+1 source.go punctuation.definition.imports.end.bracket.round.go
+>
+0 source.go
+>func main() {
+4 source.go keyword.function.go
+5 source.go
+9 source.go entity.name.function.go
+10 source.go punctuation.definition.begin.bracket.round.go
+11 source.go punctuation.definition.end.bracket.round.go
+12 source.go
+13 source.go punctuation.definition.begin.bracket.curly.go
+>    dnsName := "test-vm-from-go"
+4 source.go
+11 source.go variable.other.assignment.go
+12 source.go
+14 source.go keyword.operator.assignment.go
+15 source.go
+16 source.go string.quoted.double.go punctuation.definition.string.begin.go
+31 source.go string.quoted.double.go
+32 source.go string.quoted.double.go punctuation.definition.string.end.go
+>    storageAccount := "mystorageaccount"
+4 source.go
+18 source.go variable.other.assignment.go
+19 source.go
+21 source.go keyword.operator.assignment.go
+22 source.go
+23 source.go string.quoted.double.go punctuation.definition.string.begin.go
+39 source.go string.quoted.double.go
+40 source.go string.quoted.double.go punctuation.definition.string.end.go
+>    c := make(chan int)
+4 source.go
+5 source.go variable.other.assignment.go
+6 source.go
+8 source.go keyword.operator.assignment.go
+9 source.go
+13 source.go entity.name.function.support.builtin.go
+14 source.go punctuation.definition.begin.bracket.round.go
+18 source.go keyword.channel.go
+19 source.go
+22 source.go storage.type.numeric.go
+23 source.go punctuation.definition.end.bracket.round.go
+>
+0 source.go
+>    client, err := management.ClientFromPublishSettingsFile("path/to/downloaded.publishsettings", "")
+4 source.go
+10 source.go variable.other.assignment.go
+11 source.go punctuation.other.comma.go
+12 source.go
+15 source.go variable.other.assignment.go
+16 source.go
+18 source.go keyword.operator.assignment.go
+19 source.go
+29 source.go variable.other.go
+30 source.go punctuation.other.period.go
+59 source.go entity.name.function.support.go
+60 source.go punctuation.definition.begin.bracket.round.go
+61 source.go string.quoted.double.go punctuation.definition.string.begin.go
+95 source.go string.quoted.double.go
+96 source.go string.quoted.double.go punctuation.definition.string.end.go
+97 source.go punctuation.other.comma.go
+98 source.go
+99 source.go string.quoted.double.go punctuation.definition.string.begin.go
+100 source.go string.quoted.double.go punctuation.definition.string.end.go
+101 source.go punctuation.definition.end.bracket.round.go
+>    if err != nil {
+4 source.go
+6 source.go keyword.control.go
+7 source.go
+10 source.go variable.other.go
+11 source.go
+13 source.go keyword.operator.comparison.go
+14 source.go
+17 source.go constant.language.null.go
+18 source.go
+19 source.go punctuation.definition.begin.bracket.curly.go
+>        panic(err)
+8 source.go
+13 source.go entity.name.function.support.builtin.go
+14 source.go punctuation.definition.begin.bracket.round.go
+17 source.go variable.other.go
+18 source.go punctuation.definition.end.bracket.round.go
+>    }
+4 source.go
+5 source.go punctuation.definition.end.bracket.curly.go
+>
+0 source.go
+>    // create virtual machine
+4 source.go
+6 source.go comment.line.double-slash.go punctuation.definition.comment.go
+29 source.go comment.line.double-slash.go
+>    role := vmutils.NewVMConfiguration(dnsName, vmSize)
+4 source.go
+8 source.go variable.other.assignment.go
+9 source.go
+11 source.go keyword.operator.assignment.go
+12 source.go
+19 source.go variable.other.go
+20 source.go punctuation.other.period.go
+38 source.go entity.name.function.support.go
+39 source.go punctuation.definition.begin.bracket.round.go
+46 source.go variable.other.go
+47 source.go punctuation.other.comma.go
+48 source.go
+54 source.go variable.other.go
+55 source.go punctuation.definition.end.bracket.round.go
+>    vmutils.ConfigureDeploymentFromPlatformImage(
+4 source.go
+11 source.go variable.other.go
+12 source.go punctuation.other.period.go
+48 source.go entity.name.function.support.go
+49 source.go punctuation.definition.begin.bracket.round.go
+>        &role,
+8 source.go
+9 source.go keyword.operator.address.go
+13 source.go variable.other.go
+14 source.go punctuation.other.comma.go
+>        vmImage,
+8 source.go
+15 source.go variable.other.go
+16 source.go punctuation.other.comma.go
+>        fmt.Sprintf("http://%s.blob.core.windows.net/sdktest/%s.vhd", storageAccount, dnsName),
+8 source.go
+11 source.go variable.other.go
+12 source.go punctuation.other.period.go
+19 source.go entity.name.function.support.go
+20 source.go punctuation.definition.begin.bracket.round.go
+21 source.go string.quoted.double.go punctuation.definition.string.begin.go
+28 source.go string.quoted.double.go
+30 source.go string.quoted.double.go constant.other.placeholder.go
+61 source.go string.quoted.double.go
+63 source.go string.quoted.double.go constant.other.placeholder.go
+67 source.go string.quoted.double.go
+68 source.go string.quoted.double.go punctuation.definition.string.end.go
+69 source.go punctuation.other.comma.go
+70 source.go
+84 source.go variable.other.go
+85 source.go punctuation.other.comma.go
+86 source.go
+93 source.go variable.other.go
+94 source.go punctuation.definition.end.bracket.round.go
+95 source.go punctuation.other.comma.go
+>        "")
+8 source.go
+9 source.go string.quoted.double.go punctuation.definition.string.begin.go
+10 source.go string.quoted.double.go punctuation.definition.string.end.go
+11 source.go punctuation.definition.end.bracket.round.go
+>}
+1 source.go punctuation.definition.end.bracket.curly.go

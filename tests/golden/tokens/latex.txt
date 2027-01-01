@@ -1,0 +1,110 @@
+>\documentclass[12pt]{article}
+1 text.tex.latex meta.preamble.latex keyword.control.preamble.latex punctuation.definition.function.latex
+14 text.tex.latex meta.preamble.latex keyword.control.preamble.latex
+15 text.tex.latex meta.preamble.latex meta.parameter.optional.latex punctuation.definition.arguments.optional.begin.latex
+19 text.tex.latex meta.preamble.latex meta.parameter.optional.latex variable.parameter.function.latex
+20 text.tex.latex meta.preamble.latex meta.parameter.optional.latex punctuation.definition.arguments.optional.end.latex
+21 text.tex.latex meta.preamble.latex punctuation.definition.arguments.begin.latex
+28 text.tex.latex meta.preamble.latex support.class.latex
+29 text.tex.latex meta.preamble.latex punctuation.definition.arguments.end.latex
+>\usepackage{lingmacros}
+1 text.tex.latex meta.preamble.latex keyword.control.preamble.latex punctuation.definition.function.latex
+11 text.tex.latex meta.preamble.latex keyword.control.preamble.latex
+12 text.tex.latex meta.preamble.latex punctuation.definition.arguments.begin.latex
+22 text.tex.latex meta.preamble.latex support.class.latex
+23 text.tex.latex meta.preamble.latex punctuation.definition.arguments.end.latex
+>\usepackage{tree-dvips}
+1 text.tex.latex meta.preamble.latex keyword.control.preamble.latex punctuation.definition.function.latex
+11 text.tex.latex meta.preamble.latex keyword.control.preamble.latex
+12 text.tex.latex meta.preamble.latex punctuation.definition.arguments.begin.latex
+22 text.tex.latex meta.preamble.latex support.class.latex
+23 text.tex.latex meta.preamble.latex punctuation.definition.arguments.end.latex
+>\begin{document}
+1 text.tex.latex meta.function.begin-document.latex support.function.be.latex punctuation.definition.function.latex
+6 text.tex.latex meta.function.begin-document.latex support.function.be.latex
+7 text.tex.latex meta.function.begin-document.latex punctuation.definition.arguments.begin.latex
+15 text.tex.latex meta.function.begin-document.latex variable.parameter.function.latex
+16 text.tex.latex meta.function.begin-document.latex punctuation.definition.arguments.end.latex
+>
+0 text.tex.latex
+>\section*{Notes for My Paper}
+1 text.tex.latex meta.function.section.section.latex support.function.section.latex punctuation.definition.function.latex
+9 text.tex.latex meta.function.section.section.latex support.function.section.latex
+10 text.tex.latex meta.function.section.section.latex punctuation.definition.arguments.begin.latex
+28 text.tex.latex meta.function.section.section.latex entity.name.section.latex
+29 text.tex.latex meta.function.section.section.latex punctuation.definition.arguments.end.latex
+>
+0 text.tex.latex
+>Don't forget to include examples of topicalization.
+51 text.tex.latex
+>They look like this:
+20 text.tex.latex
+>
+0 text.tex.latex
+>{\small
+1 text.tex.latex
+2 text.tex.latex support.function.general.tex punctuation.definition.function.tex
+7 text.tex.latex support.function.general.tex
+>\enumsentence{Topicalization from sentential subject:\\
+1 text.tex.latex support.function.general.tex punctuation.definition.function.tex
+13 text.tex.latex support.function.general.tex
+53 text.tex.latex
+55 text.tex.latex keyword.control.newline.tex
+>\shortex{7}{a John$_i$ [a & kltukl & [el &
+1 text.tex.latex support.function.general.tex punctuation.definition.function.tex
+8 text.tex.latex support.function.general.tex
+18 text.tex.latex
+19 text.tex.latex meta.math.block.tex support.class.math.block.tex punctuation.definition.string.begin.tex
+20 text.tex.latex meta.math.block.tex support.class.math.block.tex punctuation.math.operator.tex
+21 text.tex.latex meta.math.block.tex support.class.math.block.tex
+22 text.tex.latex meta.math.block.tex support.class.math.block.tex punctuation.definition.string.end.tex
+23 text.tex.latex
+24 text.tex.latex punctuation.definition.brackets.tex
+37 text.tex.latex
+38 text.tex.latex punctuation.definition.brackets.tex
+42 text.tex.latex
+>  {\bf l-}oltoir & er & ngii$_i$ & a Mary]]}
+3 text.tex.latex
+4 text.tex.latex support.function.general.tex punctuation.definition.function.tex
+6 text.tex.latex support.function.general.tex
+7 text.tex.latex meta.space-after-command.latex
+28 text.tex.latex
+29 text.tex.latex meta.math.block.tex support.class.math.block.tex punctuation.definition.string.begin.tex
+30 text.tex.latex meta.math.block.tex support.class.math.block.tex punctuation.math.operator.tex
+31 text.tex.latex meta.math.block.tex support.class.math.block.tex
+32 text.tex.latex meta.math.block.tex support.class.math.block.tex punctuation.definition.string.end.tex
+41 text.tex.latex
+43 text.tex.latex punctuation.definition.brackets.tex
+44 text.tex.latex
+>{ & {\bf R-}clear & {\sc comp} &
+5 text.tex.latex
+6 text.tex.latex support.function.general.tex punctuation.definition.function.tex
+8 text.tex.latex support.function.general.tex
+9 text.tex.latex meta.space-after-command.latex
+21 text.tex.latex
+22 text.tex.latex support.function.general.tex punctuation.definition.function.tex
+24 text.tex.latex support.function.general.tex
+25 text.tex.latex meta.space-after-command.latex
+32 text.tex.latex
+>  {\bf IR}.{\sc 3s}-love   & P & him & }
+3 text.tex.latex
+4 text.tex.latex support.function.general.tex punctuation.definition.function.tex
+6 text.tex.latex support.function.general.tex
+7 text.tex.latex meta.space-after-command.latex
+12 text.tex.latex
+13 text.tex.latex support.function.general.tex punctuation.definition.function.tex
+15 text.tex.latex support.function.general.tex
+16 text.tex.latex meta.space-after-command.latex
+40 text.tex.latex
+>{John, (it's) clear that Mary loves (him).}}
+44 text.tex.latex
+>}
+1 text.tex.latex
+>
+0 text.tex.latex
+>\end{document}
+1 text.tex.latex meta.function.end-document.latex support.function.be.latex punctuation.definition.function.latex
+4 text.tex.latex meta.function.end-document.latex support.function.be.latex
+5 text.tex.latex meta.function.end-document.latex punctuation.definition.arguments.begin.latex
+13 text.tex.latex meta.function.end-document.latex variable.parameter.function.latex
+14 text.tex.latex meta.function.end-document.latex punctuation.definition.arguments.end.latex

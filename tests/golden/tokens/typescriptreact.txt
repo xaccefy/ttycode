@@ -1,0 +1,47 @@
+>let a = Array<number>();   // Highlight ok here
+3 source.tsx meta.var.expr.tsx storage.type.tsx
+4 source.tsx meta.var.expr.tsx
+5 source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.readwrite.tsx
+6 source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx
+7 source.tsx meta.var.expr.tsx keyword.operator.assignment.tsx
+8 source.tsx meta.var.expr.tsx
+13 source.tsx meta.var.expr.tsx meta.function-call.tsx entity.name.function.tsx
+14 source.tsx meta.var.expr.tsx meta.type.parameters.tsx punctuation.definition.typeparameters.begin.tsx
+20 source.tsx meta.var.expr.tsx meta.type.parameters.tsx support.type.primitive.tsx
+21 source.tsx meta.var.expr.tsx meta.type.parameters.tsx punctuation.definition.typeparameters.end.tsx
+23 source.tsx meta.var.expr.tsx meta.brace.round.tsx
+24 source.tsx punctuation.terminator.statement.tsx
+27 source.tsx
+29 source.tsx comment.line.double-slash.tsx punctuation.definition.comment.tsx
+47 source.tsx comment.line.double-slash.tsx
+>
+0 source.tsx
+>interface egGenericsInArray {
+9 source.tsx meta.interface.tsx storage.type.interface.tsx
+10 source.tsx meta.interface.tsx
+27 source.tsx meta.interface.tsx entity.name.type.interface.tsx
+28 source.tsx meta.interface.tsx
+29 source.tsx meta.interface.tsx punctuation.definition.block.tsx
+>   a: Array<number>;
+3 source.tsx meta.interface.tsx meta.field.declaration.tsx
+4 source.tsx meta.interface.tsx meta.field.declaration.tsx meta.definition.property.tsx variable.object.property.tsx
+5 source.tsx meta.interface.tsx meta.field.declaration.tsx meta.type.annotation.tsx keyword.operator.type.annotation.tsx
+6 source.tsx meta.interface.tsx meta.field.declaration.tsx meta.type.annotation.tsx
+11 source.tsx meta.interface.tsx meta.field.declaration.tsx meta.type.annotation.tsx entity.name.type.tsx
+12 source.tsx meta.interface.tsx meta.field.declaration.tsx meta.type.annotation.tsx meta.type.parameters.tsx punctuation.definition.typeparameters.begin.tsx
+18 source.tsx meta.interface.tsx meta.field.declaration.tsx meta.type.annotation.tsx meta.type.parameters.tsx support.type.primitive.tsx
+19 source.tsx meta.interface.tsx meta.field.declaration.tsx meta.type.annotation.tsx meta.type.parameters.tsx punctuation.definition.typeparameters.end.tsx
+20 source.tsx meta.interface.tsx punctuation.terminator.statement.tsx
+>}
+1 source.tsx meta.interface.tsx punctuation.definition.block.tsx
+>let s = "nothing should fail here...";
+3 source.tsx meta.var.expr.tsx storage.type.tsx
+4 source.tsx meta.var.expr.tsx
+5 source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.readwrite.tsx
+6 source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx
+7 source.tsx meta.var.expr.tsx keyword.operator.assignment.tsx
+8 source.tsx meta.var.expr.tsx
+9 source.tsx meta.var.expr.tsx string.quoted.double.tsx punctuation.definition.string.begin.tsx
+36 source.tsx meta.var.expr.tsx string.quoted.double.tsx
+37 source.tsx meta.var.expr.tsx string.quoted.double.tsx punctuation.definition.string.end.tsx
+38 source.tsx punctuation.terminator.statement.tsx

@@ -1,0 +1,86 @@
+>var teamScore = 0
+3 source.swift keyword.other.declaration-specifier.swift
+14 source.swift
+15 source.swift keyword.operator.custom.infix.swift
+16 source.swift
+17 source.swift constant.numeric.integer.decimal.swift
+>var greeting = "Hello!"
+3 source.swift keyword.other.declaration-specifier.swift
+13 source.swift
+14 source.swift keyword.operator.custom.infix.swift
+15 source.swift
+16 source.swift string.quoted.double.single-line.swift punctuation.definition.string.begin.swift
+22 source.swift string.quoted.double.single-line.swift
+23 source.swift string.quoted.double.single-line.swift punctuation.definition.string.end.swift
+>var multiLineString = """
+3 source.swift keyword.other.declaration-specifier.swift
+20 source.swift
+21 source.swift keyword.operator.custom.infix.swift
+22 source.swift
+25 source.swift string.quoted.double.block.swift punctuation.definition.string.begin.swift
+>    This is a multi-line string!
+32 source.swift string.quoted.double.block.swift
+>"""
+3 source.swift string.quoted.double.block.swift punctuation.definition.string.end.swift
+>func hasAnyMatches(list: [Int], condition: (Int) -> Bool) -> Bool {
+4 source.swift meta.definition.function.swift storage.type.function.swift
+5 source.swift meta.definition.function.swift
+18 source.swift meta.definition.function.swift entity.name.function.swift
+19 source.swift meta.definition.function.swift meta.parameter-clause.swift punctuation.definition.parameters.begin.swift
+23 source.swift meta.definition.function.swift meta.parameter-clause.swift variable.parameter.function.swift entity.name.function.swift
+25 source.swift meta.definition.function.swift meta.parameter-clause.swift
+26 source.swift meta.definition.function.swift meta.parameter-clause.swift punctuation.section.collection-type.begin.swift
+29 source.swift meta.definition.function.swift meta.parameter-clause.swift support.type.swift
+30 source.swift meta.definition.function.swift meta.parameter-clause.swift punctuation.section.collection-type.end.swift
+32 source.swift meta.definition.function.swift meta.parameter-clause.swift
+41 source.swift meta.definition.function.swift meta.parameter-clause.swift variable.parameter.function.swift entity.name.function.swift
+43 source.swift meta.definition.function.swift meta.parameter-clause.swift
+44 source.swift meta.definition.function.swift meta.parameter-clause.swift punctuation.section.tuple-type.begin.swift
+47 source.swift meta.definition.function.swift meta.parameter-clause.swift support.type.swift
+48 source.swift meta.definition.function.swift meta.parameter-clause.swift punctuation.section.tuple-type.end.swift
+49 source.swift meta.definition.function.swift meta.parameter-clause.swift
+51 source.swift meta.definition.function.swift meta.parameter-clause.swift keyword.operator.type.function.swift
+52 source.swift meta.definition.function.swift meta.parameter-clause.swift
+56 source.swift meta.definition.function.swift meta.parameter-clause.swift support.type.swift
+57 source.swift meta.definition.function.swift meta.parameter-clause.swift punctuation.definition.parameters.end.swift
+58 source.swift meta.definition.function.swift
+60 source.swift meta.definition.function.swift meta.function-result.swift keyword.operator.function-result.swift
+61 source.swift meta.definition.function.swift meta.function-result.swift
+65 source.swift meta.definition.function.swift meta.function-result.swift support.type.swift
+66 source.swift meta.definition.function.swift meta.function-result.swift
+67 source.swift meta.definition.function.swift meta.definition.function.body.swift punctuation.section.function.begin.swift
+>    for item in list {
+4 source.swift meta.definition.function.swift meta.definition.function.body.swift
+7 source.swift meta.definition.function.swift meta.definition.function.body.swift keyword.control.loop.swift
+13 source.swift meta.definition.function.swift meta.definition.function.body.swift
+15 source.swift meta.definition.function.swift meta.definition.function.body.swift keyword.control.loop.swift
+21 source.swift meta.definition.function.swift meta.definition.function.body.swift
+22 source.swift meta.definition.function.swift meta.definition.function.body.swift punctuation.section.scope.begin.swift
+>        if condition(item) {
+8 source.swift meta.definition.function.swift meta.definition.function.body.swift
+10 source.swift meta.definition.function.swift meta.definition.function.body.swift keyword.control.branch.swift
+11 source.swift meta.definition.function.swift meta.definition.function.body.swift
+20 source.swift meta.definition.function.swift meta.definition.function.body.swift meta.function-call.swift support.function.any-method.swift
+21 source.swift meta.definition.function.swift meta.definition.function.body.swift meta.function-call.swift punctuation.definition.arguments.begin.swift
+25 source.swift meta.definition.function.swift meta.definition.function.body.swift meta.function-call.swift
+26 source.swift meta.definition.function.swift meta.definition.function.body.swift meta.function-call.swift punctuation.definition.arguments.end.swift
+27 source.swift meta.definition.function.swift meta.definition.function.body.swift
+28 source.swift meta.definition.function.swift meta.definition.function.body.swift punctuation.section.scope.begin.swift
+>            return true
+12 source.swift meta.definition.function.swift meta.definition.function.body.swift
+18 source.swift meta.definition.function.swift meta.definition.function.body.swift keyword.control.transfer.swift
+19 source.swift meta.definition.function.swift meta.definition.function.body.swift
+23 source.swift meta.definition.function.swift meta.definition.function.body.swift constant.language.boolean.swift
+>        }
+8 source.swift meta.definition.function.swift meta.definition.function.body.swift
+9 source.swift meta.definition.function.swift meta.definition.function.body.swift punctuation.section.scope.end.swift
+>    }
+4 source.swift meta.definition.function.swift meta.definition.function.body.swift
+5 source.swift meta.definition.function.swift meta.definition.function.body.swift punctuation.section.scope.end.swift
+>    return false
+4 source.swift meta.definition.function.swift meta.definition.function.body.swift
+10 source.swift meta.definition.function.swift meta.definition.function.body.swift keyword.control.transfer.swift
+11 source.swift meta.definition.function.swift meta.definition.function.body.swift
+16 source.swift meta.definition.function.swift meta.definition.function.body.swift constant.language.boolean.swift
+>}
+1 source.swift meta.definition.function.swift meta.definition.function.body.swift punctuation.section.function.end.swift

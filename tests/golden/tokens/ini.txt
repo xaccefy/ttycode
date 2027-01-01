@@ -1,0 +1,56 @@
+>; last modified 1 April 2001 by John Doe
+1 source.ini comment.line.semicolon.ini punctuation.definition.comment.ini
+40 source.ini comment.line.semicolon.ini
+>[owner]
+1 source.ini entity.name.section.group-title.ini punctuation.definition.entity.ini
+6 source.ini entity.name.section.group-title.ini
+7 source.ini entity.name.section.group-title.ini punctuation.definition.entity.ini
+>name=John Doe
+4 source.ini keyword.other.definition.ini
+5 source.ini punctuation.separator.key-value.ini
+13 source.ini
+>organization=Acme Widgets Inc.
+12 source.ini keyword.other.definition.ini
+13 source.ini punctuation.separator.key-value.ini
+30 source.ini
+>
+0 source.ini
+>[database]
+1 source.ini entity.name.section.group-title.ini punctuation.definition.entity.ini
+9 source.ini entity.name.section.group-title.ini
+10 source.ini entity.name.section.group-title.ini punctuation.definition.entity.ini
+>; use IP address in case network name resolution is not working
+1 source.ini comment.line.semicolon.ini punctuation.definition.comment.ini
+63 source.ini comment.line.semicolon.ini
+>server=192.0.2.62
+6 source.ini keyword.other.definition.ini
+7 source.ini punctuation.separator.key-value.ini
+17 source.ini
+>port=143
+4 source.ini keyword.other.definition.ini
+5 source.ini punctuation.separator.key-value.ini
+8 source.ini
+>file="payroll.dat"
+4 source.ini keyword.other.definition.ini
+5 source.ini punctuation.separator.key-value.ini
+6 source.ini string.quoted.double.ini punctuation.definition.string.begin.ini
+17 source.ini string.quoted.double.ini
+18 source.ini string.quoted.double.ini punctuation.definition.string.end.ini
+>user=u#ser
+4 source.ini keyword.other.definition.ini
+5 source.ini punctuation.separator.key-value.ini
+6 source.ini
+7 source.ini comment.line.number-sign.ini punctuation.definition.comment.ini
+10 source.ini comment.line.number-sign.ini
+>test=te;st
+4 source.ini keyword.other.definition.ini
+5 source.ini punctuation.separator.key-value.ini
+7 source.ini
+8 source.ini comment.line.semicolon.ini punctuation.definition.comment.ini
+10 source.ini comment.line.semicolon.ini
+>quote=qu'ote
+5 source.ini keyword.other.definition.ini
+6 source.ini punctuation.separator.key-value.ini
+8 source.ini
+9 source.ini string.quoted.single.ini punctuation.definition.string.begin.ini
+12 source.ini string.quoted.single.ini
