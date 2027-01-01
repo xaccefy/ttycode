@@ -119,6 +119,9 @@ Terminals without it get a message saying so.
 If something looks wrong while scrolling, start with `TTYCODE_SCROLL=send` in the environment: everything is then sent
 again with every step. Please report it, with the name and version of your terminal.
 
+`ttycode --enable-transparency` lets the background of the terminal shine through. Scrolling takes more work then, as pictures
+cannot lie over each other.
+
 Inside **tmux** the pictures are passed through to the terminal around it, which has to support the
 protocol's Unicode placeholders (Ghostty and kitty do). ttycode turns on `allow-passthrough`,
 `focus-events` and `extended-keys` in the running tmux and leaves them on. Inside tmux it cannot tell

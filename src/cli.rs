@@ -157,7 +157,8 @@ fn command(mut args: Vec<String>, began: Instant) -> Result<i32, String> {
         "--skill" => print!("{}", skill()),
         "--upgrade" => {
             let own = std::env::current_exe().map_or_else(|_| "ttycode".into(), |p| p.display().to_string());
-            return Err(format!("{own} was built from its source, not installed from a release — update the source and run `cargo install --path .` there"));
+            let home = env!("CARGO_PKG_REPOSITORY");
+            say(&format!("This is ttycode {} ({own}).\nNewer versions are at {home}/releases\nWhat cargo installed is replaced by: cargo install --locked --force --git {home} ttycode", env!("CARGO_PKG_VERSION")));
         }
         "--shutdown" => return Ok(shutdown()),
         "--uninstall" => return uninstall(rest.flag(&["--yes", "-y"])),

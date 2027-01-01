@@ -10,6 +10,9 @@
 //! from what the pieces show, such as the lines that stick to the top, is found by comparing and
 //! gets patches like everything else, so the belt never has to be told what moved and what did not.
 //!
+//! Where the background of the terminal shines through, nothing may lie over anything: the base is
+//! shown tile by tile then, and a patch takes the place of a whole tile of it.
+//!
 //! A picture that replaces another is put in place before the old one is removed, each time on the
 //! other of two levels, so no terminal shows a gap between the two.
 //!
@@ -178,6 +181,11 @@ impl Grid {
             }
         }
         found
+    }
+
+    /// Counts the tiles from one.
+    fn number(&self, (column, row): (u32, u32)) -> u32 {
+        row * (self.columns.len() as u32 - 1) + column + 1
     }
 
     /// The columns of tiles a belt lies in: where each begins, and how wide it is.
@@ -352,9 +360,8 @@ impl Presenter {
     /// Shows what changed over what is there. Writes nothing and is false when a new base is the
     /// cheaper way.
     fn update(&mut self, pixels: &Pixels<'_>, areas: &[Area], moved: Option<Moved>, out: &mut Vec<u8>) -> io::Result<bool> {
-        if self.base.is_none() {
-            return Ok(false);
-        }
+        // Without parts of pictures there is no way to take a tile out of the base.
+        let Some(base) = self.base.filter(|_| self.exact || !self.transparent) else { return Ok(false) };
         let window = u64::from(pixels.width) * u64::from(pixels.height);
         let limit = match self.medium {
             // Copying the window once is cheaper than many small pictures.
@@ -381,7 +388,7 @@ impl Presenter {
                 // All that changed since there is a base.
                 _ => areas.iter().filter_map(|a| a.meet(&tile)).chain(old.map(|p| p.area)).reduce(|a, b| a.with(&b)),
             };
-            let Some(area) = wanted.map(|area| if self.exact { area } else { tile }) else {
+            let Some(area) = wanted.map(|area| if self.exact && !self.transparent { area } else { tile }) else {
                 plan.push((at, None));
                 continue;
             };
@@ -412,6 +419,8 @@ impl Presenter {
             }
             if let Some(second) = old {
                 delete(out, self.patch_id(at.0, at.1, second));
+            } else if self.transparent {
+                self.command(format_args!("a=d,d=i,i={},p={},q=2", self.base_id(base), self.grid.number(at)), out)?;
             }
         }
         self.sweep(out);
@@ -515,8 +524,17 @@ impl Presenter {
         let old = self.base;
         let second = old.is_some_and(|second| !second);
         let area = Area { x: 0, y: 0, w: pixels.width, h: pixels.height };
-        let id = self.base_id(second);
-        self.show(pixels, area, id, BASE_LEVEL + i32::from(second), out)?;
+        let (id, level) = (self.base_id(second), BASE_LEVEL + i32::from(second));
+        if self.transparent && self.exact {
+            self.transmit(pixels, area, &format!("a=t,s={},v={},i={id},q=2", area.w, area.h), out)?;
+            let grid = Grid::new((pixels.width, pixels.height), self.tile, None);
+            for (at, Area { x, y, w, h }) in grid.touched(&[area]) {
+                self.go_to(&Area { x, y, w, h }, out)?;
+                self.command(format_args!("a=p,i={id},p={},x={x},y={y},w={w},h={h},C=1,z={level},q=2", grid.number(at)), out)?;
+            }
+        } else {
+            self.show(pixels, area, id, level, out)?;
+        }
         self.drop_patches(out);
         if let Some(old) = old {
             delete(out, self.base_id(old));
@@ -971,6 +989,37 @@ mod tests {
         presenter.present(&Pixels { data: &data, width: w, height: h }, &[whole(size())], Scrolling::default(), &mut out).unwrap();
         term.feed(&out);
         assert_eq!(term.screenshot().pixel(5, 5), [13, 15, 19, 255], "the terminal's background shows through");
+    }
+
+    #[test]
+    fn what_is_gone_does_not_shine_through() {
+        // The background of the terminal is seen where nothing is drawn, also where something was.
+        for exact in [false, true] {
+            let mut term = terminal(true);
+            let (w, h) = size().pixels();
+            let mut data = vec![0u32; (w * h) as usize];
+            let mut presenter = Presenter::new(Medium::Shared, size());
+            if exact {
+                presenter = presenter.exact();
+            }
+            presenter.transparent = true;
+            let word = Area { x: 300, y: 200, w: 40, h: 12 };
+            for color in [0xffff_ffff, 0, 0x8000_ff00, 0] {
+                for y in word.y..word.bottom() {
+                    data[(y * w + word.x) as usize..(y * w + word.right()) as usize].fill(color);
+                }
+                let mut out = Vec::new();
+                presenter.present(&Pixels { data: &data, width: w, height: h }, &[word], Scrolling::default(), &mut out).unwrap();
+                term.feed(&out);
+                let seen = term.screenshot().pixel(310, 205);
+                let wanted = match color {
+                    0 => [13, 15, 19, 255],
+                    0xffff_ffff => [255; 4],
+                    _ => continue,
+                };
+                assert_eq!(seen, wanted, "{color:08x}, exact: {exact}");
+            }
+        }
     }
 
     #[test]

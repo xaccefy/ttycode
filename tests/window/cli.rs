@@ -248,7 +248,7 @@ fn uninstalling_takes_everything_away() {
 #[test]
 fn a_terminal_without_pictures_is_told_about() {
     let place = Place::new("plain");
-    for (args, said) in [(&["--version"][..], env!("CARGO_PKG_VERSION")), (&["--help"], "Usage: ttycode"), (&["--timing"], "no timing recorded yet"), (&["--upgrade"], "built from its source"), (&["--bogus"], "unknown option --bogus"), (&["-"], "unknown option -")] {
+    for (args, said) in [(&["--version"][..], env!("CARGO_PKG_VERSION")), (&["--help"], "Usage: ttycode"), (&["--timing"], "no timing recorded yet"), (&["--upgrade"], "github.com/xaccefy/ttycode/releases"), (&["--bogus"], "unknown option --bogus"), (&["-"], "unknown option -")] {
         let (_, text) = place.ttycode(args, &[]);
         assert!(text.contains(said), "{args:?}: {text}");
     }
