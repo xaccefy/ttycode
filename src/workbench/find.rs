@@ -146,7 +146,7 @@ pub fn replacement(document: &Document, range: &Range<usize>, find: &str, with: 
 impl Find {
     /// How high the box is.
     pub fn height(&self) -> f32 {
-        if self.replacing { 64.0 } else { 33.0 }
+        if self.replacing { 62.0 } else { 33.0 }
     }
 
     pub fn matches(&mut self, document: &Document) -> Rc<[Range<usize>]> {
@@ -192,7 +192,8 @@ impl App {
         if region.is_some() {
             self.find.within = region;
         }
-        if let Some(text) = text.filter(|_| seed != "never") {
+        let typed = replace && self.focus == Focus::Find;
+        if let Some(text) = text.filter(|_| seed != "never" && !typed) {
             self.find.field.set(&text);
         }
         self.find.field.select_all();
@@ -328,31 +329,48 @@ impl App {
 
     pub fn paint_find(&mut self, p: &mut Painter<Hit>, editor: Rect) {
         let theme = self.theme.clone();
-        let width = 419.0f32.min(editor.w - 36.0).max(180.0);
+        // With less room the count goes first, then width, and last of all what keys do as well.
+        let (counted, narrow, small) = (editor.w > 447.0, editor.w <= 378.0, editor.w <= 328.0);
+        let width = if small { 170.0 } else if narrow { 257.0 } else { (editor.w - 43.0).min(419.0) };
         let replacing = self.find.replacing;
-        let height = self.find.height();
-        let place = Rect::new(editor.right() - width - 28.0, editor.y, width, height);
-        p.lifted(place, 4.0);
-        p.rounded_corners(place, [0.0, 0.0, 4.0, 4.0], theme.color("editorWidget.background"));
-        if let Some(border) = theme.get("editorWidget.border").or(theme.get("widget.border")) {
-            p.vline(place.x, place.y, place.h, border);
-            p.vline(place.right() - 1.0, place.y, place.h, border);
-            p.hline(place.x, place.bottom() - 1.0, place.w, border);
+        let place = Rect::new((editor.right() - width - 28.0).max(editor.x), editor.y + 4.0, width, self.find.height());
+        p.lifted(place, 8.0);
+        p.rounded(place, 8.0, theme.color("editorWidget.background"));
+        if let Some(border) = theme.get("widget.border").or(theme.get("editorWidget.border")) {
+            p.border(place, 8.0, p.hairline(), border);
         }
         p.region(place, Hit::Nothing, Pointer::Default);
         let ink = theme.color("icon.foreground");
-        let toggle = Rect::new(place.x + 3.0, place.y + 3.0, 16.0, height - 6.0);
+        let toggle = Rect::new(place.x + 6.0, place.y + 5.0, 18.0, place.h - 10.0);
         if self.hovered(toggle) {
             p.rounded(toggle, 3.0, theme.color("toolbar.hoverBackground"));
         }
         p.icon(toggle, codicon(if replacing { "chevron-down" } else { "chevron-right" }), 16.0, ink);
         p.region_with(toggle, Hit::command("editor.action.toggleReplace"), Pointer::Hand, Some("Toggle Replace".into()));
 
-        let input = Rect::new(place.x + 22.0, place.y + 4.0, (place.w - 22.0 - 160.0).max(100.0), 25.0);
+        let mut buttons = vec![
+            (27.0, 6.0, "close", "Close", "closeFindWidget"),
+            (52.0, 5.5, "selection", "Find in Selection", "toggleFindInSelection"),
+        ];
+        if !small {
+            buttons.push((76.0, 5.5, "arrow-down", "Next Match", "editor.action.nextMatchFindAction"));
+            buttons.push((101.0, 5.5, "arrow-up", "Previous Match", "editor.action.previousMatchFindAction"));
+        }
         // The code was painted just before, with these matches.
         let count = self.find.found.as_ref().map_or(0, |found| found.4.len());
         let missing = count == 0 && !self.find.field.is_empty();
-        let look = Look { placeholder: "Find", focused: self.focus == Focus::Find, size: 13.0, invalid: self.find.invalid, right: 66.0, letters: super::field::Letters::Own };
+        let taken = buttons.last().map_or(0.0, |b| b.0) + 3.0 + if counted { 77.0 } else { 0.0 };
+        for (from, down, icon, tooltip, command) in buttons {
+            let spot = Rect::new(place.right() - from, place.y + down, 22.0, 22.0);
+            if icon == "selection" {
+                let on = self.find.within.is_some();
+                self.paint_toggle(p, spot, icon, tooltip, on, command);
+            } else {
+                self.paint_action_if(p, spot, (icon, ink, theme.color("disabledForeground")), &self.hint(tooltip, command), Hit::command(command), icon == "close" || count > 0);
+            }
+        }
+        let input = Rect::new(place.x + 27.0, place.y + 4.0, place.w - 27.0 - taken, 25.0);
+        let look = Look { placeholder: "Find", focused: self.focus == Focus::Find, size: 13.0, invalid: self.find.invalid, right: if small { 0.0 } else { 67.0 }, letters: super::field::Letters::Own };
         self.find.field.paint(p, input, &theme, look, Hit::FindField);
         let options = self.find.options;
         for (index, (icon, tooltip, on, command)) in [
@@ -362,49 +380,32 @@ impl App {
         ]
         .into_iter()
         .enumerate()
+        .filter(|_| !small)
         {
-            let spot = Rect::new(input.right() - 65.0 + index as f32 * 21.0, input.y + 2.5, 20.0, 20.0);
+            let spot = Rect::new(input.right() - 66.0 + index as f32 * 22.0, input.y + 3.0, 20.0, 20.0);
             self.paint_toggle(p, spot, icon, tooltip, on, command);
         }
-        let text = if missing {
-            "No results".to_string()
-        } else if self.find.field.is_empty() {
-            "No results".into()
-        } else {
-            match self.find.current {
+        if counted {
+            let text = match self.find.current {
+                _ if missing || self.find.field.is_empty() => "No results".to_string(),
                 Some(at) => format!("{} of {count}{}", at + 1, if count >= MOST { "+" } else { "" }),
                 None => format!("? of {count}"),
-            }
-        };
-        let color = if missing { theme.color("errorForeground") } else { theme.color("editorWidget.foreground") };
-        let label = Rect::new(input.right() + 6.0, input.y, 76.0, input.h);
-        p.text_fit(label, &text, Ink::new(12.0, color));
-        let mut x = place.right() - 24.0;
-        for (icon, tooltip, command) in [
-            ("close", "Close", "closeFindWidget"),
-            ("selection", "Find in Selection", "toggleFindInSelection"),
-            ("arrow-down", "Next Match", "editor.action.nextMatchFindAction"),
-            ("arrow-up", "Previous Match", "editor.action.previousMatchFindAction"),
-        ] {
-            let spot = Rect::new(x, input.y + 2.5, 20.0, 20.0);
-            if icon == "selection" {
-                let on = self.find.within.is_some();
-                self.paint_toggle(p, spot, icon, tooltip, on, command);
-            } else {
-                self.paint_action(p, spot, icon, ink, &self.hint(tooltip, command), Hit::command(command));
-            }
-            x -= 21.0;
+            };
+            let color = if missing { theme.color("errorForeground") } else { theme.color("editorWidget.foreground") };
+            p.text_fit(Rect::new(input.right() + 5.0, input.y + 1.0, 74.0, input.h), &text, Ink::new(12.0, color));
         }
         if replacing {
-            let input = Rect::new(input.x, input.bottom() + 5.0, input.w, 25.0);
-            let look = Look { placeholder: "Replace", focused: self.focus == Focus::Replace, size: 13.0, invalid: false, right: 24.0, letters: super::field::Letters::Own };
+            let input = Rect { y: input.y + 28.0, ..input };
+            let look = Look { placeholder: "Replace", focused: self.focus == Focus::Replace, size: 13.0, invalid: false, right: if small { 0.0 } else { 24.0 }, letters: super::field::Letters::Own };
             self.find.replacement.paint(p, input, &theme, look, Hit::ReplaceField);
-            let on = self.find.preserve_case;
-            self.paint_toggle(p, Rect::new(input.right() - 23.0, input.y + 2.5, 20.0, 20.0), "preserve-case", "Preserve Case", on, "togglePreserveCase");
-            let mut x = input.right() + 5.0;
+            if !small {
+                let on = self.find.preserve_case;
+                self.paint_toggle(p, Rect::new(input.right() - 22.0, input.y + 3.0, 20.0, 20.0), "preserve-case", "Preserve Case", on, "togglePreserveCase");
+            }
+            let mut x = input.right() + 3.0;
             for (icon, tooltip, command) in [("replace", "Replace", "editor.action.replaceOne"), ("replace-all", "Replace All", "editor.action.replaceAll")] {
-                self.paint_action(p, Rect::new(x, input.y + 2.5, 20.0, 20.0), icon, ink, &self.hint(tooltip, command), Hit::command(command));
-                x += 23.0;
+                self.paint_action_if(p, Rect::new(x, input.y + 1.5, 22.0, 22.0), (icon, ink, theme.color("disabledForeground")), &self.hint(tooltip, command), Hit::command(command), !self.find.field.is_empty());
+                x += 25.0;
             }
         }
     }

@@ -1317,7 +1317,7 @@ impl App {
         };
         let head = Rect::new(rect.x, rect.y, rect.w, ROW);
         if has_changes {
-            self.paint_section(p, head, "changes", "Changes", changes, true);
+            self.paint_section(p, head, ("changes", "Changes"), changes, true, if changes { 82.0 } else { 0.0 });
         }
         let ink = self.color("icon.foreground");
         if changes {
@@ -1337,19 +1337,22 @@ impl App {
         }
         let above = if has_changes { ROW + upper } else { 0.0 };
         let head = Rect::new(rect.x, if graph { rect.y + above } else if has_changes { rect.bottom() - ROW } else { rect.y }, rect.w, ROW);
-        self.paint_section(p, head, "graph", "Graph", graph, !has_changes);
+        let published = self.repository().and_then(|r| self.scm.repositories.get(r)).is_some_and(|r| r.state.head.upstream.is_some());
+        let push = if published { ("repo-push", "Push", "git.push") } else { ("cloud-upload", "Publish Branch", "git.publish") };
+        let mut actions = vec![
+            ("ellipsis", "More Actions...", "ttycode.scm.more"),
+            ("refresh", "Refresh", "git.refresh"),
+            push,
+            ("repo-pull", "Pull", "git.pull"),
+            ("repo-fetch", "Fetch From All Remotes", "git.fetchAll"),
+            ("target", "Go to Current History Item", "workbench.scm.action.graph.revealCurrentHistoryItem"),
+        ];
+        let least = 24.0 + p.measure("G…", Ink::new(11.0, ink).font);
+        actions.truncate(if graph { ((head.w - 9.0 - least) / 24.0).max(0.0) as usize } else { 0 });
+        self.paint_section(p, head, ("graph", "Graph"), graph, !has_changes, 24.0 * actions.len() as f32 + if graph { 9.0 } else { 0.0 });
         if graph {
             let mut x = head.right() - 33.0;
-            let published = self.repository().and_then(|r| self.scm.repositories.get(r)).is_some_and(|r| r.state.head.upstream.is_some());
-            let push = if published { ("repo-push", "Push", "git.push") } else { ("cloud-upload", "Publish Branch", "git.publish") };
-            for (icon, tooltip, command) in [
-                ("ellipsis", "More Actions...", "ttycode.scm.more"),
-                ("refresh", "Refresh", "git.refresh"),
-                push,
-                ("repo-pull", "Pull", "git.pull"),
-                ("repo-fetch", "Fetch From All Remotes", "git.fetchAll"),
-                ("target", "Go to Current History Item", "workbench.scm.action.graph.revealCurrentHistoryItem"),
-            ] {
+            for (icon, tooltip, command) in actions {
                 // Nothing can be pulled from nowhere.
                 let off = command == "git.pull" && !published;
                 self.paint_action(p, Rect::new(x, head.y, 22.0, 22.0), icon, if off { ink.alpha(ink.a * 0.6) } else { ink }, tooltip, if off { Hit::Nothing } else { Hit::command(command) });
@@ -1874,8 +1877,8 @@ impl App {
             let ink = Ink::new(12.0, theme.color("scmGraph.historyItemHoverLabelForeground"));
             // Only the first is written out where there is little room.
             let named = number == 0;
-            let width = if named { 16.0 + p.measure(name, ink.font).min(110.0) + 6.0 } else { 20.0 };
-            if right - width < left + 60.0 {
+            let width = if named { 16.0 + p.measure(name, ink.font).min(100.0) + 6.0 } else { 20.0 };
+            if right - width < left + 28.0 {
                 break;
             }
             let pill = Rect::new(right - width, place.y + 2.0, width, 18.0);
@@ -1889,7 +1892,7 @@ impl App {
         let ink = Ink::new(13.0, theme.color("sideBar.foreground"));
         let width = p.text_fit(Rect::new(left, place.y, (right - left - 6.0).max(0.0), place.h), commit.subject(), ink);
         let from = left + width + 6.0;
-        p.text_fit(Rect::new(from, place.y, (right - from - 4.0).max(0.0), place.h), &commit.author, Ink::new(11.7, ink.color.alpha(ink.color.a * 0.7)));
+        p.text_more(Rect::new(from, place.y, (right - from - 4.0).max(0.0), place.h), &commit.author, Ink::new(11.7, ink.color.alpha(ink.color.a * 0.7)));
     }
 
 }

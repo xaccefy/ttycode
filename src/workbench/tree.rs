@@ -969,9 +969,13 @@ impl App {
             paint_buttons(p, &mut right);
             right -= if buttons && !row.actions.is_empty() { 16.0 } else { 0.0 };
         }
+        // A number keeps its distance from a letter or a dot, not from the name.
+        let mut apart = 1.0;
         if let Some(count) = row.count.filter(|_| !row.instead || !(ground.hovered || on && at.stuck.is_none())) {
             right -= self.paint_count(p, right, place, count) + 13.0;
+            apart = -13.0;
         }
+        let beside = right;
         if let Some((letter, color)) = &row.letter {
             let ink = Ink::new(11.7, if ground.active { ink } else { *color }).fade(0.75);
             let width = p.measure(letter, ink.font);
@@ -990,9 +994,12 @@ impl App {
             let small = Ink::new(11.7, text.color).fade(0.7);
             x += 7.0 + p.text(Rect::new(x + 7.0, place.y, right - x, place.h), &row.before, small) + 4.0;
         }
-        // Without anything at the right, text runs nearly to the edge.
-        let free = right == place.right() - 12.0;
-        let room = Rect::new(x, place.y, (right - x - if free { -5.0 } else { 4.0 }).max(0.0), place.h);
+        let end = match right {
+            _ if right == place.right() - 12.0 => place.right(),
+            _ if right == beside => right - apart,
+            _ => right - 1.0,
+        };
+        let room = Rect::new(x, place.y, (end - x).max(0.0), place.h);
         let width = match &row.found {
             _ if marks.is_some() => paint_matched(p, room, &row.label, &marks.unwrap_or_default(), text, theme.color("list.filterMatchBackground")),
             Some((range, with)) => self.paint_found(p, room, &row.label, range, with.as_deref(), text),
@@ -1005,7 +1012,7 @@ impl App {
         if !row.description.is_empty() {
             let from = x + width + 6.0;
             let ink = Ink::new(11.7, color.alpha(color.a * 0.7 * fade));
-            p.text_fit(Rect::new(from, place.y, (right - from - 4.0).max(0.0), place.h), &row.description, ink);
+            p.text_more(Rect::new(from, place.y, (end - from).max(0.0), place.h), &row.description, ink);
         }
     }
 
@@ -1047,31 +1054,25 @@ impl App {
         let theme = &self.theme;
         let (before, rest) = text.split_at(range.start.min(text.len()));
         let (found, after) = rest.split_at(range.len().min(rest.len()));
-        p.clipped(Rect::new(room.x, room.y, room.w + 7.0, room.h), |p| {
-            let mut x = room.x;
-            x += p.text(Rect::new(x, room.y, room.w, room.h), before, ink);
+        let replaced = with.is_some();
+        p.text_pieces(room, &[before, found, with.unwrap_or_default(), after], ink, |p, at, part| {
+            let place = Rect { y: room.y + 2.0, h: room.h - 4.0, ..part };
             // What is replaced, and what with, have a line around them.
-            let edge = if with.is_some() { 1.0 } else { 0.0 };
-            let width = p.measure(found, ink.font) + 2.0 * edge;
-            let place = Rect::new(x, room.y + 2.0, width, room.h - 4.0);
-            let back = theme.color(if with.is_some() { "diffEditor.removedTextBackground" } else { "editor.findMatchHighlightBackground" });
-            p.fill(place, back);
-            p.text_fit(Rect::new(x + edge, room.y, (room.right() - x).max(0.0), room.h), found, ink);
-            if with.is_some() {
-                p.border(place, 0.0, p.hairline(), back);
-                p.hline(x, (room.y + room.h / 2.0).round(), width, ink.color);
+            match at {
+                1 => {
+                    let back = theme.color(if replaced { "diffEditor.removedTextBackground" } else { "editor.findMatchHighlightBackground" });
+                    p.fill(place, back);
+                    if replaced {
+                        p.border(place, 0.0, p.hairline(), back);
+                        p.hline(part.x, (room.y + room.h / 2.0).round(), part.w, ink.color);
+                    }
+                }
+                2 => {
+                    p.fill(place, theme.color("diffEditor.insertedTextBackground"));
+                    p.border(place, 0.0, p.hairline(), theme.color("diffEditor.insertedLineBackground"));
+                }
+                _ => {}
             }
-            x += width;
-            if let Some(with) = with {
-                let width = if with.is_empty() { 0.0 } else { p.measure(with, ink.font) + 2.0 };
-                let place = Rect::new(x, room.y + 2.0, width, room.h - 4.0);
-                p.fill(place, theme.color("diffEditor.insertedTextBackground"));
-                p.border(place, 0.0, p.hairline(), theme.color("diffEditor.insertedLineBackground"));
-                p.text(Rect::new(x + 1.0, room.y, room.w, room.h), with, ink);
-                x += width;
-            }
-            x += p.text_fit(Rect::new(x, room.y, (room.right() - x).max(0.0), room.h), after, ink);
-            (x - room.x).min(room.w)
         })
     }
 

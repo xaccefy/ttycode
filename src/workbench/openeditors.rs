@@ -363,7 +363,8 @@ impl App {
     }
 
     /// How many files have changes that are not saved, beside the name of the section.
-    pub fn paint_unsaved(&self, p: &mut Painter<Hit>, head: Rect) {
+    /// How many files are not saved, beside the title if that leaves room for it before `end`.
+    pub fn paint_unsaved(&self, p: &mut Painter<Hit>, head: Rect, end: f32) {
         let count = self.documents.values().filter(|d| d.is_dirty()).count();
         if count == 0 {
             return;
@@ -372,6 +373,9 @@ impl App {
         let ink = Ink::new(11.0, self.color("badge.foreground"));
         let text = format!("{count} unsaved");
         let place = Rect::new((head.x + 20.0 + title + 6.0).round(), head.y + 2.0, p.measure(&text, ink.font) + 8.0, 18.0);
+        if place.right() > end {
+            return;
+        }
         p.rounded(place, 2.0, self.color("badge.background"));
         p.text_center(place, &text, ink);
     }
@@ -424,7 +428,7 @@ impl App {
             }
             x += p.text_fit(Rect::new(x, place.y, (right - x).max(0.0), place.h), &row.label, ink) + 6.0;
             if !row.description.is_empty() {
-                p.text_fit(Rect::new(x, place.y, (right - x).max(0.0), place.h), &row.description, Ink::new(11.7, color).fade(0.7));
+                p.text_more(Rect::new(x, place.y, (right - x).max(0.0), place.h), &row.description, Ink::new(11.7, color).fade(0.7));
             }
         });
         if let Some((_, _, line)) = landing {

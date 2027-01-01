@@ -75,7 +75,8 @@ impl App {
         self.paint_drag(p);
         self.paint_tooltip(p);
         let saving = self.saving.first().map(|(_, until)| *until);
-        for at in [self.auto_save, self.search_wake(), saving, self.disk_wake(), self.terminals_due()].into_iter().flatten() {
+        self.pulls.take_if(|_| self.pressed.is_none());
+        for at in [self.auto_save, self.pulls, self.search_wake(), saving, self.disk_wake(), self.terminals_due()].into_iter().flatten() {
             self.wake_in(at.saturating_duration_since(Instant::now()));
         }
     }
@@ -190,6 +191,16 @@ impl App {
         }
         p.icon(place, codicon(icon), 16.0, color);
         p.region_with(place, hit, Pointer::Hand, (!tooltip.is_empty()).then(|| tooltip.to_string()));
+    }
+
+    /// A button that is faint and does nothing while there is nothing for it to do.
+    pub fn paint_action_if(&self, p: &mut Painter<Hit>, place: Rect, (icon, color, off): (&str, Color, Color), tooltip: &str, hit: Hit, can: bool) {
+        if can {
+            self.paint_action(p, place, icon, color, tooltip, hit);
+        } else {
+            p.icon(place, codicon(icon), 16.0, off);
+            p.region_with(place, Hit::Nothing, Pointer::Default, Some(tooltip.to_string()));
+        }
     }
 
     /// The name of a command with its shortcut, for tooltips.
@@ -387,17 +398,26 @@ impl App {
         let now = self.view_now(Part::Side);
         let title = now.map(|v| self.view_title(v).to_uppercase()).unwrap_or_default();
         let ink = Ink::new(11.0, self.color("sideBarTitle.foreground"));
-        let from = rect.x + 20.0 + p.text(Rect::new(rect.x + 20.0, rect.y, rect.w - 60.0, rect.h), &title, ink);
+        let buttons = now.map_or(0.0, |v| self.view_actions_width(v) + 8.0);
+        let from = rect.x + 20.0 + p.text_more(Rect::new(rect.x + 20.0, rect.y, (rect.w - 24.0 - buttons).max(0.0), rect.h), &title, ink);
         if let Some(view) = now {
             self.paint_view_actions(p, view, (rect.right() - 34.0, rect.y + 6.5), from);
         }
     }
 
-    /// The buttons of a view that is in the side bar at first.
-    pub fn paint_viewlet_actions(&mut self, p: &mut Painter<Hit>, view: Container, (mut x, y): (f32, f32)) {
-        let part = self.parts.part_of(view).unwrap_or(Part::Side);
-        let Container::View(viewlet) = view else { return };
-        let actions: Vec<(&str, &str, Hit)> = match viewlet {
+    /// The room the buttons of a view take beside its name.
+    pub fn view_actions_width(&self, view: Container) -> f32 {
+        26.0 * match view {
+            Container::View(viewlet) => self.viewlet_actions(viewlet, Part::Side).len() as f32,
+            Container::Panel(super::panel::PanelView::Problems) => 2.0,
+            Container::Panel(_) => 5.0,
+            _ => 0.0,
+        }
+    }
+
+    /// The buttons of a view that is in the side bar at first, from the right one on.
+    fn viewlet_actions(&self, viewlet: Viewlet, part: Part) -> Vec<(&'static str, &'static str, Hit)> {
+        match viewlet {
             Viewlet::Explorer | Viewlet::Scm => vec![("ellipsis", "Views and More Actions...", Hit::ViewletMenu(part))],
             Viewlet::Search => {
                 let some = !self.search.found.is_empty();
@@ -414,7 +434,13 @@ impl App {
                 ("ellipsis", "Views and More Actions...", Hit::ViewletMenu(part)),
                 ("refresh", "Refresh", Hit::command("workbench.extensions.action.refreshExtension")),
             ],
-        };
+        }
+    }
+
+    pub fn paint_viewlet_actions(&mut self, p: &mut Painter<Hit>, view: Container, (mut x, y): (f32, f32)) {
+        let part = self.parts.part_of(view).unwrap_or(Part::Side);
+        let Container::View(viewlet) = view else { return };
+        let actions = self.viewlet_actions(viewlet, part);
         for (icon, tooltip, hit) in actions {
             let place = Rect::new(x, y, 22.0, 22.0);
             let ink = self.color("icon.foreground");
@@ -434,8 +460,9 @@ impl App {
         }
     }
 
-    /// The heading of a section of the side bar, which opens and closes it.
-    pub fn paint_section(&self, p: &mut Painter<Hit>, rect: Rect, name: &'static str, title: &str, open: bool, first: bool) {
+    /// The heading of a section of the side bar, which opens and closes it. `buttons` is the room
+    /// taken by what stands at its right end.
+    pub fn paint_section(&self, p: &mut Painter<Hit>, rect: Rect, (name, title): (&'static str, &str), open: bool, first: bool, buttons: f32) {
         p.fill(rect, self.color("sideBarSectionHeader.background"));
         if !first && let Some(border) = self.theme.get("sideBarSectionHeader.border") {
             p.hline(rect.x, rect.y, rect.w, border);
@@ -444,7 +471,7 @@ impl App {
         // The line above takes a pixel of the room the rest is centered in.
         let line = if first { rect } else { Rect::new(rect.x, rect.y + 0.5, rect.w, rect.h) };
         p.icon(Rect::new(line.x + 2.0, line.y, 16.0, line.h), codicon(if open { "chevron-down" } else { "chevron-right" }), 16.0, self.color("icon.foreground"));
-        p.text_fit(Rect::new(line.x + 20.0, line.y, line.w - 110.0, line.h), &title.to_uppercase(), Ink::new(11.0, color));
+        p.text_fit(Rect::new(line.x + 20.0, line.y, (line.w - 24.0 - buttons).max(0.0), line.h), &title.to_uppercase(), Ink::new(11.0, color));
         p.region(rect, Hit::Pane(name), Pointer::Hand);
     }
 
@@ -510,7 +537,9 @@ impl App {
                 (_, Some(Pair::Second)) => (0.0, 3.0, 5.0),
                 _ => (3.0, 5.0, 3.0),
             };
-            let whole = before + width + inside * 2.0 + after;
+            // No item takes more than two fifths of the bar.
+            let whole = (before + width + inside * 2.0 + after).min((bar.w * 0.4).round());
+            let width = whole - before - inside * 2.0 - after;
             let x = if from_right { at - whole } else { at };
             if from_right && x < limit {
                 break;
@@ -545,14 +574,16 @@ impl App {
             p.border(place.inset(1.0, 1.0), 0.0, p.hairline(), self.color("statusBarItem.focusBorder"));
         }
         let width: f32 = item.parts.iter().map(|part| if let StatusPart::Text(text) = part { p.measure(text, ink.font) } else { 16.0 }).sum();
-        let mut x = place.x + (place.w - width) / 2.0;
+        // One that is too long begins where it would, and ends in an ellipsis.
+        let spare = place.w - width;
+        let mut x = place.x + if spare < 5.0 { 5.0 } else { spare / 2.0 };
         for part in &item.parts {
             match part {
                 StatusPart::Icon(name) => {
                     p.icon(Rect::new(x, place.y, 16.0, place.h), codicon(name), 16.0, ink.color);
                     x += 16.0;
                 }
-                StatusPart::Text(text) => x += p.text(Rect::new(x, place.y, place.right() - x, place.h), text, ink),
+                StatusPart::Text(text) => x += p.text_fit(Rect::new(x, place.y, (place.right() - 3.0 - x).max(0.0), place.h), text, ink),
             }
         }
         p.region_with(place, item.hit.clone(), Pointer::Hand, Some(item.tooltip.clone()));

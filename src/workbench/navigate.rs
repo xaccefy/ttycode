@@ -80,7 +80,7 @@ impl App {
         self.open_peek();
     }
 
-    fn find_references(&mut self) {
+    fn find_references(&mut self, peek: bool) {
         let Some((id, _, position)) = self.at_cursor() else { return };
         let word = self.word_here();
         let params = json!({"position": position, "context": {"includeDeclaration": true}});
@@ -88,6 +88,11 @@ impl App {
             let locations: Vec<Location> = found.as_array().into_iter().flatten().filter_map(Location::read).collect();
             match locations.len() {
                 0 => app.say(format!("No references found for '{word}'")),
+                1 if !peek => {
+                    app.visited();
+                    app.open(&locations[0].path.clone(), locations[0].show());
+                    app.visited();
+                }
                 _ => app.show_locations("References", locations),
             }
         });
@@ -492,7 +497,7 @@ impl App {
             "editor.action.peekTypeDefinition" => self.go_to("type definition", "typeDefinitionProvider", "textDocument/typeDefinition", true, false),
             "editor.action.goToImplementation" => self.go_to("implementation", "implementationProvider", "textDocument/implementation", false, false),
             "editor.action.peekImplementation" => self.go_to("implementation", "implementationProvider", "textDocument/implementation", true, false),
-            "editor.action.goToReferences" | "editor.action.referenceSearch.trigger" | "references-view.findReferences" => self.find_references(),
+            "editor.action.goToReferences" | "editor.action.referenceSearch.trigger" | "references-view.findReferences" => self.find_references(id != "editor.action.goToReferences"),
             "editor.showCallHierarchy" => self.show_hierarchy(false),
             // There is no view of it in the side bar: the peek view stands in for that. Its key is
             // the one that turns the tree around, and this command comes first for it.

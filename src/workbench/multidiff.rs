@@ -770,7 +770,7 @@ impl App {
         let folder = path.parent().map(|f| self.relative(f)).unwrap_or_default();
         if !folder.is_empty() && x + 20.0 < room.right() {
             let small = Ink::new(12.6, ink.color).fade(0.7);
-            x += 6.3 + p.text_fit(Rect::new(x + 6.3, room.y, (room.right() - x - 6.3).max(0.0), room.h), &folder, small);
+            x += 6.3 + p.text_more(Rect::new(x + 6.3, room.y, (room.right() - x - 6.3).max(0.0), room.h), &folder, small);
         }
         if strike {
             p.hline(from, (room.y + room.h / 2.0).round(), x - from, ink.color);

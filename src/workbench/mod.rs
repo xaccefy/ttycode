@@ -612,6 +612,8 @@ pub struct App {
     pub measure: Option<Painter<()>>,
     /// When changed files are to be saved by themselves.
     pub auto_save: Option<Instant>,
+    /// When a selection goes on that is being dragged beyond the edge, with the mouse held still.
+    pub pulls: Option<Instant>,
     /// The file chosen to be compared with another.
     pub for_compare: Option<PathBuf>,
     /// The socket of this window.
@@ -759,6 +761,7 @@ impl App {
             parts: parts::Parts::default(),
             measure: None,
             auto_save: None,
+            pulls: None,
             for_compare: None,
             ipc: None,
             remote,
@@ -1062,6 +1065,9 @@ impl App {
         self.suggest_late();
         self.disk_tick();
         self.terminals_tick();
+        if self.pulls.take_if(|at| *at <= Instant::now()).is_some() {
+            self.drag();
+        }
         if let Some((id, _)) = self.saving.first().filter(|(_, until)| *until <= Instant::now()).copied() {
             self.finish_save(id);
         }
@@ -1214,11 +1220,14 @@ pub mod tests {
             stage
         }
 
-        /// Draws a frame: the mouse finds what there was in the last one.
+        /// Draws a frame: the mouse finds what there was in the last one. Nothing may be written over
+        /// anything else, in whatever a test brings about.
         pub fn draw(&mut self) {
             let mut painter = self.screen.painter::<Hit>();
             self.app.measure = Some(self.screen.painter());
             self.app.paint(&mut painter);
+            let found = painter.collisions();
+            assert!(found.is_empty(), "written over one another at {:?}: {found:#?}", self.app.size);
             self.app.regions = self.screen.finish(painter).regions;
         }
 
@@ -1271,5 +1280,78 @@ pub mod tests {
             let name = |t: &groups::Tab| format!("{}{}", self.app.tab_name(t), if t.pinned { "*" } else { "" });
             self.app.pane.groups().into_iter().filter_map(|id| self.app.groups.iter().find(|g| g.id == id)).map(|g| g.tabs.iter().map(name).collect()).collect()
         }
+    }
+
+    const NESTED: &str = "mod outer {\n    fn first() {\n        if true {\n            one();\n            two();\n        }\n    }\n\n    fn second() {\n        loop {\n            three();\n            four();\n        }\n    }\n}\n";
+
+    fn with_text(text: &str) -> App {
+        let mut app = app();
+        app.new_untitled(text, Some("rust".into()));
+        app
+    }
+
+    #[test]
+    fn views_have_room_for_their_names_and_buttons_at_any_width() {
+        for width in (170..=330).step_by(8) {
+            for view in [Viewlet::Explorer, Viewlet::Search, Viewlet::Scm, Viewlet::Extensions] {
+                let mut app = with_text(NESTED);
+                app.sidebar.width = width as f32;
+                // What is looked for gives the view its longest name.
+                app.extensions.field.set("theme");
+                app.reveal_view(view);
+                Stage::sized(app, (1000, 600));
+            }
+        }
+    }
+
+    #[test]
+    fn the_boxes_to_find_with_get_smaller_with_the_window() {
+        for width in (300..=900).step_by(20) {
+            let mut app = with_text(NESTED);
+            app.sidebar.visible = false;
+            app.run("actions.find");
+            app.find.field.set("first");
+            let mut stage = Stage::sized(app, (width, 400));
+            let (close, field) = (stage.place(&Hit::command("closeFindWidget")), stage.place(&Hit::FindField));
+            // Of the field, the part that is typed in.
+            assert!(field.w >= 55.0 && field.right() < close.x && close.right() <= width as f32, "{width}: {field:?} {close:?}");
+            stage.app.run("editor.action.startFindReplaceAction");
+            assert_eq!(stage.app.find.field.text(), "first", "what was typed stays");
+            stage.draw();
+        }
+    }
+
+    #[test]
+    fn pinned_lines_slide_under_one_another() {
+        let mut app = with_text(&NESTED.repeat(12));
+        app.sidebar.visible = false;
+        let mut stage = Stage::sized(app, (700, 300));
+        for step in 0..120 {
+            stage.app.active_mut().unwrap().0.scroll_y = step as f32 * 7.0;
+            stage.draw();
+        }
+    }
+
+    #[test]
+    fn a_selection_held_beyond_the_edge_goes_on_to_the_last_line() {
+        use crate::term::input::{Button, Mods, MouseKind};
+        let mut app = with_text(&NESTED.repeat(12));
+        app.sidebar.visible = false;
+        let mut stage = Stage::sized(app, (700, 400));
+        stage.mouse(MouseKind::Press(Button::Left), (300.0, 150.0), Mods::NONE);
+        stage.mouse(MouseKind::Drag(Button::Left), (300.0, 250.0), Mods::NONE);
+        stage.mouse(MouseKind::Drag(Button::Left), (300.0, 395.0), Mods::NONE);
+        for _ in 0..400 {
+            let Some(at) = stage.app.pulls else { break };
+            assert!(stage.app.wake.is_some_and(|wake| wake <= at + Duration::from_millis(20)), "it is looked after in time");
+            stage.app.pulls = Some(Instant::now());
+            stage.app.tick();
+            stage.draw();
+        }
+        let (view, document) = stage.app.active().unwrap();
+        assert!(view.selections.primary().range().len() > document.buffer.len() - 200);
+        assert_eq!(view.scroll_y, view.end_scroll(&stage.app.config), "the last line is at the edge, and nothing empty below it");
+        stage.mouse(MouseKind::Release(Button::Left), (300.0, 395.0), Mods::NONE);
+        assert!(stage.app.pulls.is_none(), "until it is let go");
     }
 }

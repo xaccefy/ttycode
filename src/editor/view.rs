@@ -224,10 +224,14 @@ impl View {
 
     /// The farthest the view scrolls down.
     pub fn max_scroll(&self, config: &Config) -> f32 {
-        let rows = self.map.height(self.metrics.line_height);
         let below = if config.bool("editor.scrollBeyondLastLine") && !self.bounded { self.metrics.height - self.metrics.line_height } else { 0.0 };
+        (self.end_scroll(config) + below).max(0.0)
+    }
+
+    /// How far down the last line is at the lower edge; below zero where all lines fit.
+    pub fn end_scroll(&self, config: &Config) -> f32 {
         let padding = config.number("editor.padding.top") as f32 + config.number("editor.padding.bottom") as f32 + self.room;
-        (rows + padding + below - self.metrics.height).max(0.0)
+        self.map.height(self.metrics.line_height) + padding - self.metrics.height
     }
 
     /// Scrolls so that the cursor is where [`View::reveal`] wants it.

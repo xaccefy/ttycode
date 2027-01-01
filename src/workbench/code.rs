@@ -1214,6 +1214,8 @@ fn paint_sticky<H: Clone>(p: &mut Painter<H>, view: &mut View, document: &mut Do
         for (index, line) in lines.iter().enumerate().rev() {
             let y = g.rect.y + index as f32 * g.line_height + if index + 1 == lines.len() { push } else { 0.0 };
             let row = Rect::new(place.x, y, place.w, g.line_height);
+            // The last one slides under the others while its block ends.
+            p.fill(row, back);
             if row.contains(cx.mouse.0, cx.mouse.1) || view.stuck == Some(index) {
                 p.fill(row, theme.color("editorStickyScrollHover.background"));
             }

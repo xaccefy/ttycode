@@ -508,6 +508,53 @@ impl<H> Painter<H> {
         self.push(Shape::Image { rect, image: image.clone(), opacity }, rect, hasher);
     }
 
+    /// Writing that lies on other writing, with what both say and where: nothing of the kind is meant
+    /// to be there. What a popup or a badge covers does not count.
+    #[cfg(test)]
+    pub fn collisions(&self) -> Vec<(String, String, Rect)> {
+        let place = |command: &Command| {
+            let (at, width, font, text, color) = match &command.shape {
+                Shape::Text { font, at, text, color } => (*at, self.fonts.measure(*font, &self.text[text.0..text.1]), font, text, color),
+                Shape::Cells { font, at, cell, text, color, .. } => (*at, self.text[text.0..text.1].trim_end().chars().map(|c| c.width().unwrap_or(0)).sum::<usize>() as f32 * cell, font, text, color),
+                Shape::Unit { font, at, cell, cells, text, color, .. } => (*at, *cells as f32 * cell, font, text, color),
+                _ => return None,
+            };
+            let text = &self.text[text.0..text.1];
+            let icon = font.kind == CODICON || matches!(font.kind, FontKind::Custom(n) if n == 1 || n >= 6);
+            let (up, down) = if icon { (0.85, 0.05) } else { (0.6, 0.02) };
+            let rect = Rect::new(at.0, at.1 - font.size * up, width, font.size * (up + down)).intersect(command.clip);
+            (color.a > 0.05 && !text.trim().is_empty() && rect.w > 0.0 && rect.h > 0.0).then(|| (rect, if icon { icons::names().find(|n| text.starts_with(icons::codicon(n))).map_or("an icon".into(), |n| format!("icon {n}")) } else { text.to_string() }))
+        };
+        let written: Vec<(usize, Rect, String)> = self.commands.iter().enumerate().filter_map(|(n, c)| place(c).map(|(rect, text)| (n, rect, text))).collect();
+        let mut found = Vec::new();
+        for (at, (first, a, below)) in written.iter().enumerate() {
+            for (second, b, above) in &written[at + 1..] {
+                let both = a.intersect(*b);
+                if both.w < 2.5 || both.h < 2.5 {
+                    continue;
+                }
+                let covered = self.commands[*first..*second].iter().any(|c| {
+                    let rect = match &c.shape {
+                        Shape::Fill { rect, color, .. } if color.a > 0.97 => *rect,
+                        Shape::Image { rect, opacity, .. } if *opacity > 0.97 => *rect,
+                        _ => return false,
+                    };
+                    let rect = rect.intersect(c.clip);
+                    rect.x <= both.x + 1.0 && rect.y <= both.y + 1.0 && rect.right() >= both.right() - 1.0 && rect.bottom() >= both.bottom() - 1.0
+                });
+                if !covered {
+                    found.push((below.clone(), above.clone(), both));
+                }
+            }
+            // An ellipsis right after another one: what belongs together was shortened in two.
+            let twice = |(_, b, text): &&(usize, Rect, String)| text == "…" && (b.bottom() - a.bottom()).abs() < 2.0 && (-2.0..14.0).contains(&(b.x - a.right()));
+            if let Some((_, b, above)) = written.iter().find(twice).filter(|_| below.ends_with('…')) {
+                found.push((below.clone(), above.clone(), *b));
+            }
+        }
+        found
+    }
+
     /// The width of `text` in the interface.
     pub fn measure(&self, text: &str, font: Font) -> f32 {
         if text.is_ascii() && font.kind == FontKind::Mono && font.letter_spacing == 0.0 {
@@ -554,10 +601,45 @@ impl<H> Painter<H> {
         width
     }
 
-    /// Like [`Painter::text`], shortened with an ellipsis where it does not fit.
+    /// Like [`Painter::text`], shortened with an ellipsis where it does not fit. Without room for
+    /// even that, nothing is drawn.
     pub fn text_fit(&mut self, rect: Rect, text: &str, ink: Ink) -> f32 {
         let shortened = self.shorten(text, ink.font, rect.w);
+        if shortened == "…" && self.measure("…", ink.font) > rect.w + 0.5 {
+            return 0.0;
+        }
         self.text(rect, &shortened, ink)
+    }
+
+    /// What is said after a name in the same line, which are shortened as one: where nothing but an
+    /// ellipsis would fit, the one after the name is enough.
+    pub fn text_more(&mut self, rect: Rect, text: &str, ink: Ink) -> f32 {
+        let shortened = self.shorten(text, ink.font, rect.w);
+        if shortened == "…" { 0.0 } else { self.text(rect, &shortened, ink) }
+    }
+
+    /// Draws pieces of text one after the other, all of them shortened as one. Returns how wide it
+    /// got; `place` is told where each piece is, before it is drawn.
+    pub fn text_pieces(&mut self, rect: Rect, pieces: &[&str], ink: Ink, mut place: impl FnMut(&mut Self, usize, Rect)) -> f32 {
+        let line = pieces.concat();
+        let shown = self.shorten(&line, ink.font, rect.w);
+        let cut = shown != line;
+        let mut left = if cut { shown.len() - "…".len() } else { line.len() };
+        let mut x = rect.x;
+        for (at, piece) in pieces.iter().enumerate() {
+            let piece = &piece[..left.min(piece.len())];
+            left -= piece.len();
+            let part = Rect { x, w: self.measure(piece, ink.font), ..rect };
+            if !piece.is_empty() {
+                place(self, at, part);
+                self.text(part, piece, ink);
+            }
+            x += part.w;
+        }
+        if cut && self.measure("…", ink.font) <= rect.w + 0.5 {
+            x += self.text(Rect { x, ..rect }, "…", ink);
+        }
+        x - rect.x
     }
 
     /// `text`, cut and ended in an ellipsis if it is wider than `width`.

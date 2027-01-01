@@ -590,7 +590,10 @@ impl App {
             _ => f32::MAX,
         };
         let views = self.views_in(part);
-        // Names that do not fit are behind a button, that of the view in sight last of all.
+        // Names that do not fit are behind a button, that of the view in sight last of all. The
+        // button needs room as well.
+        let all: f32 = views.iter().map(|v| self.view_tab_width(p, *v, labels)).sum();
+        let room = if x + all > room { room - 26.0 } else { room };
         let own = now.map_or(0.0, |v| self.view_tab_width(p, v, labels));
         let none = x + own > room;
         let (mut passed, mut left_out) = (false, Vec::new());
@@ -683,7 +686,8 @@ impl App {
             let from = if icons {
                 let title = now.map(|v| self.view_title(v).to_uppercase()).unwrap_or_default();
                 let ink = Ink::new(11.0, self.color("sideBarTitle.foreground"));
-                top.x + 20.0 + p.text(Rect::new(top.x + 20.0, top.y, top.w - 60.0, top.h), &title, ink)
+                let buttons = now.map_or(0.0, |v| self.view_actions_width(v) + 9.0) + 34.0;
+                top.x + 20.0 + p.text_more(Rect::new(top.x + 20.0, top.y, (top.w - 24.0 - buttons).max(0.0), top.h), &title, ink)
             } else {
                 self.paint_view_names(p, top, Part::Second)
             };

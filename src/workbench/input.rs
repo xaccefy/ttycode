@@ -943,7 +943,7 @@ impl App {
         }
     }
 
-    fn drag(&mut self) {
+    pub(super) fn drag(&mut self) {
         let (x, y) = self.mouse;
         let Some(mut press) = self.pressed.take() else { return };
         if !press.dragging && ((x - press.at.0).abs() > 3.0 || (y - press.at.1).abs() > 3.0 || matches!(press.hit, Hit::Code(..))) {
@@ -1062,7 +1062,9 @@ impl App {
         let Some(view) = view_in(&mut self.groups, &mut self.output, group) else { return };
         let Some(document) = self.documents.get(&view.document) else { return };
         if over != 0.0 && whole {
-            view.scroll_y = (view.scroll_y + over.clamp(-120.0, 120.0) * 0.5).clamp(0.0, view.max_scroll(config));
+            // Down to the last line, not into what is below it.
+            let most = view.end_scroll(config).max(view.scroll_y);
+            view.scroll_y = (view.scroll_y + over.clamp(-120.0, 120.0) * 0.5).clamp(0.0, most);
         }
         let y = y.clamp(geometry.rect.y, geometry.rect.bottom() - 1.0);
         let offset = geometry.offset_at(view, document, x, y);
@@ -1094,9 +1096,7 @@ impl App {
         let selections = if view.selections.len() > 1 { view.selections.without(view.selections.primary_index()).with(selection) } else { Selections::single(selection) };
         view.select(selections);
         view.reveal = None;
-        if over != 0.0 {
-            self.wake_in(Duration::from_millis(30));
-        }
+        self.pulls = (over != 0.0).then(|| Instant::now() + Duration::from_millis(30));
     }
 
     fn release(&mut self) {

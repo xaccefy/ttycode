@@ -235,7 +235,6 @@ impl App {
         let wait = self.config.bool("search.searchOnType");
         if let Some(page) = self.search_page_mut().filter(|_| wait) {
             page.due = Some(Instant::now() + Duration::from_millis(300));
-            self.wake_in(Duration::from_millis(300));
         }
     }
 
@@ -427,6 +426,9 @@ impl App {
 
     pub fn paint_search_page(&mut self, p: &mut Painter<Hit>, id: GroupId, body: Rect, page: &mut SearchPage) {
         let theme = self.theme.clone();
+        if let Some(due) = page.due {
+            self.wake_in(due.saturating_duration_since(Instant::now()));
+        }
         p.fill(body, theme.color("editor.background"));
         p.region(body, Hit::Group(id), Pointer::Default);
         let active = self.active_group == id;

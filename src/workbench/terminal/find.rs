@@ -193,17 +193,17 @@ impl App {
     /// The box itself, at the top right of the terminal.
     pub(super) fn paint_terminal_find(&mut self, p: &mut Painter<Hit>, rect: Rect) {
         let theme = self.theme.clone();
-        let width = 318.0f32.min(rect.w - 40.0).max(160.0);
-        let place = Rect::new(rect.right() - 28.0 - width, rect.y, width, 34.0);
+        let (width, counted) = (419.0f32.min(rect.w - 84.0).max(170.0), rect.w > 411.0);
+        let place = Rect::new((rect.right() - 28.0 - width).max(rect.x), rect.y, width, 37.0);
         p.lifted(place, 4.0);
         p.rounded_corners(place, [0.0, 0.0, 4.0, 4.0], theme.color("editorWidget.background"));
         if let Some(border) = theme.get("widget.border").or(theme.get("editorWidget.border")) {
-            p.vline(place.x, place.y, place.h, border);
-            p.vline(place.right() - 1.0, place.y, place.h, border);
-            p.hline(place.x, place.bottom() - 1.0, place.w, border);
+            // It hangs from the edge above: only the lower corners are round.
+            p.clipped(place, |p| p.border(Rect { y: place.y - 8.0, h: place.h + 8.0, ..place }, 4.0, p.hairline(), border));
+            p.hline(place.x, place.y, place.w, border);
         }
         p.region(place, Hit::Nothing, Pointer::Default);
-        let input = Rect::new(place.x + 5.0, place.y + 4.5, place.w - 10.0 - 73.0 - 69.0, 25.0);
+        let input = Rect::new(place.x + 5.0, place.y + 5.0, place.w - 79.0 - if counted { 78.0 } else { 0.0 }, 27.0);
         let find = &self.terminals.find;
         let (count, current, options, invalid) = (find.found.len(), find.current, find.options, find.invalid);
         let missing = count == 0 && !find.field.is_empty();
@@ -217,21 +217,24 @@ impl App {
         .into_iter()
         .enumerate()
         {
-            self.paint_toggle(p, Rect::new(input.right() - 65.0 + index as f32 * 21.0, input.y + 2.5, 20.0, 20.0), icon, tooltip, on, command);
+            self.paint_toggle(p, Rect::new(input.right() - 66.0 + index as f32 * 22.0, input.y + 3.0, 20.0, 20.0), icon, tooltip, on, command);
         }
         let text = match current.filter(|_| count > 0) {
             Some(at) => format!("{} of {count}{}", at + 1, if count >= MOST { "+" } else { "" }),
             None => "No results".into(),
         };
         let color = theme.color(if missing { "errorForeground" } else { "editorWidget.foreground" });
-        p.text_fit(Rect::new(input.right() + 5.0, input.y, 68.0, input.h), &text, Ink::new(12.0, color));
-        let mut x = input.right() + 73.0 + 3.0;
+        if counted {
+            p.text_fit(Rect::new(input.right() + 5.0, input.y, 73.0, input.h), &text, Ink::new(12.0, color));
+        }
+        let mut x = place.right() - 71.0;
         for (icon, tooltip, command) in [
             ("arrow-up", "Previous Match", "workbench.action.terminal.findPrevious"),
             ("arrow-down", "Next Match", "workbench.action.terminal.findNext"),
             ("close", "Close", "workbench.action.terminal.hideFind"),
         ] {
-            self.paint_action(p, Rect::new(x, input.y + 2.5, 20.0, 20.0), icon, theme.color("icon.foreground"), &self.hint(tooltip, command), Hit::command(command));
+            let ink = theme.color("icon.foreground");
+            self.paint_action_if(p, Rect::new(x, input.y + 3.5, 20.0, 20.0), (icon, ink, ink.alpha(ink.a * 0.3)), &self.hint(tooltip, command), Hit::command(command), icon == "close" || count > 0);
             x += 23.0;
         }
     }

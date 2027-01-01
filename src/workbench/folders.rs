@@ -54,13 +54,6 @@ impl App {
                     _ => "Untitled (Workspace)".into(),
                 },
             };
-            self.paint_section(p, head, name, &title, open, index == 0);
-            if name == super::openeditors::NAME {
-                self.paint_unsaved(p, head);
-            }
-            if !open {
-                continue;
-            }
             let area = match name {
                 "outline" => Area::Outline,
                 "timeline" => Area::Timeline,
@@ -68,9 +61,19 @@ impl App {
                 _ => Area::Explorer,
             };
             let over = self.hovered(Rect::new(head.x, head.y, head.w, head.h + body.h)) && self.menu.is_none() && self.dialog.is_none();
-            let near = over || self.list_focused(area).0 || area == Area::Explorer && self.focus == Focus::Naming;
-            if near {
-                self.paint_head_actions(p, head, area);
+            let near = open && (over || self.list_focused(area).0 || area == Area::Explorer && self.focus == Focus::Naming);
+            let actions = if near { self.head_actions(area) } else { Vec::new() };
+            self.paint_section(p, head, (name, &title), open, index == 0, if near { 24.0 * actions.len() as f32 + 8.0 } else { 0.0 });
+            let mut x = head.right() - 32.0;
+            for (icon, tooltip, command) in &actions {
+                self.paint_action(p, Rect::new(x, head.y + 1.0, 20.0, 20.0), icon, self.color("icon.foreground"), tooltip, Hit::command(command));
+                x -= 24.0;
+            }
+            if name == super::openeditors::NAME {
+                self.paint_unsaved(p, head, x + 20.0);
+            }
+            if !open {
+                continue;
             }
             match area {
                 Area::OpenEditors => self.paint_open_editors(p, body),
@@ -87,9 +90,9 @@ impl App {
         }
     }
 
-    /// The buttons in the heading of a section.
-    fn paint_head_actions(&mut self, p: &mut Painter<Hit>, head: Rect, area: Area) {
-        let actions: &[(&str, &str, &'static str)] = match area {
+    /// The buttons in the heading of a section, from the right one on.
+    fn head_actions(&self, area: Area) -> Vec<(&'static str, &'static str, &'static str)> {
+        let actions: &[(&'static str, &'static str, &'static str)] = match area {
             Area::Explorer if !self.folders.is_empty() => &[
                 ("collapse-all", "Collapse Folders in Explorer", "workbench.files.action.collapseExplorerFolders"),
                 ("refresh", "Refresh Explorer", "workbench.files.action.refreshFilesExplorer"),
@@ -108,11 +111,7 @@ impl App {
         if area == Area::OpenEditors && self.groups.len() > 1 {
             actions.insert(2, ("editor-layout", "Toggle Vertical/Horizontal Editor Layout", "workbench.action.toggleEditorGroupLayout"));
         }
-        let mut x = head.right() - 32.0;
-        for (icon, tooltip, command) in actions {
-            self.paint_action(p, Rect::new(x, head.y + 1.0, 20.0, 20.0), icon, self.color("icon.foreground"), tooltip, Hit::command(command));
-            x -= 24.0;
-        }
+        actions
     }
 
     fn paint_no_folder(&mut self, p: &mut Painter<Hit>, rect: Rect) {

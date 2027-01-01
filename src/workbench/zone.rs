@@ -348,7 +348,7 @@ impl App {
         let small = Ink::new(11.7, self.color("peekViewTitleDescription.foreground"));
         let mut x = place.x + p.text_fit(place, name, title);
         if !detail.is_empty() {
-            x += 6.0 + p.text_fit(Rect { x: x + 6.0, w: (place.right() - x - 6.0).max(0.0), ..place }, detail, small);
+            x += 6.0 + p.text_more(Rect { x: x + 6.0, w: (place.right() - x - 6.0).max(0.0), ..place }, detail, small);
         }
         if !more.is_empty() {
             let ink = Ink::new(13.0, self.color("foreground"));
@@ -500,7 +500,7 @@ impl App {
                     p.icon(Rect::new(left, line.y, 16.0, line.h), codicon(icon), 16.0, color.unwrap_or(ink.color));
                     let x = left + 22.0;
                     let x = x + p.text_fit(Rect::new(x, line.y, (line.right() - x).max(0.0), line.h), &row.label, ink);
-                    p.text_fit(Rect::new(x + 6.0, line.y, (line.right() - x - 6.0).max(0.0), line.h), &row.description, Ink::new(11.7, ink.color).fade(0.7));
+                    p.text_more(Rect::new(x + 6.0, line.y, (line.right() - x - 6.0).max(0.0), line.h), &row.description, Ink::new(11.7, ink.color).fade(0.7));
                     continue;
                 }
                 let left = line.x + 30.0 + row.depth as f32 * 8.0;
@@ -509,8 +509,8 @@ impl App {
                         let twistie = Rect::new(left - 22.0, line.y, 16.0, line.h);
                         p.icon(twistie, codicon(if open { "chevron-down" } else { "chevron-right" }), 16.0, theme.color("icon.foreground"));
                         p.region(twistie, Hit::Twistie(Area::References, index), Pointer::Hand);
-                        let x = left + p.text(Rect { x: left, ..line }, &row.label, ink);
-                        p.text_fit(Rect::new(x + 6.0, line.y, (line.right() - x - 50.0).max(0.0), line.h), &row.description, Ink::new(11.7, ink.color).fade(0.7));
+                        let x = left + p.text_fit(Rect { x: left, w: (line.right() - left - 44.0).max(0.0), ..line }, &row.label, ink);
+                        p.text_more(Rect::new(x + 6.0, line.y, (line.right() - x - 50.0).max(0.0), line.h), &row.description, Ink::new(11.7, ink.color).fade(0.7));
                         if let Some(count) = row.count {
                             self.paint_count(p, line.right() - 12.0, line, count);
                         }

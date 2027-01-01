@@ -318,12 +318,13 @@ impl App {
                             super::paint_file_icon(p, Rect::new(place.x + 30.0, place.y, 16.0, ROW), &icon, 13.0, 1.0);
                         }
                         let mut x = place.x + 52.0;
-                        x += p.text(Rect { x, ..place }, &super::editors::file_name(path), ink);
+                        let end = place.right() - 20.0 - badge_width(p, problems.len());
+                        x += p.text_fit(Rect { x, w: (end - x).max(0.0), ..place }, &super::editors::file_name(path), ink);
                         let folder = path.parent().map(|f| self.relative(f)).filter(|f| f != ".").unwrap_or_default();
                         if !folder.is_empty() {
-                            x += 5.9 + p.text(Rect { x: x + 5.9, ..place }, &folder, Ink::new(11.7, faint.color));
+                            x += 5.9 + p.text_more(Rect { x: x + 5.9, w: (end - x - 5.9).max(0.0), ..place }, &folder, Ink::new(11.7, faint.color));
                         }
-                        self.paint_badge_at(p, x + 10.0, place, problems.len());
+                        self.paint_badge_at(p, if place.w > 640.0 { x.min(end) } else { end } + 10.0, place, problems.len());
                     }
                     ProblemRow::Problem(at, number) => {
                         let (path, problems) = &self.problems.listed[at];
@@ -350,7 +351,7 @@ impl App {
                         for text in [&from, &line] {
                             if !text.is_empty() {
                                 x += 6.0;
-                                x += p.text(Rect { x, ..place }, text, faint);
+                                x += p.text_more(Rect { x, w: (place.right() - 9.0 - x).max(0.0), ..place }, text, faint);
                             }
                         }
                     }
@@ -420,7 +421,7 @@ impl App {
     fn paint_badge_at(&self, p: &mut Painter<Hit>, x: f32, line: Rect, count: usize) {
         let ink = Ink::new(11.0, self.color("badge.foreground"));
         let text = count.to_string();
-        let width = (p.measure(&text, ink.font) + 10.0).max(18.0);
+        let width = badge_width(p, count);
         let place = Rect::new(x, line.y + ((line.h - 18.0) / 2.0).round() + 1.0, width, 18.0);
         p.rounded(place, 9.0, self.color("badge.background"));
         p.text_center(place, &text, ink);
@@ -523,7 +524,8 @@ impl App {
             };
             if view == PanelView::Problems && self.list(Area::Problems).is_none_or(|l| l.focus.is_none()) {
                 self.list_mut(Area::Problems).count = self.problems.rows.len();
-                self.list_mut(Area::Problems).focus_on(0);
+                let first = self.problems.rows.iter().take(2).position(|r| matches!(r, ProblemRow::Problem(..))).unwrap_or(0);
+                self.list_mut(Area::Problems).focus_on(first);
             }
         }
     }
@@ -752,6 +754,11 @@ impl App {
         self.new_terminal(launch, Spot::Panel);
         self.show_terminal_panel(false);
     }
+}
+
+/// How wide the circle around a number is.
+fn badge_width(p: &Painter<Hit>, count: usize) -> f32 {
+    (p.measure(&count.to_string(), crate::gfx::ui(11.0)) + 10.0).max(18.0)
 }
 
 pub fn capitalize(title: &str) -> String {
